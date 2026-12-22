@@ -1,0 +1,51 @@
+/*
+ * 系统设置页样式。
+ *
+ * 页面骨架（内边距、标题、Tabs、卡片）全部由 PageShell + Semi 承担，
+ * 表单控件也全部是 Semi 组件。这里只剩三处布局与业务语义：
+ * 1. 当前状态 Tag 行的下边距
+ * 2. 表单纵向节奏
+ * 3. JSON 配置文本域的等宽字体
+ */
+
+.currentState {
+  margin-bottom: var(--space-lg);
+}
+
+/*
+ * 表单：字段间距 12px。
+ *
+ * 设置页是「一屏看完全部配置」的场景，16px 间距会让 6 个字段
+ * 占到 700px 高，用户必须滚动才能看到保存按钮——按钮被推到
+ * 视口外是配置页最常见的可用性问题。
+ */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.fieldLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+/* JSON 配置：等宽字体 + 宽松行高，便于逐行核对结构 */
+.configTextArea textarea {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}

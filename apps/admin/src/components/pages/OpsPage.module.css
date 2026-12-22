@@ -1,0 +1,181 @@
+/*
+ * 平台运营页样式。
+ *
+ * 页面骨架（内边距、标题、Tabs、卡片容器）已由 PageShell + Semi 承担，
+ * 分段标签换成 Semi Tabs，原生 select / checkbox 换成 Semi 组件。
+ * 这里只剩三类 Semi 没有现成组件的内容：
+ * 1. 统计卡（数字看板）
+ * 2. 横向条形图（套餐收入分布）
+ * 3. 弹窗表单的分组与详情键值对
+ */
+
+/* 错误态容器：错误文案 + 重试按钮居中 */
+.center {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  min-height: 200px;
+}
+
+/* ==================== 统计卡 ==================== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+}
+
+/*
+ * 指标卡。
+ *
+ * 必须用 --bg-card（= Semi bg-1）而不是 --bg-subtle：
+ * 后者是半透明白叠加，在暗色页面上会渲染成比 Semi Card 更亮的一档，
+ * 同一页里出现「指标卡亮、表格卡暗」两种底色。
+ */
+.card {
+  padding: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.cardLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.cardValue {
+  margin-top: var(--space-h-xs);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+}
+
+/* ==================== 横向条形图 ==================== */
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-h-sm) 0;
+}
+
+.barLabel {
+  flex: 0 0 140px;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barTrack {
+  flex: 1 1 auto;
+  height: 10px;
+  background: var(--brand-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-hover), var(--brand));
+  border-radius: var(--radius-full);
+}
+
+.barValue {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* ==================== 用户管理：积分合并列 ==================== */
+
+/*
+ * 余额 + 月度赠送合并成一格：主数值在上，月度赠送在下。
+ *
+ * 用两行而不是「248,516 / 月 0」的单行拼接：单行在窄列里会折行，
+ * 数字断开后比两行更难读。两行还能让主数值（余额）在视觉上更重。
+ */
+.creditCell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.creditMain {
+  font-size: var(--text-md);
+  color: var(--text-primary);
+}
+
+.creditSub {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* ==================== 弹窗表单 ==================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.fieldLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+/* 兑换码 / ID 等需要等宽对齐的值 */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}
+
+/* 用户详情：两列键值对 */
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-h-sm) var(--space-2xl);
+  padding: var(--space-xs) 0 var(--space-sm);
+}
+
+.detailItem {
+  display: flex;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.detailLabel {
+  flex: 0 0 88px;
+  color: var(--text-secondary);
+}
+
+.detailValue {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}

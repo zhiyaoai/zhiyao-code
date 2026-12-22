@@ -1,0 +1,33 @@
+# Web 框架
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# 数据库：同步（启动期 DDL）+ 异步（请求处理）
+SQLAlchemy==2.0.36
+aiomysql==0.2.0
+pymysql==1.1.1
+
+# 配置与校验
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+
+# 认证
+PyJWT==2.10.1
+bcrypt==4.2.1
+
+# 加密（Key 池存储）
+cryptography==44.0.0
+
+# HTTP 客户端（模型网关转发）
+httpx==0.28.1
+
+# Redis（限流 / Key 池状态 / 会话）
+redis==5.2.1
+
+# Token 估算（额度预检）
+tiktoken==0.8.0
+
+# 测试
+pytest==8.3.4
+pytest-asyncio==0.25.0

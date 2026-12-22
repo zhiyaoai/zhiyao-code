@@ -1,0 +1,179 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  /* flex 拉伸而非 height: 100%（见 Workbench.module.css 说明） */
+  flex: 1 1 auto;
+  min-height: 0;
+  /* 与编辑器/终端统一 --bg-panel，避免深色下出现第三层灰 */
+  background: var(--bg-panel);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex: 0 0 auto;
+  /* 与编辑器标签栏同高（--control-md），切换时不跳 */
+  height: var(--control-md);
+  padding: 0 var(--space-md);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  flex: 0 0 auto;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-sm) var(--space-md) var(--space-lg);
+  user-select: text;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+
+.fileBlock {
+  margin-bottom: var(--space-lg);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.fileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-h-xs) var(--space-h-sm);
+  background: var(--bg-overlay);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.fileLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.filePath {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileStat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.add {
+  color: var(--success);
+}
+
+.del {
+  color: var(--danger);
+}
+
+.hunk {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.hunk:last-child {
+  border-bottom: none;
+}
+
+.hunkRejected {
+  opacity: 0.45;
+}
+
+.hunkHeader {
+  padding: var(--space-xs) var(--space-h-sm);
+  background: var(--bg-subtle);
+}
+
+.hunkLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/*
+ * 代码字重与编辑器保持一致（第 5 条需求）：
+ * 代码正文比界面正文重一档，行号保持 regular，形成「代码实、行号虚」的层次。
+ * 三处代码视图（编辑器 / diff / Markdown 代码块）必须用同一套令牌，
+ * 否则同一段代码在不同位置观感不同。
+ */
+.hunkBody {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-code);
+  line-height: var(--leading-normal);
+}
+
+.lineDel,
+.lineAdd {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-h-xs);
+  padding: 0 var(--space-h-sm);
+  white-space: pre;
+}
+
+.lineDel {
+  background: var(--danger-subtle);
+}
+
+.lineAdd {
+  background: var(--success-subtle);
+}
+
+.lineNo {
+  flex: 0 0 auto;
+  width: 40px;
+  font-weight: var(--weight-code-gutter);
+  text-align: right;
+  color: var(--text-disabled);
+  user-select: none;
+}
+
+.lineSign {
+  flex: 0 0 auto;
+  width: 10px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.lineText {
+  flex: 1 1 auto;
+  overflow-x: auto;
+}

@@ -1,0 +1,32 @@
+/*
+ * 应用外壳：标题栏 / 工作台 / 状态栏三段。
+ *
+ * 布局模型是「外壳画布 + 浮在上面的卡片」（对齐 Trae）：
+ * 外壳底色 --bg-frame 是画布，工作台里的每块面板是白色圆角卡片，
+ * 卡片之间留 --layout-gap 的间隙，间隙里透出外壳色形成自然分隔。
+ * 标题栏与状态栏属于外壳，不参与卡片化。
+ */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-frame);
+}
+
+/* 工作台区域：右侧与底部留出内边距，让卡片与窗口边缘脱开。
+   左侧不留——活动栏本身是外壳色，直接贴窗口左边（对齐 Trae）。
+   顶部也不留：卡片紧接标题栏下方。 */
+.main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 var(--layout-inset) var(--layout-inset) 0;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}

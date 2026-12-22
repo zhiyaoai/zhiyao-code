@@ -1,0 +1,105 @@
+/*
+ * 模型与 Key 页样式。
+ *
+ * 页面骨架（内边距、标题、卡片容器）已由 PageShell + Semi Card 承担，
+ * 协议下拉已换成 Semi Select。这里只剩三类内容：
+ * 1. 左右双栏布局
+ * 2. 表格单元格内的文本变体
+ * 3. 弹窗表单的分组分隔
+ */
+
+/*
+ * 左右双栏：两个 minmax(420px) 在窄屏会横向溢出，
+ * 1080px 以下收成单列。
+ */
+.main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Key 池的副标题：卡片标题下方的一行说明，由业务传入 */
+.keyPanelSub {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* ==================== 表格单元格 ==================== */
+
+.modelCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.modelName {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.modelMeta {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.tagGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.rowActions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 弹窗表单 ==================== */
+
+/*
+ * 弹窗表单容器。
+ *
+ * max-height + overflow 是为了「编辑模型」：该弹窗有 9 个字段，
+ * 加上分隔说明后总高约 990px，而常见视口只有 660px 左右——
+ * 不限制的话底部字段（上下文/倍率）要滚动整个弹窗外层才看得到，
+ * 用户容易以为字段不存在。限制在表单自身滚动，标题与按钮始终可见。
+ */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 60vh;
+  padding-right: var(--space-xs);
+  overflow-y: auto;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.fieldLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+/* 表单内的分组分隔：在长表单里把「基础连接」与「上下文计费」分开 */
+.fieldDivider {
+  margin-top: var(--space-xs);
+  padding-top: var(--space-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-default);
+}

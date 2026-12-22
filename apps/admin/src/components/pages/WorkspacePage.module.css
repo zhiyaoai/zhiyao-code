@@ -1,0 +1,39 @@
+/*
+ * 个人中心页样式。
+ *
+ * 页面骨架已由 PageShell + Semi Card 承担，这里只剩指标卡与套餐卡。
+ * 全部取值来自别名层，不写字面量。
+ */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+}
+
+/* 指标卡：bg-1 + 描边，不用阴影（暗色下阴影几乎不可见） */
+.card {
+  padding: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.cardLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* 关键数值：xl + semibold + tabular-nums，多卡并排时数字对齐 */
+.cardValue {
+  margin-top: var(--space-h-xs);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+}
+
+.cardHighlight {
+  color: var(--brand);
+}

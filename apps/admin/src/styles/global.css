@@ -1,0 +1,359 @@
+/**
+ * 管理端全局样式。
+ *
+ * **本文件是「管理端真正吃上 Semi」的唯一收口点。**
+ *
+ * 分工（与 docs/06-前端规范.md §2.4 一致）：
+ * - Semi 管组件外观：颜色、圆角、字体、阴影、描边全部来自 `--semi-*`
+ * - CSS Modules 管布局：flex/grid、宽高、间距、溢出
+ * - 本文件只做两件事：把语义别名映射到 Semi 令牌 + 覆盖 Semi 的默认刻度
+ *
+ * 为什么要这一层别名而不是业务里直接写 `--semi-color-*`：
+ * 1. 语义名（--text-primary）比令牌名（--semi-color-text-0）更能表达意图，
+ *    业务代码里出现 `--semi-color-text-0` 时，读者必须先查 Semi 文档才知道
+ *    「0 是最重还是最轻」。
+ * 2. 换主题 / 换库时只改这一处映射，不用全项目搜索替换。
+ *
+ * **管理端固定暗色**（见 main.tsx）：body 上恒定 `theme-mode="dark"`，
+ * 所以这里的别名直接取 Semi 暗色档的值，不需要写两套。
+ */
+
+:root {
+  --header-height: 56px;
+}
+
+/*
+ * 语义别名 → Semi 令牌。
+ *
+ * 为什么写在 body 而不是 :root：
+ * Semi 2.x 把 --semi-* 声明在 body / body[theme-mode="dark"] 上（主题 SCSS，
+ * 由 main.tsx 引入）。写在 :root 的 var(--semi-*) 取不到值，会让整条声明失效
+ * （表现为背景透明、文字变成继承色）。
+ */
+body {
+  --brand: var(--semi-color-primary);
+  --brand-hover: var(--semi-color-primary-hover);
+  --brand-active: var(--semi-color-primary-active);
+
+  /*
+   * 背景三层，直接对齐 Semi 的 bg 刻度。
+   *
+   * 之前管理端自造了 --zw-bg-frame(#edeff2) 作为页面灰底，
+   * 结果是「Semi 组件用 bg-0，我们的页面用另一套灰」，同一个界面里
+   * 两套背景体系并存——这是「后台与 Semi Design 不沾边」的根源之一。
+   *
+   * 现在：页面底 = bg-0（最深），卡片 = bg-1（亮一档），浮层 = bg-2。
+   * 与 Semi 官方中后台的层次完全一致，暗色下自动生效。
+   */
+  --bg-base: var(--semi-color-bg-0);
+  --bg-card: var(--semi-color-bg-1);
+  --bg-elevated: var(--semi-color-bg-2);
+
+  /* 浅底与交互态：用 Semi 的 fill 刻度（半透明，叠加时自动适配下层） */
+  --bg-subtle: var(--semi-color-fill-0);
+  --bg-hover: var(--semi-color-fill-1);
+  --bg-active: var(--semi-color-fill-2);
+
+  /*
+   * 文字四档直接取 Semi 的 text 刻度。
+   *
+   * 暗色下 Semi 的 text-0 是 rgba(249,249,249,1)≈纯白，
+   * text-1 是 80%、text-2 是 60%、text-3 是 35%。
+   * 在 bg-1(#232429) 上，60% 白的对比度约 6.6:1，远超 AA 标准；
+   * 35% 约 3.3:1，只够装饰性内容——与 Semi 官方的用法一致。
+   *
+   * **红线：不要把承载必要信息的文字放在 tertiary**。
+   * 表单说明、字段提示、错误原因等必须用 secondary。
+   */
+  --text-primary: var(--semi-color-text-0);
+  --text-secondary: var(--semi-color-text-2);
+  --text-tertiary: var(--semi-color-text-3);
+  --text-on-brand: var(--semi-color-white);
+  /* 危险色文字：Semi 的 danger 在暗色下亮度足够，可直接当正文色用 */
+  --text-danger: var(--semi-color-danger);
+
+  --border-default: var(--semi-color-border);
+  --border-strong: var(--semi-color-border);
+
+  --brand-subtle: var(--semi-color-primary-light-default);
+  --brand-border: var(--semi-color-primary-light-active);
+  --success: var(--semi-color-success);
+  --success-subtle: var(--semi-color-success-light-default);
+  --warning: var(--semi-color-warning);
+  --warning-subtle: var(--semi-color-warning-light-default);
+  --danger: var(--semi-color-danger);
+  --danger-subtle: var(--semi-color-danger-light-default);
+
+  --radius-xs: var(--semi-border-radius-small);
+  --radius-sm: var(--semi-border-radius-small);
+  --radius-md: var(--semi-border-radius-medium);
+  --radius-lg: var(--semi-border-radius-large);
+  --radius-full: var(--semi-border-radius-full);
+
+  --font-sans: var(--zw-font-sans);
+  --font-mono: var(--zw-font-mono);
+
+  /*
+   * 字号四档：与桌面端、Semi 完全同源（12 / 14 / 16 / 20）。
+   *
+   * 之前管理端各组件直接写字面量（11/13/15/17/22/24/26/44），
+   * 同一个页面里出现六七种字号，层级反而看不出来。
+   * 现在只允许四档，需要更强层级时靠字重与颜色，而不是继续加字号。
+   */
+  --text-sm: var(--zw-font-size-sm);
+  --text-md: var(--zw-font-size-md);
+  --text-lg: var(--zw-font-size-lg);
+  --text-xl: var(--zw-font-size-xl);
+  /* 展示级：只给落地页主标题用，应用内界面不要引用 */
+  --text-display: var(--zw-font-size-display);
+
+  --weight-regular: var(--zw-weight-regular);
+  --weight-medium: var(--zw-weight-medium);
+  --weight-semibold: var(--zw-weight-semibold);
+
+  --leading-tight: var(--zw-leading-tight);
+  --leading-normal: var(--zw-leading-normal);
+  --leading-relaxed: var(--zw-leading-relaxed);
+
+  --space-2xs: var(--zw-space-2xs);
+  --space-xs: var(--zw-space-xs);
+  --space-h-xs: var(--zw-space-h-xs);
+  --space-sm: var(--zw-space-sm);
+  --space-h-sm: var(--zw-space-h-sm);
+  --space-md: var(--zw-space-md);
+  --space-lg: var(--zw-space-lg);
+  --space-xl: var(--zw-space-xl);
+  --space-2xl: var(--zw-space-2xl);
+  --space-3xl: var(--zw-space-3xl);
+  --space-4xl: var(--zw-space-4xl);
+
+  --control-sm: var(--zw-control-sm);
+  --control-md: var(--zw-control-md);
+  --control-lg: var(--zw-control-lg);
+
+  --shadow-popup: var(--semi-shadow-elevated);
+  --shadow-overlay: var(--semi-shadow-elevated);
+  --duration-faster: var(--zw-duration-faster);
+  --ease-out: var(--zw-ease-out);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * 统一 Semi 组件的字体族。
+ *
+ * Semi 的 `$font-family-regular` 是编译期字面量（"Inter", ...），被写进
+ * 上百条组件规则，不是 CSS 变量，无法通过改 --semi-* 覆盖；而项目没有
+ * 打包 Inter，Windows 上实际命中 Microsoft YaHei，自建组件却走
+ * --font-sans 命中 Segoe UI，同页并排时中英文混排差异明显。
+ *
+ * 用属性子串匹配而非逐个列类名：Semi 有上百个组件类，逐个枚举必漏。
+ * 覆盖第三方库的编译期字面量用 !important 是正当且更稳定的做法
+ * （Semi 各组件规则特异性从 (0,1,0) 到 (0,6,0) 不等）。
+ */
+body [class*='semi-'] {
+  font-family: var(--font-sans) !important;
+}
+
+/*
+ * 按钮字重统一为 400。
+ *
+ * Semi 的 .semi-button 及尺寸修饰类硬编码 font-weight: 600，比正文重两档，
+ * 成排出现时显得笨重。需要更强层级时用主题色，而不是加粗。
+ */
+body .semi-button,
+body .semi-button-size-small,
+body .semi-button-size-large {
+  font-weight: var(--weight-regular) !important;
+}
+
+/* ==========================================================================
+ * Semi Nav（Console 侧栏导航）
+ *
+ * 骨架交给 Semi（折叠、Tooltip、键盘导航都是白送的），
+ * 这里只把它的默认刻度对齐到我们的规范。
+ *
+ * **特异性说明（踩过的坑）**：
+ * Semi 自己的规则里有 `.semi-navigation-list > .semi-navigation-item`
+ * （特异性 0,2,0）和 `.semi-navigation-item-normal:hover.semi-navigation-item-selected`
+ * （0,3,0）。如果只写 `body .semi-navigation-item`（0,1,1）和
+ * `body .semi-navigation-item-selected`（0,1,1），会：
+ * - 被前者的 font-weight: 600 压掉
+ * - hover 选中项时被 Semi 的灰色 hover 底覆盖，品牌色高亮消失
+ *
+ * 因此选中态统一用 `.semi-navigation-item.semi-navigation-item-selected`
+ * （0,2,1）并显式补 :hover 变体，顺序放在「未选中项」之后。
+ * ========================================================================== */
+
+/* 未选中项：secondary 文字，hover 转 primary（Semi 默认用 text-0，偏重） */
+body .semi-navigation-item {
+  color: var(--text-secondary);
+}
+
+body .semi-navigation-item:hover:not(.semi-navigation-item-selected) {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/*
+ * 选中项：品牌浅底 + 品牌色文字 + medium 字重。
+ *
+ * 选择器写两次类名把特异性抬到 (0,2,1)，压过 Semi 的
+ * `.semi-navigation-list > .semi-navigation-item { font-weight: 600 }`。
+ * :hover 变体必须显式写——否则悬停时被 Semi 的
+ * `.semi-navigation-item-normal:hover.semi-navigation-item-selected`
+ * （0,3,0）覆盖成灰色底，高亮瞬间消失。
+ */
+body .semi-navigation-item.semi-navigation-item-selected,
+body .semi-navigation-item.semi-navigation-item-selected:hover {
+  color: var(--brand);
+  background: var(--brand-subtle);
+  font-weight: var(--weight-medium);
+}
+
+body .semi-navigation-item.semi-navigation-item-selected .semi-navigation-item-icon {
+  color: var(--brand);
+}
+
+/*
+ * 分组标题（Nav.Sub 的标题行）：作为「分组标签」而不是可点的导航项。
+ *
+ * **特异性必须够高**。Semi 自己有三条规则会覆盖这里：
+ * - `.semi-navigation-sub-wrap .semi-navigation-sub-title`（0,2,0）→ 14px / 20px
+ * - `.semi-navigation-list > .semi-navigation-item > .semi-navigation-sub-title`（0,3,0）→ font-weight 600
+ * - `.semi-navigation-vertical .semi-navigation-list > .semi-navigation-sub-wrap > .semi-navigation-sub-title`
+ *   （0,4,0）→ color text-0
+ *
+ * 实测只写 `body .semi-navigation-sub-title`（0,1,1）时，三项全部被压掉，
+ * 分组标题渲染成 14px/600/纯白，比它下面的导航项（14px/400/60% 白）还重，
+ * 视觉上「分组名」比「组内条目」更抢眼，层级完全反了。
+ *
+ * 因此这里显式沿用它最深的那条链路（0,4,1），逐项夺回控制权。
+ */
+body .semi-navigation-vertical .semi-navigation-list > .semi-navigation-sub-wrap > .semi-navigation-sub-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Nav 容器：去掉 Semi 默认底色，交给 .sider 控制 */
+body .semi-navigation-vertical {
+  background: transparent;
+}
+
+/* ==========================================================================
+ * Semi Card（管理端所有区块的容器）
+ *
+ * Semi 的 Card 默认有三处与中后台高密度页面不符：
+ * 1. **背景用 bg-0**（页面底色），卡片与页面同色，只靠 1px 描边区分——
+ *    暗色下 bg-0 是 #16161a，卡片看起来像「页面挖了个框」而不是「浮起一块」。
+ *    这里改成 bg-1（#232429，亮一档），与侧栏同层，层次才立得住。
+ * 2. padding 20px，让「一屏只能放一张卡」，表格行数被挤掉。
+ * 3. 标题 16px/700，比页面标题（16px/600）还重，层级颠倒。
+ *
+ * 收到 12/16 padding、标题 14px/600 后，层级为
+ * 「页面 16 > 区块 14 > 正文 14/400」。
+ * ========================================================================== */
+
+body .semi-card {
+  background-color: var(--bg-card);
+}
+
+body .semi-card-header {
+  padding: var(--space-md) var(--space-lg);
+}
+
+body .semi-card-header-wrapper-title .semi-typography,
+body .semi-card-header-wrapper-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+body .semi-card-body {
+  padding: var(--space-lg);
+  font-size: var(--text-md);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+ * Semi Table
+ *
+ * 暗色下 Semi 表格的行分隔线用 border，与卡片边框同色，
+ * 密集行里几乎看不出分行。这里把表头底与行 hover 底明确指到 fill 刻度。
+ * ========================================================================== */
+
+body .semi-table-thead > .semi-table-row > .semi-table-row-head {
+  background: var(--bg-subtle);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+body .semi-table-tbody > .semi-table-row:hover > .semi-table-row-cell {
+  background: var(--bg-hover);
+}
+
+/* 表格内的空态：Semi 默认 48px 上下留白，密集页面里过于空旷 */
+body .semi-table-placeholder {
+  background: transparent;
+}
+
+/* ==========================================================================
+ * Semi Tabs
+ *
+ * 用 line 形态（底部指示条）作为管理端的主标签页，与 Semi 官方示例一致。
+ * Semi 默认字号 14、padding 较大，这里只收 padding，不动字号。
+ * ========================================================================== */
+
+body .semi-tabs-bar-line .semi-tabs-tab {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--text-secondary);
+}
+
+body .semi-tabs-bar-line .semi-tabs-tab-active {
+  color: var(--brand);
+  font-weight: var(--weight-medium);
+}
+
+/* ==========================================================================
+ * 滚动条
+ * ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--semi-color-fill-2);
+  border-radius: var(--zw-radius-xs);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--semi-color-tertiary);
+}

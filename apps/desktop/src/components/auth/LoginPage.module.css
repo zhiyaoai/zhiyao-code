@@ -1,0 +1,111 @@
+/* 登录页：整页外壳色打底，卡片浮在上面。
+   用 --bg-frame 而不是 --bg-base：浅色下 base 与卡片同为白色，
+   卡片会完全融进背景，看不出边界。 */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: var(--bg-frame);
+}
+
+.card {
+  width: 360px;
+  padding: var(--space-3xl);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-popup);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.error {
+  padding: var(--space-sm) var(--space-h-sm);
+  font-size: var(--text-sm);
+  color: var(--danger);
+  background: var(--danger-subtle);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  line-height: var(--leading-normal);
+}
+
+/* ===== 设备授权码展示 ===== */
+
+.deviceCodeBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.deviceCodeLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/*
+ * 短码：等宽 + 大字距。
+ * 用户要把这串字符和浏览器里显示的那串逐字对照，
+ * 等宽字体能让 O/0、l/1 这类易混字符更容易分辨。
+ *
+ * 字号用 xl(20px) 而不是 24px：四档字号是硬约束，
+ * 24px 会打破与设置页、对话框标题的层级关系；
+ * 靠 letter-spacing 与等宽体已经足够让它成为视觉焦点。
+ */
+.deviceCode {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 3px;
+  color: var(--text-primary);
+}
+
+.copyBtn {
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--brand);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  text-decoration: underline;
+}
+
+/* 验证页地址：可读但弱化，避免抢走短码的视觉重心 */
+.uri {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  word-break: break-all;
+}

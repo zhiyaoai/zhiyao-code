@@ -1,0 +1,46 @@
+/*
+ * 错误边界的兜底界面。
+ * 用语义色而非硬编码，跟随明暗主题。
+ */
+.fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-xs);
+  height: 100%;
+  padding: var(--space-lg);
+  background: var(--bg-panel);
+  border-radius: var(--panel-radius);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.message {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+.retry {
+  margin-top: var(--space-xs);
+  padding: var(--space-2xs) var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: var(--bg-active);
+}

@@ -1,0 +1,655 @@
+/**
+ * 桌面端全局样式。
+ *
+ * 结构（三层，不要跨层写值）：
+ * 1. **值层**：@zywork/design-tokens/base.css 定义 --zw-*，
+ *    是全产品唯一来源。本文件不写任何色值/尺寸字面量。
+ * 2. **别名层**：本文件把 --zw-* 映射为业务语义名（--bg-frame / --text-primary 等），
+ *    组件只引用别名。这样换一套值层就能整体换肤。
+ * 3. **基础样式**：reset、滚动条、字体。
+ *
+ * 布局模型：卡片式（对齐 Trae）。
+ * 外壳画布 --bg-frame 上浮着白色圆角卡片 --bg-panel，
+ * 卡片之间留 3px 间隙透出外壳色，靠明度差 + 间隙表达层次，不画分隔线。
+ *
+ * 注意所有变量都写在 body 而不是 :root：
+ * Semi 2.x 的 --semi-* 声明在 body / body[theme-mode="dark"] 上，
+ * 写在 :root 的 var(--semi-*) 会因为取不到值而整条失效（背景变透明）。
+ */
+
+body {
+  /* ===== 品牌色（值由 design-tokens 的 applyBrandTokens 注入，
+     这里只写首屏兜底，避免 JS 加载前闪烁） ===== */
+  --semi-color-primary: #6366f1;
+  --semi-color-primary-hover: #818cf8;
+  --semi-color-primary-active: #4f46e5;
+  --semi-color-primary-disabled: rgba(99, 102, 241, 0.35);
+  --semi-color-focus-border: #6366f1;
+
+  color-scheme: light;
+
+  /* ===== 背景别名 → 值层 ===== */
+  --bg-frame: var(--zw-bg-frame);
+  --bg-panel: var(--zw-bg-panel);
+  --bg-base: var(--zw-bg-base);
+  /*
+   * 卡片底色：白色。
+   *
+   * 与管理端同名变量保持一致（那里也是 --zw-bg-panel）。
+   * 之前桌面端漏了这个定义，用到它的地方（技能卡片）背景变透明，
+   * 直接露出父容器的浅灰底，整片看起来「比预期深一档」。
+   */
+  --bg-card: var(--zw-bg-panel);
+  /*
+   * 面板头部专用：比面板正文亮/暗一档，形成层次。
+   *
+   * 之前直接等于 --bg-panel，导致所有面板头部与正文同色，
+   * 只能靠一条 1px 边框区分，深色下几乎看不出头部边界。
+   * 用 color-mix 与前景色混合半档，明暗两档自动适配：
+   * - 浅色：叠加少量黑 → 略深于白底
+   * - 深色：叠加少量白 → 略亮于 #232429
+   */
+  --bg-elevated: color-mix(in srgb, var(--zw-bg-panel) 92%, var(--zw-text-primary) 8%);
+  --bg-overlay: var(--zw-bg-overlay);
+  --bg-subtle: var(--zw-bg-subtle);
+  --bg-hover: var(--zw-bg-hover);
+  --bg-active: var(--zw-bg-active);
+
+  /* ===== 文本 / 边框别名 ===== */
+  --text-primary: var(--zw-text-primary);
+  --text-secondary: var(--zw-text-secondary);
+  --text-tertiary: var(--zw-text-tertiary);
+  --text-disabled: var(--zw-text-tertiary);
+  --border-default: var(--zw-border-default);
+  --border-strong: var(--zw-border-strong);
+  /* 压暗基准：把面板色往暗里调时用，见 base.css 说明 */
+  --shade: var(--zw-shade);
+
+  /* ===== 品牌 / 语义色别名 ===== */
+  --brand: var(--semi-color-primary);
+  --brand-hover: var(--semi-color-primary-hover);
+  --brand-active: var(--semi-color-primary-active);
+  --success: var(--zw-success);
+  --warning: var(--zw-warning);
+  --danger: var(--zw-danger);
+
+  /* 语义浅底：直接用值层的浅色档，不再用 color-mix 现算（避免两处不一致） */
+  --brand-subtle: color-mix(in srgb, var(--semi-color-primary) 10%, transparent);
+  --brand-border: color-mix(in srgb, var(--semi-color-primary) 40%, transparent);
+  --success-subtle: var(--zw-success-light);
+  --success-border: color-mix(in srgb, var(--zw-success) 35%, transparent);
+  --danger-subtle: var(--zw-danger-light);
+  --danger-border: color-mix(in srgb, var(--zw-danger) 30%, transparent);
+  --warning-subtle: var(--zw-warning-light);
+  --warning-border: color-mix(in srgb, var(--zw-warning) 40%, transparent);
+
+  /* 品牌色底上的文字 */
+  --text-on-brand: #ffffff;
+  --text-on-brand-weak: rgba(255, 255, 255, 0.75);
+
+  /* ===== 圆角别名 ===== */
+  --radius-xs: var(--zw-radius-xs);
+  --radius-sm: var(--zw-radius-sm);
+  --radius-md: var(--zw-radius-md);
+  --radius-lg: var(--zw-radius-lg);
+
+  /* ===== 字体 / 字号 / 字重 / 行高别名 ===== */
+  --font-sans: var(--zw-font-sans);
+  --font-mono: var(--zw-font-mono);
+  --text-sm: var(--zw-font-size-sm);
+  --text-md: var(--zw-font-size-md);
+  /* 长文正文（对话/Markdown）：比 UI 控件小一档，避免大段中文过于松散 */
+  --text-body: var(--zw-font-size-body);
+  --text-lg: var(--zw-font-size-lg);
+  --text-xl: var(--zw-font-size-xl);
+  --weight-regular: var(--zw-weight-regular);
+  --weight-medium: var(--zw-weight-medium);
+  --weight-semibold: var(--zw-weight-semibold);
+  /* 代码字重：比正文重一档，让代码块与说明文字有明确层次 */
+  --weight-code: var(--zw-weight-code);
+  --weight-code-gutter: var(--zw-weight-code-gutter);
+  --weight-button: var(--zw-weight-button);
+  --leading-tight: var(--zw-leading-tight);
+  --leading-normal: var(--zw-leading-normal);
+  --leading-relaxed: var(--zw-leading-relaxed);
+
+  /* ===== 间距别名 ===== */
+  --space-0: var(--zw-space-0);
+  --space-2xs: var(--zw-space-2xs);
+  --space-xs: var(--zw-space-xs);
+  --space-h-xs: var(--zw-space-h-xs);
+  --space-sm: var(--zw-space-sm);
+  --space-h-sm: var(--zw-space-h-sm);
+  --space-md: var(--zw-space-md);
+  --space-lg: var(--zw-space-lg);
+  --space-xl: var(--zw-space-xl);
+  --space-2xl: var(--zw-space-2xl);
+  --space-3xl: var(--zw-space-3xl);
+  --space-4xl: var(--zw-space-4xl);
+
+  /* ===== 图标 / 控件 / IDE 尺寸别名 ===== */
+  --icon-2xs: var(--zw-icon-2xs);
+  --icon-xs: var(--zw-icon-xs);
+  --icon-sm: var(--zw-icon-sm);
+  --icon-md: var(--zw-icon-md);
+  --icon-lg: var(--zw-icon-lg);
+  --control-sm: var(--zw-control-sm);
+  --control-md: var(--zw-control-md);
+  --control-lg: var(--zw-control-lg);
+  --row-tree: var(--zw-row-tree);
+  --row-status: var(--zw-row-status);
+  --activitybar-width: var(--zw-activitybar-width);
+  --titlebar-height: var(--zw-titlebar-height);
+  --statusbar-height: var(--zw-statusbar-height);
+  --layout-gap: var(--zw-layout-gap);
+  --layout-inset: var(--zw-layout-inset);
+  --panel-radius: var(--zw-panel-radius);
+  /* 浮层列表项高度：标题栏下拉 / 历史会话气泡 / 命令面板共用 */
+  --overlay-item-height: var(--zw-overlay-item-height);
+
+  /* ===== 对话面板尺寸别名 ===== */
+  --chat-padding: var(--zw-chat-padding);
+  --chat-line-height: var(--zw-chat-line-height);
+  /* 代码专用行高：比正文紧一档，见 base.css 说明 */
+  --code-line-height: var(--zw-code-line-height);
+  --chat-paragraph-gap: var(--zw-chat-paragraph-gap);
+  --chat-message-gap: var(--zw-chat-message-gap);
+  --chat-bubble-radius: var(--zw-chat-bubble-radius);
+  --chat-bubble-max-width: var(--zw-chat-bubble-max-width);
+  --chat-avatar-size: var(--zw-chat-avatar-size);
+  --chat-header-icon: var(--zw-chat-header-icon);
+  --chat-header-icon-gap: var(--zw-chat-header-icon-gap);
+
+  /* ===== 动效 / 阴影别名 ===== */
+  --duration-fastest: var(--zw-duration-fastest);
+  --duration-faster: var(--zw-duration-faster);
+  --duration-fast: var(--zw-duration-fast);
+  --duration-normal: var(--zw-duration-normal);
+  --ease-standard: var(--zw-ease-standard);
+  --ease-out: var(--zw-ease-out);
+  --shadow-popup: var(--zw-shadow-popup);
+  --shadow-overlay: var(--zw-shadow-overlay);
+
+  /* ===== 标题栏平台避让 =====
+     frameless 窗口上原生控件浮在渲染内容之上：
+     Windows 的窗口按钮（titleBarOverlay）占右上 138px，
+     macOS 的红绿灯占左上 78px。按 body[data-platform] 赋值。 */
+  --titlebar-inset-left: 0px;
+  --titlebar-inset-right: 0px;
+}
+
+body[data-platform='win32'] {
+  --titlebar-inset-right: 138px;
+}
+
+body[data-platform='darwin'] {
+  --titlebar-inset-left: 78px;
+}
+
+/*
+ * 暗色档只声明 color-scheme。
+ *
+ * 这里原本还覆盖了 --semi-color-primary-light-default/hover/active 三个变量，
+ * 但那是死代码：applyBrandTokens()（tokens.ts）把它们以 inline style
+ * 写在 body 上，inline 优先级高于任何选择器，这三行永远不会生效。
+ * 品牌浅色档的唯一来源是 packages/design-tokens/src/tokens.ts 的 cssBrandTokens。
+ */
+body[theme-mode='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * 字体族覆盖：必须压过 Semi 的两条 body 规则。
+ *
+ * 实测（CDP 抓 document.styleSheets）Semi 编译出的规则是：
+ *   body, body[theme-mode="dark"] .semi-always-light, :host, ...   → (0,0,1)
+ *   body[theme-mode="dark"], body .semi-always-dark, :host([...])   → (0,1,1)  ← 深色时命中
+ * 两条都把 font-family 写成字面量 "Inter", ...。
+ *
+ * 深色模式下生效的是第二条，特异性 (0,1,1)。所以这里也必须到 (0,1,1)
+ * 以上，并且要同时覆盖浅色与深色：
+ *   html body                  → (0,0,2)  覆盖浅色那条
+ *   html body[theme-mode]      → (0,1,2)  覆盖深色那条
+ *
+ * 之前只写 `html body`（0,0,2），浅色下能赢、深色下被 (0,1,1) 压过，
+ * 表现为「切到深色后字体又变回 Inter」。两条一起写才是稳定的。
+ *
+ * 不用 `!important`：这里是全局基础样式，用特异性解决更可控，
+ * 也避免后续想局部换字体时被 important 挡住。
+ */
+html body,
+html body[theme-mode] {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  /*
+   * 全局字重显式声明 400。
+   *
+   * 第 3 条需求「普通层次的字重应该与图标的粗细一致」：
+   * Semi 线性图标的笔画约 1.5px（在 20px 画布上），
+   * 对应文字侧最接近的视觉重量就是 regular(400)。
+   * 显式写出来而不是依赖浏览器默认值——Windows 下不同字体的
+   * 默认字重可能被系统替换成 350/450，导致与图标不匹配。
+   */
+  font-weight: var(--weight-regular);
+  color: var(--text-primary);
+  background: var(--bg-frame);
+  overflow: hidden;
+  /* 禁用整页拖拽选中，编辑器区域单独开启 */
+  user-select: none;
+  /* 字体渲染：让细字重在 Windows 上不发虚 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+ * 统一 Semi 组件的字体族（第 4 条需求）。
+ *
+ * 为什么必须显式覆盖：
+ * Semi 的 `$font-family-regular` 是编译期字面量，被写进了 160+ 条组件规则里
+ * （`.semi-button{font-family:"Inter",-apple-system,BlinkMacSystemFont,
+ * "PingFang SC",...,"Microsoft YaHei","Segoe UI",...}`），不是 CSS 变量，
+ * 无法通过改 `--semi-*` 覆盖。
+ *
+ * 而项目没有打包 Inter：Windows 上 -apple-system / BlinkMacSystemFont /
+ * PingFang SC / Hiragino Sans GB 全部无效，实际命中的是 **Microsoft YaHei**；
+ * 自建组件走 `--font-sans` 命中的是 **Segoe UI**。于是同一个界面里
+ * 「Semi 按钮」和「自建标题」是两套字形，中英文混排时尤其明显。
+ *
+ * **为什么这里必须用 `!important`**：
+ * Semi 的字体规则特异性并不统一，实测同一份 CSS 里既有
+ * `.semi-button`（0,1,0），也有 `.semi-typography-h3.semi-typography`（0,2,0），
+ * 最高到 `.semi-steps-*` 的 6 个类（0,6,0）。想靠堆叠选择器压过全部，
+ * 得写到 `html body [class*='semi-'][class*='semi-']...` 这种不可读的形态，
+ * 而且 Semi 升级后特异性一变又会失效。
+ * 覆盖第三方库的编译期字面量，`!important` 是正当且更稳定的做法——
+ * 这类规则本身不会被业务代码再覆盖（业务层不应单独改某个 Semi 组件的字体）。
+ *
+ * 用属性子串匹配而不是逐个列组件类名，是因为 Semi 有上百个组件类，
+ * 逐个枚举必然漏（漏一个就还是一块「异类字体」）。
+ *
+ * 唯一需要排除的是代码类：Semi 的 json-viewer 用等宽字体，
+ * 但它不在本项目使用范围内，且等宽规则本身是 `.semi-json-viewer-*`
+ * 的独立声明，被这里覆盖也只是回退到 sans，不会破坏布局。
+ */
+html body [class*='semi-'] {
+  font-family: var(--font-sans) !important;
+}
+
+/*
+ * 统一 Semi 按钮字重为 --weight-button（400）。
+ *
+ * Semi 的 `.semi-button` / `-size-small` / `-size-large` 都硬编码
+ * `font-weight: 600`，比全局正文 400 重两档。设置页里并排的
+ * 「缩小 / 重置 / 放大」「退出登录」「添加服务器」因此显得笨重。
+ *
+ * 用 `html body` 前缀把特异性抬到 (0,1,2) 并配 `!important`：
+ * 这些是第三方库的编译期字面量，且尺寸修饰类（0,2,0）也会声明字重，
+ * 不这么做就得为 small/large/各 theme 逐个写一遍。
+ */
+html body .semi-button,
+html body .semi-button-size-small,
+html body .semi-button-size-large {
+  font-weight: var(--weight-button) !important;
+}
+
+/*
+ * Semi 按钮字号：全部按尺寸档收敛，不再让各处单独覆盖。
+ *
+ * 之前的问题：Semi 的 small 只是把高度变 24px，字号仍是 14px；
+ * 于是「设置页小按钮」「文件树打开按钮」「审批卡片按钮」被各组件
+ * 用双类名单独压成 12px，而漏掉的按钮仍是 14px，同一个界面出现两档。
+ *
+ * 统一规则：
+ * - small（24px 高）→ 12px，与浮层列表项、面板小控件同档
+ * - default（32px 高）→ 14px，与正文同档
+ * - large（40px 高）→ 16px，与标题同档
+ * 尺寸与字号保持 1:1 的固定比例，任何新按钮都不需要再写字号。
+ */
+html body .semi-button-size-small {
+  font-size: var(--text-sm) !important;
+}
+
+html body .semi-button-size-large {
+  font-size: var(--text-lg) !important;
+}
+
+/*
+ * 把 Semi 的浮层令牌接到我们自己的浮层规范上（第 1 条需求）。
+ *
+ * Semi 的 Popover / Dropdown / Select 浮层统一读这三个变量：
+ *   --semi-shadow-elevated   浮层阴影
+ *   --semi-color-bg-3        浮层背景
+ *   --semi-border-radius-medium 浮层圆角
+ * 直接改这三个变量，所有 Semi 浮层（模型选择、审批选择、分支选择…）
+ * 就与标题栏下拉 / 历史会话气泡自动一致，不需要逐个组件传
+ * dropdownClassName 再写一遍样式。
+ *
+ * 注意：必须写在 body 上而不是 :root——Semi 自己在
+ * `body, body[theme-mode=dark]` 里定义这些变量，
+ * 同一层级的后写规则才能覆盖。
+ */
+html body,
+html body[theme-mode] {
+  --semi-shadow-elevated: var(--shadow-overlay);
+  --semi-color-bg-3: var(--bg-overlay);
+  --semi-border-radius-medium: var(--radius-md);
+
+  /*
+   * Semi 的填充色接到我们的带蓝中性色上。
+   *
+   * 为什么必须覆盖：Semi 的 fill-0/1/2 定义是
+   *   rgba(var(--semi-grey-8), .05/.09/.13)
+   * 而 --semi-grey-8 是**纯中性灰（R=G=B）**，与我们的 --zw-grey-*
+   * （注入了品牌色相 H239）不是同一套。两者混排时，AI 头像、
+   * Markdown 代码块、编辑器当前行、标题栏搜索框会呈现「暖灰」，
+   * 而周围所有自建元素是「冷灰」——同一屏里出现两种灰调，肉眼很别扭。
+   *
+   * **必须用实色而不是 rgba**：这几个填充永远叠在白面板上，背景固定。
+   * 用半透明会按 alpha 稀释色相——基准色 B-R=10，0.05 透明度后
+   * 只剩 0.5，肉眼完全看不出蓝味（实测 #f4f4f4 完全中性）。
+   * 实色则把蓝味完整保留（B-R=5~8），与外壳 #edeff2 同一强度。
+   */
+  --semi-color-fill-0: #f4f5f9;
+  --semi-color-fill-1: #ebedf2;
+  --semi-color-fill-2: #e3e5eb;
+}
+
+/*
+ * 暗色档：fill 系列必须跟着换。
+ *
+ * 上面的浅色实色写在 `html body[theme-mode]` 里，这个选择器在深色下
+ * **同样命中**——如果这里不覆盖，深色模式拿到的仍是 #f4f5f9 这类近白色。
+ * 表现就是截图里的样子：输入框、Markdown 行内代码、AI 头像底
+ * 在深色面板上是一块块发白的色块，文字压在上面几乎看不清。
+ *
+ * 取值对齐 Semi 官方暗色定义（white 12% / 16% / 20%），
+ * 与我们的 --zw-bg-hover(12%) / --zw-bg-active(16%) 同一档，
+ * 这样「Semi 控件」与「自建元素」在深色下的层级完全一致。
+ *
+ * 暗色下用半透明而不是实色：半透明白叠在 #232429 面板上，
+ * 能自然继承面板的深色调；实色白会变成一块「贴上去的亮片」。
+ */
+html body[theme-mode='dark'] {
+  --semi-color-fill-0: rgba(255, 255, 255, 0.12);
+  --semi-color-fill-1: rgba(255, 255, 255, 0.16);
+  --semi-color-fill-2: rgba(255, 255, 255, 0.2);
+}
+
+/*
+ * Semi 浮层容器：去掉自带描边感，统一用我们的阴影分层。
+ * `.semi-popover-wrapper` 与 `.semi-dropdown-wrapper` 是两类浮层的根，
+ * 它们的圆角/背景已由上面的变量接管，这里补两件事：
+ * 1. 不画边框（描边会让浮层像「第二个面板」）
+ * 2. 裁掉子元素溢出（选项行的 hover 底色是方角，不裁会顶穿圆角）
+ */
+html body .semi-popover-wrapper,
+html body .semi-dropdown-wrapper {
+  border: none;
+  overflow: hidden;
+}
+
+/*
+ * Select 下拉项：对齐浮层列表项规范（12px / 26px / regular / secondary）。
+ *
+ * Semi 默认是 14px + 8px 上下内边距（约 36px 高），在输入框上方
+ * 弹出时又高又重。改成与顶部菜单同一套：26px 行高、12px 字号、
+ * 左右 8px 内边距（外层列表容器另有 4px，合计 12px）。
+ * 选中态见下方「去掉对号」一段。
+ */
+html body .semi-select-option {
+  height: var(--overlay-item-height);
+  padding: 0 var(--space-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+  line-height: var(--overlay-item-height);
+  border-radius: var(--radius-sm);
+}
+
+html body .semi-select-option:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/*
+ * 自绘选项行（renderOptionItem）。
+ *
+ * 关键：**盒模型由全局统一，组件不要再写 padding / height / font-size**。
+ *
+ * 这里踩过一个不易察觉的坑：Semi 的自绘行会同时挂
+ * `.semi-select-option` 和 `.semi-select-option-custom` 两个类，
+ * 而本文件里 `html body .semi-select-option` 的特异性是 (0,1,2)，
+ * 组件 module 里的 `.optionRow` 只有 (0,1,0)——组件写的内边距
+ * 永远被全局压掉。表现就是「选项文字贴着浮层边缘，没有内边距」。
+ *
+ * 所以这里只保留「自绘行不该继承的东西」（Semi 的 padding-left 12px
+ * 是给对号预留的），其余排版沿用上面的 `.semi-select-option` 规则。
+ */
+html body .semi-select-option-custom {
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+}
+
+/* 自绘行的选中态由组件自己表达（字重 + 主色），Semi 的底色不再叠加 */
+html body .semi-select-option-custom.semi-select-option-selected,
+html body .semi-select-option-custom.semi-select-option-focused {
+  background: transparent;
+}
+
+/*
+ * 分组标题（如「平台模型」「我的模型」）。
+ *
+ * 这里踩过一个真实的视觉 bug：分组标题与选项行原本**字号、行高、底色全同**，
+ * 只靠 tertiary 色区分，在白色浮层上看起来像「一个不可点的选项」，
+ * 用户会误以为点它没反应。
+ *
+ * 修复思路：靠**留白与位置**把组标签从列表里「抬」出来，而不是靠加大字号
+ * （浮层空间小，放大即溢出，见 §8.3）。
+ * - 上方 10px：与上一组的最后一项明显断开
+ * - 下方 4px：紧贴本组第一项，表达「这是本组的标题」
+ * - 去掉 Semi 默认的 32px 左缩进（那是给对号预留的，我们已去掉对号）
+ */
+html body .semi-select-group {
+  padding: var(--space-h-sm) var(--space-sm) var(--space-xs);
+  margin-top: 0;
+  border-top: none;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+/* 第一组不需要额外的顶部留白（浮层自身已有 4px 内边距） */
+html body .semi-select-group:first-child {
+  padding-top: var(--space-xs);
+}
+
+/*
+ * Select 触发器：抹掉 Semi 的滚动容器属性。
+ *
+ * Semi 给 `.semi-select` 写了 `max-height: 300px; overflow-y: auto`
+ * （semi.css:18844）。按 CSS 规范，一旦某个方向的 overflow 不是 visible，
+ * 另一个方向会被计算成 auto —— 于是出现一条**多余的横向滚动条**。
+ * 而 `.semi-select-selection` 是 `width: 100%` + `margin-left: 12px`，
+ * 必然比容器宽 12px，正好触发它。表现为输入框底部控件下方多一条灰条。
+ *
+ * 触发器本身永远只有一行文字，不需要任何滚动。
+ */
+html body .semi-select {
+  max-height: none;
+  overflow: visible;
+}
+
+/*
+ * Select 下拉选项：去掉选中态的对号。
+ *
+ * Semi 的 `.semi-select-option-icon` 是 12px 宽的占位 + 对号，
+ * 常态 `color: transparent` 隐藏、选中时显形。它占掉左侧 20px，
+ * 让每个选项的文字都比标题行缩进更多，在窄浮层里尤其明显。
+ *
+ * 去掉后选中态改用「主色文字 + medium 字重」表达——不依赖图标，
+ * 与顶部菜单、历史会话浮层的选中语言一致。
+ */
+html body .semi-select-option-icon {
+  display: none;
+}
+
+html body .semi-select-option-selected {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+  background: transparent;
+}
+
+html body .semi-select-option-selected:hover {
+  background: var(--bg-hover);
+}
+
+/*
+ * 选项列表容器：四边内边距统一 4px，与浮层列表项的内缩规则一致。
+ *
+ * 这是「Select 下拉没有内边距」的真实原因（用户反馈图 1）：
+ * Semi 给 `.semi-select-option-list-wrapper` 的默认内边距是 `4px 0`
+ * ——上下有、**左右为 0**。而选项行是 `width: 100%`，于是行背景
+ * 直接贴到气泡的左右边缘，hover 色块像「糊在边框上」。
+ *
+ * 对比会话历史气泡：它的选项行包在 `.body { padding: 0 4px }` 里，
+ * 所以有 4px 内缩。这里补上同样的左右内边距，两种浮层的
+ * 「hover 色块与气泡边缘的间距」就完全一致了。
+ */
+html body .semi-select-option-list-wrapper {
+  padding: var(--space-xs);
+}
+
+/* ==========================================================================
+ * 浮层菜单：全局唯一实现（对应 docs/08-UI设计规范.md §8.3）
+ *
+ * 为什么放在 global.css 而不是各组件 module.css：
+ * 标题栏下拉、文件树右键、终端标签栏浮层、历史会话气泡、消息导航浮层
+ * 原本各自抄了一份「--bg-overlay + radius-md + shadow-overlay + 26px 行」，
+ * 五份实现细节已经开始漂移（有的带 1px 描边、有的字号 14px）。
+ * 收敛成一组全局类，组件只负责定位，外观一律复用这里。
+ *
+ * 用法：
+ *   <div className={`${styles.menu} zw-overlay`}>      ← 容器（styles 只管 position）
+ *     <button className="zw-overlay-item">新建文件…</button>
+ *     <div className="zw-overlay-divider" />
+ *     <button className="zw-overlay-item zw-overlay-item-danger">删除</button>
+ *   </div>
+ * ========================================================================== */
+
+.zw-overlay {
+  padding: var(--space-xs) 0;
+  background: var(--bg-overlay);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+}
+
+/* 列表项：26px 行高 / 12px 字号 / regular / secondary，hover 转 primary */
+.zw-overlay-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  width: calc(100% - var(--space-sm));
+  height: var(--overlay-item-height);
+  margin: 0 var(--space-xs);
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.zw-overlay-item:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.zw-overlay-item:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+.zw-overlay-item:disabled:hover {
+  background: transparent;
+}
+
+.zw-overlay-item-danger {
+  color: var(--danger);
+}
+
+.zw-overlay-item-danger:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-subtle);
+}
+
+/* 快捷键提示：等宽 + tertiary，右对齐 */
+.zw-overlay-shortcut {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* 分隔线：左右内缩，不与菜单项边缘齐平 */
+.zw-overlay-divider {
+  height: 1px;
+  margin: var(--space-xs) var(--space-sm);
+  background: var(--border-default);
+}
+
+/* 浮层内的图标：抹平 Semi 默认外边距，避免行高被撑开 */
+.zw-overlay-item .semi-icon {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/* 滚动条（IDE 风格） */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--semi-color-fill-1);
+  border-radius: var(--radius-lg);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--semi-color-fill-2);
+  background-clip: content-box;
+}
+
+/* 可选中区域 */
+.selectable {
+  user-select: text;
+}

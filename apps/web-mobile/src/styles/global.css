@@ -1,0 +1,82 @@
+/**
+ * 移动审批台全局样式。
+ *
+ * 移动优先：基准按 375px 设计，向上响应式扩展。
+ * 安全区适配 iOS 刘海屏（env(safe-area-inset-*)）。
+ */
+
+:root {
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --header-height: 52px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/*
+ * 语义别名一律指向 Semi 的 token，不再维护第二套色值。
+ *
+ * 为什么写在 body 而不是 :root：
+ * Semi 2.x 把 --semi-* 声明在 body / body[theme-mode] 上（主题 SCSS，由 main.tsx 引入），
+ * 写在 :root 的 var(--semi-*) 取不到值，会让整条声明失效。
+ * 品牌色由 @zywork/design-tokens 注入到 body。
+ */
+body {
+  --brand: var(--semi-color-primary);
+  --brand-hover: var(--semi-color-primary-hover);
+  --brand-dark: var(--semi-color-primary-active);
+
+  /* 页面灰底：Semi 亮色的 bg-* 全是白，这里由 text-0 叠出 4% 的中性灰 */
+  --bg-base: color-mix(in srgb, var(--semi-color-text-0) 4%, var(--semi-color-bg-0));
+  --bg-card: var(--semi-color-bg-0);
+  --bg-soft: var(--semi-color-fill-0);
+
+  --text-primary: var(--semi-color-text-0);
+  --text-secondary: var(--semi-color-text-2);
+  --text-tertiary: var(--semi-color-text-3);
+
+  --border-default: var(--semi-color-border);
+
+  --success: var(--semi-color-success);
+  --warning: var(--semi-color-warning);
+  --danger: var(--semi-color-danger);
+
+  --radius-sm: var(--semi-border-radius-small);
+  --radius-md: var(--semi-border-radius-medium);
+  --radius-lg: var(--semi-border-radius-large);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  /* 禁止 iOS 双击缩放 */
+  touch-action: manipulation;
+}
+
+/* 移动端滚动条极简化 */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--semi-color-fill-2);
+  border-radius: var(--semi-border-radius-extra-small);
+}

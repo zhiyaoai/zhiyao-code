@@ -1,0 +1,302 @@
+/*
+ * 技能管理页样式。
+ *
+ * 页面骨架（内边距、标题、卡片容器）已由 PageShell + Semi Card 承担，
+ * 表单控件（Select / TextArea / Checkbox）由 Semi 提供。
+ * 这里只剩三类 Semi 没有现成组件的内容：
+ * 1. 图标上传控件
+ * 2. 附加文件编辑器（下拉 + 新建路径 + 内容编辑）
+ * 3. zip 导入的拖拽区与解析预览
+ */
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+/* ==================== 表单 ==================== */
+
+/*
+ * 弹窗内容区可滚动：正文 TextArea 很高，加上其余字段会超过视口。
+ * max-height 62vh 让标题与底部按钮始终可见。
+ */
+.formBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: var(--space-2xs);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.fieldLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.inlineFields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/*
+ * 正文编辑器：等宽字体 + 可纵向拉伸。
+ *
+ * 这是 Semi TextArea 的业务语义覆盖（写 Markdown 需要等宽与缩进可见），
+ * 不是改组件外观——边框、圆角、聚焦态仍由 Semi 管。
+ * 选择器指向组件内部的 textarea 元素，因此用后代选择器而不是直接命中根节点。
+ */
+.contentInput textarea {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  min-height: 200px;
+}
+
+.templateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.switchRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* ==================== 附加文件编辑器 ==================== */
+
+.filesEditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.filesHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.filesCount {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* 一行：文件下拉 + 新路径输入 + 添加/删除 */
+.filesBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+/* 文件下拉：撑满剩余宽度，路径较长时优先让它变宽 */
+.fileSelect {
+  flex: 1 1 180px;
+  min-width: 140px;
+}
+
+.filesEmpty {
+  margin: 0;
+  padding: var(--space-sm) 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-tertiary);
+}
+
+/* ==================== 图标上传 ==================== */
+
+.iconPicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/*
+ * 预览区固定 64×64：与桌面端技能卡片的图标尺寸接近，
+ * 运营看到的就是最终效果，不会「后台看着挺大、前台糊成一团」。
+ */
+.iconPreview {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-faster) var(--ease-out);
+}
+
+.iconPreview:hover {
+  border-color: var(--brand);
+}
+
+.iconPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.iconPlaceholder {
+  font-size: var(--text-xl);
+  color: var(--text-tertiary);
+}
+
+.iconMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.iconHint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-tertiary);
+}
+
+/* 列表里的缩略图 */
+.rowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.rowIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rowIconFallback {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-tertiary);
+}
+
+/* ==================== zip 导入 ==================== */
+
+/*
+ * 拖拽区：默认虚线边框，拖入时高亮。
+ * 不用 <input type=file> 直接裸露——浏览器默认样式各平台差异大，
+ * 而且「点击选择」与「拖进来」是同一个动作的两种入口，应该共用一个热区。
+ */
+.dropZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 140px;
+  padding: var(--space-lg);
+  text-align: center;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.dropZone:hover,
+.dropZoneActive {
+  border-color: var(--brand);
+  background: var(--brand-subtle);
+}
+
+.dropTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.dropHint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-tertiary);
+}
+
+/* 导入预览：解析结果的键值对，运营确认后再落库 */
+.previewGrid {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--space-2xs) var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.previewKey {
+  color: var(--text-tertiary);
+}
+
+.previewValue {
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.previewMono {
+  font-family: var(--font-mono);
+}
+
+/* 被跳过的文件列表：限高滚动，避免几十条把弹窗撑爆 */
+.skipList {
+  max-height: 120px;
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-tertiary);
+}
+
+.skipList li {
+  padding: 1px 0;
+}
+
+.importError {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-danger);
+  background: var(--danger-subtle);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+}

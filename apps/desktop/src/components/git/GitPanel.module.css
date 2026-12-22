@@ -1,0 +1,196 @@
+/* 底色由外层卡片提供，这里透明 */
+.container {
+  display: flex;
+  flex-direction: column;
+  /* flex 拉伸而非 height: 100%（见 Workbench.module.css 说明） */
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.center {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: var(--space-2xl);
+}
+
+/*
+ * 空态：与资源管理器完全一致（第 2 条需求）。
+ * 只留一行 12px 说明文字，去掉图标与标题——
+ * 侧栏四个面板的空态必须长得一样，否则切换视图时会有割裂感。
+ */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.emptyDesc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.header {
+  flex: 0 0 auto;
+  padding: var(--space-h-xs) var(--space-sm);
+}
+
+.branchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+}
+
+/* 分支行：图标 + Semi Select + 刷新 */
+.branchIcon {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: var(--icon-sm);
+}
+
+/* 只控制占位，边框/背景/高度交给 Semi Select 自己的 token */
+.branchSelect {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tracking {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.commitBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.section {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--bg-subtle);
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  transition: background var(--duration-faster) var(--ease-out);
+}
+
+.fileRow:hover {
+  background: var(--bg-hover);
+}
+
+.fileStatus {
+  flex: 0 0 auto;
+  width: 14px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--warning);
+}
+
+.fileStatus[data-status='M'] {
+  color: var(--warning);
+}
+
+.fileStatus[data-status='A'] {
+  color: var(--success);
+}
+
+.fileStatus[data-status='D'] {
+  color: var(--danger);
+}
+
+.fileStatus[data-status='U'] {
+  color: var(--text-secondary);
+}
+
+.filePath {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.cleanTip {
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+}
+
+.diffBox {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.diffHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--bg-overlay);
+}
+
+.diffText {
+  max-height: 320px;
+  margin: 0;
+  padding: var(--space-sm);
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  background: var(--bg-base);
+  user-select: text;
+  white-space: pre;
+}
+
+.commitRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.commitHash {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--brand-hover);
+}
+
+.commitMsg {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}

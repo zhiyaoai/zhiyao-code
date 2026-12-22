@@ -1,0 +1,49 @@
+# ============ 前端构建阶段 ============
+# 构建两个 Web 端：
+#   admin     → Console（公开区 + 工作区 + 管理区 + 运营区，B/C 合一的唯一入口）
+#   web-mobile → 移动审批台
+FROM node:20-alpine AS web-builder
+
+WORKDIR /repo
+
+# 先复制清单，利用层缓存。
+# 必须把 pnpm-lock.yaml 里出现的**所有** workspace 项目清单都复制进来，
+# 否则 `--frozen-lockfile` 会因为 workspace 项目集合不一致而报 ERR_PNPM_OUTDATED_LOCKFILE。
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json .npmrc ./
+COPY packages/protocol/package.json packages/protocol/
+COPY packages/agent-core/package.json packages/agent-core/
+COPY packages/tool-registry/package.json packages/tool-registry/
+COPY packages/design-tokens/package.json packages/design-tokens/
+COPY apps/admin/package.json apps/admin/
+COPY apps/web-mobile/package.json apps/web-mobile/
+COPY apps/desktop/package.json apps/desktop/
+COPY apps/cli/package.json apps/cli/
+
+RUN corepack enable \
+ && pnpm install --frozen-lockfile \
+      --filter @zywork/admin --filter @zywork/web-mobile
+
+# 复制源码
+COPY packages ./packages
+COPY apps/admin ./apps/admin
+COPY apps/web-mobile ./apps/web-mobile
+
+# 同源反代：前端用相对路径请求 API（由 Nginx 转发到 server）
+ENV VITE_API_BASE=""
+
+RUN pnpm --filter @zywork/admin build \
+ && pnpm --filter @zywork/web-mobile build
+
+# ============ 运行阶段 ============
+FROM nginx:1.27-alpine
+
+COPY --from=web-builder /repo/apps/admin/dist /usr/share/nginx/html/console
+COPY --from=web-builder /repo/apps/web-mobile/dist /usr/share/nginx/html/mobile
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -q --spider http://127.0.0.1/healthz || exit 1
+
+CMD ["nginx", "-g", "daemon off;"]

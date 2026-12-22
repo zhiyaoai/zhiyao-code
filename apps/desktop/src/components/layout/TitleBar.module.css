@@ -1,0 +1,477 @@
+/*
+ * 标题栏：logo + 菜单组 │ 项目名 │ 搜索组        [折叠][折叠][头像]
+ *
+ * 高度 38px（--titlebar-height），比普通控件高一档，
+ * 容纳 logo 与头像后不显拥挤（第 4 条需求）。
+ *
+ * 第 9 条需求：菜单 / 项目名 / 搜索三组「放一起、间距一致」。
+ * 实现方式是把它们全部放进同一个 .left 流里，组间用 1px 竖线分隔，
+ * 组内 gap 统一 --space-h-xs（6px），组间靠竖线的 margin 统一留白。
+ * 不再用 justify-content: center 把搜索框推到中间——
+ * 那样三组会被拉散，且窗口变宽时距离失控。
+ *
+ * 平台避让：Windows 原生窗口按钮浮在右上角，darwin 红绿灯浮在左上角，
+ * 用 --titlebar-inset-* 留出空间。
+ */
+.bar {
+  display: flex;
+  align-items: center;
+  height: var(--titlebar-height);
+  flex: 0 0 auto;
+  padding:
+    0 calc(var(--titlebar-inset-right, 0px) + var(--space-sm))
+    0 calc(var(--titlebar-inset-left, 0px) + var(--space-sm));
+  gap: var(--space-sm);
+  background: var(--bg-frame);
+  -webkit-app-region: drag;
+}
+
+/* 左侧：品牌 + 菜单 + 项目 + 搜索，全部同一条流、同一套 gap */
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  flex: 1 1 auto;
+  min-width: 0;
+  -webkit-app-region: no-drag;
+}
+
+/* 品牌区：logo 22px + 文字 */
+.logo {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.brand {
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-md);
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+/* 竖线分隔符：1px 高 16px，用于分隔「品牌 | 菜单 | 项目 | 搜索」等模块（第 6 条） */
+.divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 16px;
+  margin: 0 var(--space-2xs);
+  background: var(--border-default);
+}
+
+/*
+ * 菜单按钮：文本按钮，hover 才出底色。
+ *
+ * 字号 12px（--text-sm）+ 字重 medium（500）：
+ * 参考图 2 里顶部菜单项比下拉项「更重但更小」——它是常驻的导航入口，
+ * 靠字重立住存在感，而不是靠放大字号（放大在 38px 标题栏里会顶满）。
+ * 下拉项则用 12px + regular，形成「按钮重、列表轻」的层次。
+ */
+.menuButton {
+  height: var(--control-sm);
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.menuButton:hover,
+.menuButtonOpen {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 折叠图标按钮：24px，激活态（栏已折叠）用品牌色提示 */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.iconButton:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 激活 = 该栏当前是展开的，用品牌色点出状态 */
+.iconButtonActive {
+  color: var(--brand);
+}
+
+.iconButton :global(.semi-icon) {
+  margin: 0;
+}
+
+/* lucide 图标自带 display:block，容器已是 inline-flex，无需额外处理 */
+
+/*
+ * 积分显示（参考图 1 的「✦ 166」）。
+ *
+ * 常驻在标题栏右侧，不是可点按钮——它是「读数」不是「操作」，
+ * 所以没有 hover 底色，鼠标悬停只出 tooltip。
+ *
+ * 数字用等宽 + tabular-nums：额度会随消耗变化，
+ * 非等宽字体在数字位数变化时整段会左右跳动。
+ */
+.quota {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-2xs);
+  height: var(--control-sm);
+  padding: 0 var(--space-xs);
+  color: var(--text-secondary);
+}
+
+.quotaValue {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 中间区：已合并进 .left（第 9 条需求），保留空规则会误导后续维护者，
+   这里直接删除。项目名样式见 .project。 */
+
+.project {
+  flex: 0 0 auto;
+  max-width: 180px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * 搜索入口：无背景、无边框（第 6 条需求）。
+ * 只有图标 + 占位文字 + 快捷键，hover 时文字变亮提示可点。
+ *
+ * 宽度改为固定上限 280px + 可收缩：
+ * 之前是 width: 100%（配合 .center 的 flex 居中），窗口变宽时
+ * 搜索框会跟着无限拉伸，把三组之间的距离拉开。
+ * 现在它属于 .left 流的最后一组，宽度由内容决定，不再抢空间。
+ */
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 280px;
+  height: var(--control-sm);
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.searchBox:hover {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.searchBox :global(.semi-icon) {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.searchPlaceholder {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchKbd {
+  flex: 0 0 auto;
+  padding: 1px var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  background: var(--semi-color-fill-1);
+  border-radius: var(--radius-xs);
+}
+
+/* 右侧：头像 */
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  flex: 0 0 auto;
+  -webkit-app-region: no-drag;
+}
+
+.avatarButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--semi-border-radius-circle);
+  cursor: pointer;
+}
+
+.avatarButton:hover .avatar {
+  background: var(--brand-hover);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--semi-border-radius-circle);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-brand);
+  background: var(--brand);
+  transition: background var(--duration-faster) var(--ease-out);
+}
+
+/* ---------- 下拉菜单面板 ---------- */
+
+/*
+ * 浮层规范（参考图 2）：
+ * - 白底 + 阴影分层，**不画 1px 描边**——描边会让浮层与面板看起来是「两个框」
+ * - 圆角 --radius-md（6px）：浮层比面板（4px）更圆，语义上是「临时浮起」
+ * - 上下 padding 4px、菜单项左右各内缩 4px，让 hover 色块不贴边
+ */
+.menuPanel {
+  position: fixed;
+  z-index: 1000;
+  min-width: 200px;
+  padding: var(--space-xs) 0;
+  background: var(--bg-overlay);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+}
+
+/*
+ * 菜单项：12px + regular。
+ *
+ * 比顶部菜单按钮（12px + medium）轻一档——按钮是常驻导航，
+ * 列表是一次性选择，层级靠字重区分而不是字号，避免浮层文字抢过按钮。
+ * 文字色用 secondary：参考图的菜单项不是纯黑，是「近黑的灰」。
+ */
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  width: calc(100% - var(--space-sm));
+  height: 26px;
+  margin: 0 var(--space-xs);
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.menuItem:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.menuItem:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+/* 快捷键：等宽 + tertiary，右对齐（参考图里是淡灰小字） */
+.menuShortcut {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* 分隔线：左右内缩，不与菜单项边缘齐平，弱化「切割感」 */
+.menuDivider {
+  height: 1px;
+  margin: var(--space-xs) var(--space-sm);
+  background: var(--border-default);
+}
+
+/* ---------- 用户面板（第 8 条需求） ---------- */
+.userPanel {
+  position: fixed;
+  top: calc(var(--titlebar-height) + var(--space-xs));
+  right: calc(var(--titlebar-inset-right, 0px) + var(--space-sm));
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 240px;
+  padding: var(--space-sm);
+  background: var(--bg-overlay);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+}
+
+.userHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.userAvatarLarge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--semi-border-radius-circle);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-brand);
+  background: var(--brand);
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.userName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userTenant {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 额度 / 权益行 */
+.userSection,
+.userRights {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2xs) var(--space-sm);
+}
+
+.userSectionLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.userQuota {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.userRightsValue {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.userDivider {
+  height: 1px;
+  margin: var(--space-2xs) var(--space-sm);
+  background: var(--border-default);
+}
+
+/* 个人操作项：与菜单项同节奏（26px 高、12px 字号） */
+.userAction {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 26px;
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.userAction:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.userActionDanger {
+  color: var(--danger);
+}
+
+.userActionDanger:hover {
+  background: var(--danger-subtle);
+}
+
+/* 关于弹窗 */
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+}
+
+.about p {
+  margin: 0;
+}

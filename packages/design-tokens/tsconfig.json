@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "./src",
+    // 该包包含把令牌写入 :root 的注入函数，需要 DOM 类型
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src/**/*"]
+}

@@ -1,0 +1,87 @@
+.container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+/* 反向布局：第一个面板移到末尾（视觉上在右侧/下方） */
+.reverse {
+  flex-direction: row-reverse;
+}
+
+.vertical.reverse {
+  flex-direction: column-reverse;
+}
+
+.pane {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.paneFill {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * 分隔条：不再画 1px 实线，而是留出 --layout-gap 的间隙。
+ * 间隙本身是透明的，透出外层的外壳色（--bg-frame），
+ * 视觉上就是两块白色圆角卡片之间的一条灰缝（对齐 Trae）。
+ * 拖拽时把间隙染成品牌色，给出可交互反馈。
+ */
+.divider {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 1;
+  background: transparent;
+  transition: background var(--duration-faster) var(--ease-out);
+}
+
+.horizontal > .divider {
+  width: var(--layout-gap, 3px);
+  cursor: col-resize;
+}
+
+.vertical > .divider {
+  height: var(--layout-gap, 3px);
+  cursor: row-resize;
+}
+
+/* 只在拖拽时显色：常态保持「灰缝」的自然感 */
+.divider.dragging {
+  background: var(--brand);
+}
+
+/* 扩大热区：间隙只有 3px，向两侧各扩 3px 才好抓取 */
+.divider::after {
+  content: '';
+  position: absolute;
+}
+
+.horizontal > .divider::after {
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+}
+
+.vertical > .divider::after {
+  top: -3px;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+}

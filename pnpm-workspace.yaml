@@ -1,0 +1,13 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+# 允许执行构建脚本的原生依赖（pnpm 11 配置位置）
+allowBuilds:
+  esbuild: true
+  # Electron 需要 postinstall 下载对应平台二进制
+  electron: true
+  # 终端需要原生编译（node-gyp）
+  node-pty: true
+  # sass 的可选依赖，只用于 `sass --watch`；本项目由 Vite 编译，用不到原生 watcher
+  '@parcel/watcher': false

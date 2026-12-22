@@ -1,0 +1,16 @@
+/*
+ * 审计日志页样式。
+ *
+ * 页面骨架（内边距、标题、卡片）已由 PageShell + Semi Card 承担，
+ * 这里只剩表格单元格里的两个文本变体。
+ */
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--text-secondary);
+}

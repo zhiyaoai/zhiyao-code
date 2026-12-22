@@ -1,0 +1,154 @@
+/* 侧边栏 = 活动栏（外壳层，贴窗口左边）+ 间隙 + 内容卡片（白色圆角）。
+   活动栏不放进卡片里：它是外壳的一部分，和标题栏/状态栏同色，
+   只有右侧的内容面板才是「浮起来的卡片」。 */
+.container {
+  display: flex;
+  /* flex 拉伸而非 height: 100%（见 Workbench.module.css 说明） */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  /*
+   * 活动栏图标按钮的边长。
+   * 28px = 38px 栏宽 - 2×5px 留白；按钮必须是正方形，
+   * 高度与宽度用同一个变量，改一处即同步。
+   */
+  --activity-size: 28px;
+}
+
+/* 活动栏：外壳层，贴窗口左边；底部与窗口底边脱开 */
+.activityBar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 0 0 auto;
+  width: var(--activitybar-width, 38px);
+  /*
+   * 上下内边距 6px、图标间距 4px。
+   *
+   * 之前是 4px + 2px：图标块之间只有 2px 缝，选中色块（28px 高）
+   * 几乎连成一片，看不出「一个个独立的按钮」。加到 6/4 后
+   * 既保留紧凑感，又能清楚分辨每个图标的命中区域。
+   *
+   * 底部比顶部多 2px：状态栏紧贴下方，视觉上需要稍大的呼吸。
+   */
+  /*
+   * 左右留白必须相等。
+   *
+   * 活动栏贴窗口左边缘，右边又隔着 --layout-gap 才是内容卡片，
+   * 所以两侧的「图标到边界」天然不同：
+   *   左 = 0（窗口边） + 按钮 margin
+   *   右 = 按钮 margin + 4px（gap）
+   * 只靠 margin: 0 auto 会让左边比右边少 4px（用户反馈图 1 的偏差）。
+   *
+   * 补一个 padding-left = --layout-gap：内容区变 34px，按钮 28px，
+   * auto margin 各分 3px → 左侧 4+3=7px、右侧 3+4=7px，数学上相等。
+   */
+  padding: 6px 0 calc(var(--layout-inset, 4px) + 2px) var(--layout-gap);
+  gap: var(--space-xs);
+  background: var(--bg-frame);
+}
+
+/* 内容面板：白色圆角卡片，与活动栏之间留 --layout-gap 的灰缝 */
+.panel {
+  /*
+   * 必须是 flex 容器。
+   *
+   * 里面的面板组件（FileExplorer / SearchPanel / GitPanel）根元素都是
+   * `display: flex; flex: 1 1 auto; min-height: 0`——这套写法要求父级
+   * 也是 flex 容器才能生效。缺了它，子面板的 flex 属性全部失效，
+   * 高度退化成「内容高度」：文件树只有几行时，下方大片区域不属于
+   * FileExplorer，右键点在那里不会触发它的 onContextMenu，
+   * 表现就是「右击空白区域什么都不显示」。
+   */
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  margin-left: var(--layout-gap, 4px);
+  background: var(--bg-panel);
+  border-radius: var(--panel-radius, 4px);
+}
+
+/*
+ * 活动栏图标按钮。
+ *
+ * **必须是正方形**：高度与宽度用同一个 --activity-size，
+ * 否则选中色块会变成竖长条，看起来像「被压扁」。
+ *
+ * 居中用固定宽高 + `margin: 0 auto`：
+ * 活动栏是 `flex-direction: column` 容器，`align-self` 作用在交叉轴（水平），
+ * 会把子项宽度压成内容宽度、`width: calc(100%)` 不再生效。
+ * auto margin 不依赖内容宽度，两侧留白必然相等。
+ */
+.activity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--activity-size, 28px);
+  height: var(--activity-size, 28px);
+  margin: 0 auto;
+  padding: 0;
+  font-size: var(--icon-md);
+  line-height: 1;
+  /* 未选中用 secondary 而不是 disabled：disabled 是 35% 不透明度，
+     在灰底活动栏上几乎看不见图标，活动栏就失去导航作用了 */
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.activity:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.activityActive {
+  color: var(--brand);
+  background: var(--brand-subtle);
+}
+
+/*
+ * 选中态不再额外画左侧竖条。
+ *
+ * 之前用 ::before 在色块左侧贴一条 2px 品牌色指示条，但色块本身已经是
+ * --brand-subtle 浅底 + --brand 图标色，两条视觉线索叠在一起是冗余的，
+ * 而且竖条贴在最左边会让「左右留白相等」的对称感被破坏。
+ * 现在只靠浅底色块表达选中，与 VS Code 的活动栏一致。
+ */
+
+/* Semi 图标默认带外边距，这里抹平以保持图标视觉居中 */
+.activity :global(.semi-icon) {
+  margin: 0;
+}
+
+/*
+ * 活动栏角标：右上角小圆点，显示未提交文件数（对齐参考图的「52」）。
+ * 用品牌色实底 + 白字，与图标区分；数字超过 99 时由 JS 侧限制不做，
+ * 这里用 min-width + 圆角保证 1~3 位数都不会变形。
+ */
+.activityBadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  font-size: 9px;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border-radius: var(--radius-full);
+  pointer-events: none;
+}

@@ -1,0 +1,37 @@
+/*
+ * Key 健康页样式。
+ *
+ * 页面骨架已由 PageShell 承担，这里只剩表格单元格里的文本变体。
+ * 健康色统一走语义色令牌（--success / --warning / --danger），
+ * 不再写 #10b981 / #f59e0b 这类与令牌不同源的字面量。
+ */
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+/*
+ * 健康度三档：成功 / 警告 / 危险。
+ * 字重统一 medium——三档是同一层级的并列状态，
+ * 用颜色区分即可，再加不同字重会让某一行显得更重要。
+ */
+.good {
+  color: var(--success);
+  font-weight: var(--weight-medium);
+}
+
+.warn {
+  color: var(--warning);
+  font-weight: var(--weight-medium);
+}
+
+.bad {
+  color: var(--danger);
+  font-weight: var(--weight-medium);
+}

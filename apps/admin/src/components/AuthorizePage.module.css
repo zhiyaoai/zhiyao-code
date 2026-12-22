@@ -1,0 +1,227 @@
+/*
+ * 设备授权确认页。
+ *
+ * 与登录 / 注册页共用同一套卡片语言（白卡 + 大圆角 + 轻阴影），
+ * 但保持居中单卡形态——这是一个「确认一件事」的短流程，
+ * 不需要左侧品牌叙事区。
+ *
+ * 全部取值来自别名层，不写字面量。
+ */
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-2xl);
+  background: var(--bg-base);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-3xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border-radius: var(--radius-md);
+}
+
+.brandTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+}
+
+.brandSub {
+  font-size: var(--text-sm);
+  color: var(--text-on-brand);
+  opacity: 0.85;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+}
+
+/* 正文说明：与表单标签区分，用 md + secondary */
+.bodyText {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+/* 补充提示：弱于正文但保持可读 */
+.hintText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* 客户端信息块：让用户确认「是自己在哪个设备上发起的」 */
+.clientBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+  padding: var(--space-h-sm) var(--space-lg);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.clientRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.clientKey {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.clientValue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+/* 短码：等宽 + 大字距，方便用户对照客户端屏幕上显示的那串 */
+.code {
+  padding: var(--space-h-sm) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+.error {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--danger);
+  background: var(--danger-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.actions > * {
+  flex: 1 1 0;
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.linkBtn {
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  /* secondary：满足 WCAG AA；tertiary 只用于装饰性内容 */
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color var(--duration-faster) var(--ease-out);
+}
+
+.linkBtn:hover {
+  color: var(--brand);
+}
+
+/* 结果态：成功/失败的整块提示，居中 */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  text-align: center;
+}
+
+.resultIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  font-size: var(--text-xl);
+  color: var(--text-on-brand);
+  border-radius: var(--radius-full);
+}
+
+.resultIconOk {
+  background: var(--success);
+}
+
+.resultIconFail {
+  background: var(--danger);
+}
+
+.resultText {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.resultHint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}

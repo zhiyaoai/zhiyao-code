@@ -1,0 +1,284 @@
+/* 底色由外层卡片提供，这里透明 */
+.container {
+  display: flex;
+  flex-direction: column;
+  /* flex 拉伸而非 height: 100%（见 Workbench.module.css 说明） */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/*
+ * 面板头部：不画底部分隔线（第 4 条需求）。
+ * 头部与内容同底，靠标题的字重与色阶区分层级即可；
+ * 加一条 1px 线会让每个面板都变成「表格」，整屏全是横线。
+ */
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--control-md);
+  padding: 0 var(--space-xs) 0 var(--space-md);
+  flex: 0 0 auto;
+}
+
+/*
+ * 面板标题：与 Git / AI 助手面板统一。
+ *
+ * 字号取 --text-sm（12px）而不是 --text-md（14px）：
+ * 侧栏标题是「区域标识」不是「内容」，14px + semibold 在 260px 宽的
+ * 侧栏里与文件名（同样 12px）抢视觉重心（实测偏大）。
+ * 参考图 1 的「资源管理器」也是比正文小一档的弱标题。
+ */
+.headerTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-2xs);
+}
+
+/* 头部图标按钮：24px 命中区，与 Semi 控件高度刻度一致 */
+.headerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.headerIcon:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.headerIcon :global(.semi-icon) {
+  margin: 0;
+}
+
+/*
+ * 「…」溢出菜单：只负责定位与宽度。
+ * 外观（底色 / 圆角 / 阴影 / 列表项 / 分隔线）全部来自全局浮层类
+ * `zw-overlay` + `zw-overlay-item`（见 styles/global.css），
+ * 与标题栏下拉、右键菜单完全同源，不再各自维护一份。
+ */
+.headerMenu {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: var(--space-xs);
+  z-index: 1000;
+  min-width: 140px;
+}
+
+.body {
+  flex: 1 1 auto;
+  overflow: auto;
+  min-height: 0;
+}
+
+.loadingWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-md);
+}
+
+/*
+ * 无项目空态：只留一行说明文字（第 1 条需求）。
+ *
+ * 原来的「标题 + 说明 + 主按钮 + 快捷键提示」四段式信息量过大，
+ * 而侧栏头部右上角本来就有「打开」入口，空态里再放一个按钮是重复的。
+ * 现在只保留一句解释「这里会显示什么」，其余交给头部按钮。
+ */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.emptyDesc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* 头部「打开」按钮：字号由全局 .semi-button-size-small 规则统一为 12px，
+   这里只负责布局。之前用双类名单独压字号，是全局规则缺位时的补丁。 */
+.actionButton {
+  flex: 0 0 auto;
+}
+
+.tree {
+  padding: var(--space-xs) 0;
+}
+
+/* 根分组「文件」：与树节点同节奏，但用 semibold + primary 强调它是容器标题 */
+.rootGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.rootGroupHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  height: var(--row-tree);
+  padding: 0 var(--space-sm) 0 var(--space-xs);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--duration-faster) var(--ease-out);
+}
+
+.rootGroupHeader:hover {
+  background: var(--bg-hover);
+}
+
+.rootGroupName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * 文件 / 目录名：统一 --text-secondary。
+ *
+ * 之前用 --text-primary（近黑 #1c1f23），在一屏几十个文件名的树里
+ * 视觉重量过重，与面板标题、状态栏等次级信息形成强烈反差，
+ * 整列看起来「黑压压一片」。IDE（VS Code / Trae）的文件名也都是
+ * secondary 档，靠 hover / 选中态才转 primary 表达焦点。
+ */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: var(--row-tree);
+  padding-right: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/*
+ * 拖拽：源节点半透明，放置目标整行品牌色描边 + 浅底。
+ *
+ * 为什么用「整行描边」而不是「行间插入线」：
+ * 本项目的拖放语义是「移入文件夹」，不是「调整同级顺序」，
+ * 描边表达「落进这一行」，插入线会让人以为是在排序。
+ */
+.itemDragging {
+  opacity: 0.4;
+}
+
+.itemDropTarget {
+  background: var(--brand-subtle);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.item:focus-visible {
+  outline: 1px solid var(--brand);
+  outline-offset: -1px;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 14px;
+  color: var(--text-disabled);
+}
+
+/* 文件 / 文件夹类型图标：与折叠箭头分开，文件夹用品牌色弱化区分 */
+.typeIcon {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.typeIcon :global(.semi-icon) {
+  margin: 0;
+}
+
+.icon :global(.semi-icon) {
+  margin: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 目录名：medium 字重即可区分「容器 vs 文件」，颜色不再加深——
+   文件名已经是 secondary，目录再用 primary 会形成两档强对比。 */
+.dirName {
+  font-weight: var(--weight-medium);
+}
+
+/* 底部路径条已移除（见 FileExplorer.tsx 注释）：项目根路径在标题栏已显示，
+   侧栏底部重复一行全路径既占高度又无新信息。 */
+
+/* ===== 内联输入（重命名 / 新建） ===== */
+
+.inlineInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 18px;
+  padding: 0 var(--space-xs);
+  font-family: inherit;
+  font-size: var(--text-md);
+  color: var(--text-primary);
+  background: var(--bg-base);
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-xs);
+  outline: none;
+}
+
+/* ===== 右键菜单 =====
+   只负责定位与宽度；外观统一由全局浮层类 zw-overlay 提供（§8.3）。 */
+
+.menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 180px;
+}

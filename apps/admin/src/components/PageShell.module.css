@@ -1,0 +1,77 @@
+/*
+ * 页面骨架：只写布局，不写颜色与圆角。
+ *
+ * 颜色 / 圆角 / 描边 / 阴影全部由 Semi 组件与 global.css 的 --semi-* 覆盖提供。
+ * 这里出现 background / border-radius 就说明越界了。
+ */
+
+/*
+ * 页面根容器。
+ *
+ * 内边距 20/24/32：上边 20 让标题不贴边，左右 24 给表格呼吸，
+ * 下边 32 让滚到底时最后一行不贴着窗口边缘。
+ * 这三个值来自 design-tokens 的 spacing 刻度，不写字面量。
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-2xl) var(--space-3xl);
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.pageHeaderText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+/*
+ * 页面标题：16px / 600。
+ *
+ * Semi 的 Typography.Title 默认按 heading 给字号（h4=20px），
+ * 在管理后台里 20px 会让「技能管理」这种四字标题占掉一整行，
+ * 视觉上比下方的区块标题（14px）大出两档，层级反而乱了。
+ * 这里显式压回 16px，层级靠「页面 16 > 区块 14 > 正文 14/400」表达。
+ */
+.pageTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.pageDesc {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.pageHeaderExtra {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-sm);
+}
+
+.sectionCard {
+  min-width: 0;
+}
+
+/* 加载 / 空态：撑满并居中，避免内容到达时布局跳动 */
+.centerBlock {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}

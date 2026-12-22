@@ -1,0 +1,20 @@
+{
+  "name": "@zywork/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./base.css": "./src/base.css"
+  },
+  "scripts": {
+    "build": "echo \"design-tokens 无需构建（直接导出 TS 源码）\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rimraf .turbo"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

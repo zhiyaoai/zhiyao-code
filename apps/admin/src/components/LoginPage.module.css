@@ -1,0 +1,257 @@
+/*
+ * Console 登录页。
+ *
+ * 布局：左侧品牌叙事 + 右侧登录卡（窄屏收起左侧，只留卡片）。
+ * 这样桌面端有「产品感」，手机宽度下也不会出现左右挤压。
+ *
+ * 全部取值来自别名层（global.css），本文件不写字面量。
+ */
+
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+/* ==================== 左侧品牌区 ==================== */
+
+.brandPane {
+  position: relative;
+  display: flex;
+  flex: 1 1 55%;
+  flex-direction: column;
+  /*
+   * 三段式：品牌标贴顶、文案块垂直居中、底部留白。
+   *
+   * 用 space-between + 文案块 margin-block:auto 实现，
+   * 而不是 justify-content:center——后者会把品牌标也拉到中间，
+   * 上半屏一大片空白，看起来像内容没排满。
+   */
+  justify-content: space-between;
+  padding: var(--space-3xl);
+  overflow: hidden;
+  color: var(--text-on-brand);
+  background:
+    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--brand) 78%, transparent), transparent 62%),
+    radial-gradient(circle at 82% 88%, color-mix(in srgb, var(--brand-active) 72%, transparent), transparent 58%),
+    var(--brand-active);
+}
+
+/* 细网格纹理：让大面积色块不显得空，且不抢文字 */
+.brandPane::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text-on-brand) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text-on-brand) 7%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.brandMark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+.brandMarkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--brand-active);
+  background: var(--text-on-brand);
+  border-radius: var(--radius-md);
+}
+
+.brandCopy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 460px;
+  /* 配合父级 space-between：品牌标贴顶、这段居中 */
+  margin-block: auto;
+}
+
+.brandTitle {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.brandDesc {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  color: var(--text-on-brand);
+  opacity: 0.82;
+}
+
+.brandPoints {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brandPoint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-on-brand);
+  opacity: 0.9;
+}
+
+.brandPointDot {
+  flex: 0 0 auto;
+  width: 4px;
+  height: 4px;
+  margin-top: 7px;
+  background: var(--text-on-brand);
+  border-radius: var(--radius-full);
+  opacity: 0.6;
+}
+
+/* ==================== 右侧表单区 ==================== */
+
+.formPane {
+  display: flex;
+  flex: 1 1 45%;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 360px;
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-2xs);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+/* 可选字段标记：弱于主标签但仍可读 */
+.optional {
+  margin-left: var(--space-xs);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+}
+
+.error {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--danger);
+  background: var(--danger-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.submit {
+  margin-top: var(--space-2xs);
+}
+
+.footerLinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.linkBtn {
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  /*
+   * 页脚链接是「可点的次要操作」，必须达到 WCAG AA 的 4.5:1。
+   * 用 --text-secondary（别名层已按管理端底色校正到约 5.7:1），
+   * 不要用 tertiary——它只适合装饰性内容。
+   */
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color var(--duration-faster) var(--ease-out);
+}
+
+.linkBtn:hover {
+  color: var(--brand);
+}
+
+/* 服务地址：折叠区，用浅底与主表单拉开层次 */
+.serverBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+  padding: var(--space-md);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.serverHint {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* ==================== 窄屏：收起品牌区 ==================== */
+
+@media (max-width: 900px) {
+  .brandPane {
+    display: none;
+  }
+
+  .formPane {
+    flex: 1 1 auto;
+    padding: var(--space-xl);
+  }
+}

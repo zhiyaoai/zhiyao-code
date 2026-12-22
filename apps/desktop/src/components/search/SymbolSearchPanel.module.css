@@ -1,0 +1,111 @@
+/* 底色由外层卡片提供，这里透明 */
+.container {
+  display: flex;
+  flex-direction: column;
+  /* flex 拉伸而非 height: 100%（见 Workbench.module.css 说明） */
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.center {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: var(--space-2xl);
+}
+
+/*
+ * 空态：与资源管理器完全一致（第 2 条需求）。
+ */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.emptyDesc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.searchBar {
+  flex: 0 0 auto;
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex: 0 0 auto;
+  padding: var(--space-xs) var(--space-h-sm);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.rebuildBtn {
+  flex: 0 0 auto;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  user-select: text;
+}
+
+.hit {
+  padding: var(--space-h-xs) var(--space-h-sm);
+  border-bottom: 1px solid var(--border-default);
+  cursor: pointer;
+}
+
+.hit:hover {
+  background: var(--bg-hover);
+}
+
+.hitHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  min-width: 0;
+}
+
+.symbolName {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--brand-hover);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hitPath {
+  margin-left: auto;
+  flex: 0 0 auto;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-disabled);
+}
+
+.snippet {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}

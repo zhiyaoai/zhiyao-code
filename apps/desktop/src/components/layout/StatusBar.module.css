@@ -1,0 +1,87 @@
+/* 状态栏：外壳层，与窗口齐边。卡片式布局下不再画顶边线——
+   工作台卡片与状态栏之间已经由 .main 的底部内边距露出外壳色形成分隔。 */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--statusbar-height);
+  flex: 0 0 auto;
+  padding: 0 var(--space-xs);
+  background: var(--bg-frame);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  overflow: hidden;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 100%;
+  padding: 0 var(--space-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 400px;
+  border-radius: var(--radius-sm);
+}
+
+.item :global(.semi-icon) {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.itemReady {
+  color: var(--success);
+}
+
+.itemBusy {
+  color: var(--warning);
+}
+
+.action {
+  composes: item;
+  padding: 0 var(--space-xs);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.action:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.actionActive {
+  color: var(--brand-hover);
+  background: var(--brand-subtle);
+}
+
+/* 未提交更改计数：用警示色点出「有活没干完」 */
+.gitDirty {
+  color: var(--warning);
+}
+
+/* 当前文件未保存 */
+.dirty {
+  color: var(--warning);
+}

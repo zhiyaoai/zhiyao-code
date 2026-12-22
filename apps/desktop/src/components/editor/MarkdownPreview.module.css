@@ -1,0 +1,90 @@
+/* Markdown 预览：渲染区 / 源码区（模式按钮在面包屑行，见 EditorArea） */
+
+/*
+ * 预览滚动区：整个区域可滚，内容居中。
+ * 组件根就是滚动容器（不再套一层），因为模式按钮已移到面包屑行。
+ */
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2xl) var(--space-xl);
+  background: var(--bg-panel);
+}
+
+/*
+ * 文档容器：限制最大宽度并居中。
+ *
+ * 正文铺满 1200px 时，一行会排到 100+ 个字符，眼睛回行会丢行。
+ * 760px 是阅读舒适区（约 80~90 个中文字符），与大多数文档站一致。
+ *
+ * 字号 / 行高在这里放大一档：对话里的 Markdown 是 13px 紧凑刻度
+ * （一屏要塞更多消息），文档预览是**阅读场景**，13px 在 760px 宽
+ * 的正文里偏小、行距偏挤。这里用 14px + 更松的行高，与参考图一致。
+ */
+.doc {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+/* 文档内的标题层级比对话里更分明（对话把标题压到正文同量级） */
+.doc :global(h1) {
+  margin: var(--space-2xl) 0 var(--space-md);
+  font-size: var(--text-xl);
+}
+
+.doc :global(h2) {
+  margin: var(--space-xl) 0 var(--space-sm);
+  padding-bottom: var(--space-2xs);
+  font-size: var(--text-lg);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.doc :global(h3) {
+  margin: var(--space-lg) 0 var(--space-xs);
+  font-size: var(--text-md);
+}
+
+/* 文档里的段落间距比对话更宽，长文阅读需要更多呼吸 */
+.doc :global(p) {
+  margin: 0 0 var(--space-md);
+}
+
+/* 表格：文档场景下字号跟正文一致，不要缩到 12px */
+.doc :global(table) {
+  font-size: var(--text-md);
+}
+
+.doc :global(th),
+.doc :global(td) {
+  padding: var(--space-xs) var(--space-md);
+}
+
+/*
+ * 文档主标题：取文件名。
+ * 比 Markdown 的 h1 大一档，用来表达「这是整个文件」而不是「文内一级标题」。
+ */
+.docTitle {
+  margin: 0 0 var(--space-xl);
+  padding-bottom: var(--space-md);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* 源码模式：CodeEditor 自己撑满，这里只负责 flex 布局 */
+.editorHost {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  user-select: text;
+}
+
+/* 预览里的代码块需要横向滚动（长行不折行，保持代码语义） */
+.doc :global(pre) {
+  overflow-x: auto;
+}

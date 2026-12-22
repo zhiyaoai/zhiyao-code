@@ -1,0 +1,236 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  /* flex 拉伸而非 height: 100%：百分比高度在 flex item 上可能退化为 auto，
+     导致终端塌成内容高度。见 Workbench.module.css 的说明。 */
+  flex: 1 1 auto;
+  min-height: 0;
+  /* 与编辑器/面板统一用 --bg-panel，避免深色下出现「两种黑」 */
+  background: var(--bg-panel);
+}
+
+/*
+ * 终端标签栏（对齐参考图 4）。
+ *
+ * 关键：**不加背景色、不加分隔线**。
+ * 之前用 --bg-elevated 会在深色下形成一条突兀色带；
+ * 改用 1px 底线又会让终端面板被切成两段。
+ * 现在完全透明，靠标签自身的选中态区分当前终端。
+ */
+.tabBar {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  height: var(--control-md);
+  padding: 0 var(--space-2xs);
+  background: transparent;
+}
+
+/* 标签列表：可横向滚动，标签多时不撑破面板 */
+.tabList {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* 隐藏滚动条但保留滚动能力 */
+  scrollbar-width: none;
+}
+
+.tabList::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * 标签：参考图 4 的终端标签是「纯文字 + 下划线」形态（VS Code 风格），
+ * 不是圆角色块。选中态用「文字转主色 + 底部 1px 品牌线」表达，
+ * 与编辑器区顶部的文件标签（色块式）区分开——两层标签用两套语言，
+ * 才不会让人误以为是同一组标签的延续。
+ */
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  flex: 0 0 auto;
+  max-width: 160px;
+  padding: 0 var(--space-2xs) 0 var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.tab:hover {
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+}
+
+/* 激活标签：文字转主色 + 底部品牌线 */
+.tabActive {
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.tabActive::after {
+  content: '';
+  position: absolute;
+  left: var(--space-sm);
+  right: var(--space-xs);
+  bottom: 0;
+  height: 1px;
+  background: var(--brand);
+}
+
+.tabTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 关闭按钮：常态隐藏，hover 标签才出现，避免视觉噪音 */
+.tabClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--duration-faster) var(--ease-out);
+}
+
+.tab:hover .tabClose,
+.tabActive .tabClose {
+  opacity: 1;
+}
+
+.tabClose:hover {
+  color: var(--text-primary);
+  background: var(--bg-active);
+}
+
+/* ===== 右侧操作区 ===== */
+
+.tabActions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-2xs);
+}
+
+/* 操作图标按钮：24px 命中区，与面板头部图标按钮同一套尺寸 */
+.tabAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  padding: 0;
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.tabAction:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.tabActionActive {
+  color: var(--text-primary);
+  background: var(--bg-active);
+}
+
+.tabAction :global(.semi-icon) {
+  margin: 0;
+}
+
+/* 「收起面板」用向下箭头：语义是「收起来」而不是「关闭」，
+   与右上角的关闭按钮区分开 */
+.iconCollapse {
+  transform: rotate(0deg);
+}
+
+/*
+ * 标签栏右侧浮层（实例列表 / 更多操作）。
+ * 只负责定位与宽度；外观全部来自全局浮层类 zw-overlay（§8.3）。
+ */
+.popover {
+  position: absolute;
+  top: calc(100% + var(--space-2xs));
+  right: 0;
+  z-index: 1000;
+  min-width: 160px;
+}
+
+.popoverItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.popoverItemText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 当前实例：主色文字 + medium，与 Select 选中态同一套表达 */
+.popoverItemActive {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.error {
+  flex: 0 0 auto;
+  padding: var(--space-h-xs) var(--space-h-sm);
+  background: var(--danger-subtle);
+  border-bottom: 1px solid var(--danger-border);
+}
+
+/*
+ * 终端宿主：容纳所有终端的 div 列表。
+ * 每个终端自己是一个 .termHost，通过 display 切换显隐。
+ */
+.host {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--space-h-xs) var(--space-sm);
+  overflow: hidden;
+  user-select: text;
+}
+
+/* 单个终端的容器（由 JS 动态创建并 append） */
+.termHost {
+  width: 100%;
+  height: 100%;
+}
+
+.host :global(.xterm) {
+  height: 100%;
+}
+
+.host :global(.xterm-viewport) {
+  background: transparent !important;
+}

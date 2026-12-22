@@ -1,0 +1,104 @@
+/*
+ * 用量分析页样式。
+ *
+ * 页面骨架（内边距、标题、区块容器）已由 PageShell + Semi Card 承担。
+ * 这里只剩三类「Semi 没有现成组件」的内容：
+ * 1. 指标卡网格（数字看板，Semi 无对应组件）
+ * 2. 柱状趋势图（不引图表库，30 根柱子用 div 足够）
+ * 3. 两栏表格布局
+ */
+
+/* 指标卡网格：按可用宽度自动排，最小 180px */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-md);
+}
+
+/*
+ * 指标卡。
+ *
+ * 用 bg-1（与 Semi Card 同层）+ 描边，不用阴影：
+ * 暗色下阴影几乎不可见，反而让卡片边缘发虚；描边能稳定表达边界。
+ * **必须与 Semi Card 同色**——否则同一页里「指标卡亮、表格卡暗」，
+ * 看起来像两种组件。
+ */
+.card {
+  padding: var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+/* 指标名是承载信息的标签，用 secondary 保证可读 */
+.cardLabel {
+  margin-bottom: var(--space-h-xs);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/*
+ * 关键数值：xl + semibold + 等宽数字。
+ * 用 tabular-nums 保证多张卡片的数字上下对齐，扫读时不会「位数跳来跳去」。
+ */
+.cardValue {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+}
+
+.cardHint {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* ==================== 柱状趋势图 ==================== */
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  height: 160px;
+  padding: var(--space-sm) 0;
+  overflow-x: auto;
+}
+
+.barWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 0 24px;
+  height: 100%;
+  min-width: 24px;
+}
+
+/*
+ * 柱子：品牌色到品牌浅色的渐变。
+ * 用渐变而不是纯色，是因为 30 根同色柱并排时高度差不够直观——
+ * 渐变让柱顶更亮，视线自然落在「哪里最高」。
+ */
+.bar {
+  width: 100%;
+  max-width: 32px;
+  background: linear-gradient(180deg, var(--brand) 0%, var(--brand-border) 100%);
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  transition: height var(--duration-fast) var(--ease-out);
+}
+
+.barLabel {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* 两栏明细表：窄屏自动掉成一列 */
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: var(--space-lg);
+}

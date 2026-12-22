@@ -1,0 +1,30 @@
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+.turbo/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env
+.env.local
+.env.*.local
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/
+
+# 本地数据库（含真实用户数据，绝不入库）
+*.db
+*.sqlite3
+*.db-journal
+*.db-wal
+
+# 平台安装的技能（本地资产，不随项目提交）
+.zywork/skills/

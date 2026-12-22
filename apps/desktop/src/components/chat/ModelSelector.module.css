@@ -1,0 +1,199 @@
+/*
+ * 模型选择器：触发器收缩到内容宽度，不撑满整行。
+ *
+ * 两个必须注意的点：
+ *
+ * 1. **不要写 display: inline-block**。
+ *    Semi 的 `.semi-select` 根元素本身是 `inline-flex`，内部
+ *    `.semi-select-selection` 靠 `flex-grow` 撑开、箭头靠 flex 定位。
+ *    一旦被改成 inline-block，内部退化为普通流：selection 不再伸缩、
+ *    箭头掉到下一行——表现就是「模型名换行了」（用户反馈）。
+ *    这里只声明宽度相关属性，display 交还给 Semi。
+ *
+ * 2. width: auto 让触发器宽度 = 模型名 + 箭头，
+ *    避免 selection 的 flex-grow 把箭头推到整行最右端。
+ */
+.select {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* 选中文本按内容宽度，超长才省略 */
+.select :global(.semi-select-selection) {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.select :global(.semi-select-selection-text) {
+  width: auto;
+}
+
+/*
+ * 无边框 Select：抹掉 Semi 的默认底色与描边，融进输入卡片。
+ *
+ * 为什么要把 hover / focus / open 三个状态都写上：
+ * Semi 只在常态给 transparent 边框，hover 与展开时换成实色描边，
+ * 只覆盖常态会导致「鼠标一移上去就冒出一条框」。
+ */
+.select :global(.semi-select),
+.select :global(.semi-select:hover),
+.select :global(.semi-select.semi-select-focus),
+.select :global(.semi-select.semi-select-focus:hover),
+.select :global(.semi-select.semi-select-open),
+.select :global(.semi-select.semi-select-open:hover) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.select :global(.semi-select:hover) {
+  background: var(--bg-hover);
+}
+
+/* ===== 下拉选项行：左名称 + 右倍率 ===== */
+
+/*
+ * 自绘选项行：只负责**行内布局**（左名称右倍率两端对齐）。
+ *
+ * 盒模型（高度 26px / 字号 12px / 左右内边距 / 圆角）一律由全局
+ * `html body .semi-select-option` 提供——那里特异性 (0,1,2)，
+ * 组件里的同名声明 (0,1,0) 会被压掉，写在这里是无效代码。
+ * 这一点必须写清楚，否则后来者会以为「改这里的 padding 能生效」。
+ */
+.optionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.optionRow:hover,
+.optionRow[aria-selected='true'] {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/*
+ * 模型名：用全局无衬线体，**不用等宽体**。
+ *
+ * 之前用 --font-mono（Cascadia Code / JetBrains Mono），理由是
+ * 「模型名像标识符，等宽体更贴切」。但实测在 12px 下等宽字体
+ * 每个字符占固定宽度，英文字母比无衬线体宽一截，
+ * `deepseek-v4.1-flash` 这类长名看起来字距被拉得很开（用户反馈）。
+ *
+ * 参考图 2 的模型列表用的是普通无衬线体，字形紧凑、可读性更好。
+ * 倍率仍保留等宽 + tabular-nums，保证多行小数点纵向对齐。
+ */
+.optionName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+/* 倍率：右对齐的弱化辅助信息，等宽保证小数点纵向对齐 */
+.optionMultiplier {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* ===== 悬停气泡：模型能力 + 思考强度 ===== */
+
+/*
+ * 气泡容器。宽度给够，避免「轻/高/极高」这类短档位挤成一行看不清；
+ * 背景与阴影由全局 .semi-popover 提供，这里只补内边距与最小宽度。
+ */
+.capPopover {
+  min-width: 148px;
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* 分组标题：弱化，与选项正文区分开 */
+.capTitle {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-2xs);
+}
+
+.capTitle + .capList,
+.capTitle + .capOptions {
+  margin-bottom: var(--space-sm);
+}
+
+/* 能力列表：带对勾的要点，与空态的能力声明同一形态 */
+.capList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.capList li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+/* 档位按钮组：外层浅底 + 选中实色，与 Trae 的「轻/高/极高」一致 */
+.capOptions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.capOption {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 3px var(--space-xs);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius-sm) - 1px);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.capOption:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* 选中态：实色底 + 反色文字，在浮层任何底色上都清晰 */
+.capOptionActive,
+.capOptionActive:hover {
+  color: var(--text-on-brand);
+  background: var(--brand);
+}

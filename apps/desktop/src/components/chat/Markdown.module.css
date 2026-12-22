@@ -1,0 +1,155 @@
+/**
+ * Markdown 正文样式。
+ *
+ * 只依赖 global.css 的语义别名（--text-* / --weight-* / --leading-* / --bg-*），
+ * 不另写色值，保证与 Semi 主题一致。
+ *
+ * 排版刻度来自实测 Trae 参考图：
+ * - 字号 13px（--text-body）：与 IDE 正文一致，14px 中文偏大
+ * - 行高 20px（--chat-line-height）：13 × 1.54，中文不挤、英文不散
+ * - 段间距 12px（相邻段落之间的额外留白）
+ * 这几个值是对话可读性的核心，不要随手改成 --space-sm 之类的通用刻度。
+ */
+.markdown {
+  font-size: var(--text-body);
+  line-height: var(--chat-line-height);
+  color: var(--text-primary);
+  word-break: break-word;
+  user-select: text;
+}
+
+/* 段落：首尾不留多余间距，避免气泡上下发空 */
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown p {
+  margin: 0 0 var(--chat-paragraph-gap);
+}
+
+.markdown strong {
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.markdown em {
+  font-style: italic;
+}
+
+.markdown a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.markdown a:hover {
+  text-decoration: underline;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0 0 var(--chat-paragraph-gap);
+  padding-left: var(--space-xl);
+}
+
+/* 列表项之间 4px：比段落间距小，保持列表的整体性 */
+.markdown li {
+  margin: var(--space-xs) 0;
+}
+
+.markdown li > p {
+  margin: 0;
+}
+
+/* 标题：IDE 面板里不需要大标题，压到与正文同一量级 */
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  margin: var(--chat-paragraph-gap) 0 var(--space-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.markdown h1 {
+  font-size: var(--text-xl);
+}
+
+.markdown h2 {
+  font-size: var(--text-lg);
+}
+
+.markdown h3,
+.markdown h4 {
+  font-size: var(--text-md);
+}
+
+/*
+ * 行内代码与代码块：字重与编辑器 / diff 统一（第 5 条需求）。
+ * 三处代码视图共用一个令牌，同一段代码在对话里和编辑器里观感一致。
+ */
+.markdown code {
+  padding: 1px var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-code);
+  background: var(--semi-color-fill-0);
+  border-radius: var(--radius-xs);
+}
+
+/*
+ * 代码块：无边框（规范 8.8「明细里的参数/输出：无边框代码块，避免多层描边」）。
+ * 用 --bg-subtle 的浅底 + 圆角表达区块边界，不再叠加 1px 描边——
+ * 描边会和对话面板的卡片边界、文件变更卡片的边框叠成三层线，很脏。
+ */
+.markdown pre {
+  margin: 0 0 var(--chat-paragraph-gap);
+  padding: var(--space-md);
+  overflow-x: auto;
+  background: var(--bg-subtle);
+  border: none;
+  border-radius: var(--radius-md);
+}
+
+/* 代码块行高用专用档（18px）：比正文 20px 紧一档，一屏能多显示几行 */
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+  line-height: var(--code-line-height);
+}
+
+.markdown blockquote {
+  margin: 0 0 var(--chat-paragraph-gap);
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.markdown hr {
+  margin: var(--chat-paragraph-gap) 0;
+  border: none;
+  border-top: 1px solid var(--border-default);
+}
+
+/* 表格：GFM 表格是模型输出里很常见的内容 */
+.markdown table {
+  margin: 0 0 var(--chat-paragraph-gap);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.markdown th,
+.markdown td {
+  padding: var(--space-xs) var(--space-h-sm);
+  border: 1px solid var(--border-default);
+  text-align: left;
+}
+
+.markdown th {
+  font-weight: var(--weight-medium);
+  background: var(--semi-color-fill-0);
+}

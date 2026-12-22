@@ -1,0 +1,143 @@
+/*
+ * Console 主布局。
+ *
+ * 骨架由 Semi 的 Layout + Nav 提供（见 AdminLayout.tsx），
+ * 本文件只负责三件事：
+ * 1. 外层高度撑满
+ * 2. 品牌区（Semi Nav 没有这个区块）
+ * 3. 底部用户区（通过 Nav 的 footer 插槽传入）
+ *
+ * 导航项、分组、折叠态的外观全部交给 Semi 主题，
+ * 颜色通过 global.css 里的 --semi-* 覆盖统一，不在这里逐个写。
+ */
+
+.page {
+  height: 100vh;
+}
+
+/*
+ * 侧栏：bg-1（与卡片同层）+ 右描边，与内容区的 bg-0 形成层次。
+ *
+ * 暗色下 Semi 的 bg-0 是最深的（#16161a）、bg-1 亮一档（#232429），
+ * 所以「内容区 bg-0 + 侧栏 bg-1」正是 Semi 官方中后台的分层方向。
+ *
+ * 宽度写在这里而不是 Sider 的 width prop——Semi 2.105 的 Sider
+ * 没有 width 属性（只有 breakpoint / className / style）。
+ * 用 flex: 0 0 auto + width 保证不被内容压缩。
+ */
+.sider {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 208px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-default);
+}
+
+/*
+ * Semi 的 Sider 内部还有一层 .semi-layout-sider-children 包着子节点，
+ * 它的默认 display 是 block —— 会让下面的 flex: 1 全部失效
+ * （表现为 footer 浮在侧栏中部而不是贴底）。
+ * 这里把它也改成 flex 列，让「品牌区 / 导航 / 用户区」三段布局成立。
+ */
+.sider :global(.semi-layout-sider-children) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* 品牌区：Sider 顶部固定 56px，与页面头部同高 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-sm);
+  flex: 0 0 auto;
+  height: var(--header-height);
+  padding: 0 var(--space-lg);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border-radius: var(--radius-md);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+}
+
+.brandSub {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+}
+
+/*
+ * 导航本体：撑满剩余高度并允许滚动。
+ *
+ * width: 100% 是必须的——Semi 的 .semi-navigation 默认 width: 240px，
+ * 比我们的 208px 侧栏宽 32px，会让导航项越过侧栏右边线压在内容区上
+ * （实测 right=231 > 208，elementFromPoint 能命中溢出的导航项）。
+ */
+.nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+}
+
+/* 底部用户区：Sider 的直接子节点（不放进 Nav 的 footer 插槽，否则会随导航滚动） */
+.sidebarFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--border-default);
+}
+
+.userInfo {
+  min-width: 0;
+}
+
+.userName {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tenantName {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 内容区：灰底 + 可滚动，页面的内边距由各页面自己控制 */
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  background: var(--bg-base);
+}

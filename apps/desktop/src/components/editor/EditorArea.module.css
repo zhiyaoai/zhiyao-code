@@ -1,0 +1,377 @@
+/* 底色由外层卡片提供，这里透明 */
+.container {
+  display: flex;
+  flex-direction: column;
+  /* flex 拉伸而非 height: 100%（见 Workbench.module.css 说明） */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/*
+ * 标签栏（参考图 2 实测）。
+ *
+ * 层次关系：
+ * - 标签栏整条比编辑器**暗一档**（混黑，不混前景色）
+ * - 激活标签取面板色（--bg-panel），与下方编辑器同色，形成「标签与内容连成一体」
+ * - 非激活标签与标签栏同色，仅靠文字色弱化
+ *
+ * 为什么混黑而不是用 --bg-elevated：
+ * --bg-elevated 是「面板头部」专用，它混的是**前景色**——浅色下叠黑、
+ * 深色下叠白。深色模式里 --bg-panel 是 #232429，混白后反而更亮，
+ * 标签栏会比激活标签亮，层级被反转成「凹进去」（实测确认）。
+ * 混固定黑则两种模式下都是「暗一档」，方向稳定。
+ */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  height: var(--control-md);
+  flex: 0 0 auto;
+  background: color-mix(in srgb, var(--bg-panel) 96%, var(--shade));
+  border-bottom: 1px solid var(--border-default);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/*
+ * 深色下 4% 的明度差几乎不可见，加大到 10%。
+ * 浅色白底 → 4% 已经足够（白与 --bg-subtle 的分界肉眼可辨）。
+ */
+body[theme-mode='dark'] .tabs {
+  background: color-mix(in srgb, var(--bg-panel) 90%, var(--shade));
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  padding: 0 var(--space-sm) 0 var(--space-md);
+  min-width: 100px;
+  max-width: 200px;
+  border-right: 1px solid var(--border-default);
+  cursor: pointer;
+  font-size: var(--text-md);
+  color: var(--text-tertiary);
+  background: transparent;
+  white-space: nowrap;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/*
+ * 激活标签：白底（与编辑器同色），去掉底部分隔线让它与内容区连通。
+ * 文字用 primary，与未激活的 tertiary 拉开明确层次。
+ */
+.tabActive,
+.tabActive:hover {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border-bottom: 1px solid transparent;
+}
+
+.tabName {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * 标签前的文件类型图标（参考图里是 `<>` 尖括号）。
+ * 与文字同色但更淡，避免抢走文件名的视觉重心。
+ */
+.tabIcon {
+  flex: 0 0 auto;
+  opacity: 0.6;
+}
+
+.tabActive .tabIcon {
+  opacity: 1;
+  color: var(--brand);
+}
+
+/* 未保存标记：画一个圆点，而不是用 8px 的 ● 字符凑大小 */
+.dirty {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: var(--space-xs);
+  border-radius: var(--semi-border-radius-circle);
+  background: var(--brand);
+  vertical-align: middle;
+}
+
+.tabClose {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  font-size: var(--icon-sm);
+  line-height: 1;
+  padding: 0;
+}
+
+.tabClose:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * 无文件空态（参考图 1）：整块留白 + 居中的两行「动作 + 快捷键」。
+ *
+ * 不做左上紧凑块、不放插画、不放说明段落。
+ * 空态不是「内容」，它是编辑器安静时的背景板，越少越好。
+ */
+.emptyState {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-2xl);
+  overflow: auto;
+}
+
+/* 两行动作纵向排列，行间 6px：参考图里两组间距很近，是一个整体 */
+.emptyActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+/*
+ * 单行动作：左标签、右快捷键，整行可点。
+ *
+ * 用 grid 的两列（auto / auto）+ 固定间距，保证两行的快捷键左边缘对齐——
+ * 用 flex + justify-between 时，两行宽度随标签长度变化，kbd 会左右错位。
+ */
+.emptyAction {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-2xs) var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.emptyAction:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.kbd {
+  padding: 1px var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: var(--semi-color-fill-1);
+  border-radius: var(--radius-sm);
+}
+
+.editorWrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.breadcrumb {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+/* 面包屑分段：段间用 chevron 分隔，末段高亮为当前位置 */
+.crumbList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.crumbItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.crumbEllipsis {
+  color: var(--text-tertiary);
+}
+
+.crumbCurrent {
+  color: var(--text-primary);
+}
+
+.crumbSep {
+  flex: 0 0 auto;
+  color: var(--text-disabled);
+}
+
+.crumbSep:global(.semi-icon) {
+  margin: 0;
+}
+
+.unsaved {
+  color: var(--warning);
+  font-size: var(--text-sm);
+}
+
+/*
+ * Markdown 视图切换（编辑 | Markdown）。
+ *
+ * 放在面包屑行右侧：margin-left: auto 把它推到最右，
+ * 与参考图「左路径、右切换」的布局一致。
+ *
+ * 分段控件形态：选中项用面板色 + 轻阴影浮起，未选中透明——
+ * 与设置页的分段控件同一套语言，不引入新的视觉规则。
+ */
+.modeGroup {
+  display: inline-flex;
+  gap: 2px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 2px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.modeBtn {
+  min-width: 52px;
+  height: 20px;
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.modeBtn:hover {
+  color: var(--text-primary);
+}
+
+.modeBtnActive,
+.modeBtnActive:hover {
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-popup);
+}
+
+.editorHost {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  user-select: text;
+}
+
+/*
+ * CodeMirror 内部样式覆盖：与 IDE 主题对齐。
+ *
+ * 注意：这里只补「结构/边界」类样式（边框、字号、行高、字重），
+ * 背景色一律交给 CodeEditor.tsx 的 surface 主题（读 --bg-panel）。
+ *
+ * 字重分三层（第 5 条需求「代码字重比普通层次重」）：
+ * - 代码正文 --weight-code（500）：比界面正文 400 重一档，一眼可辨
+ * - 行号     --weight-code-gutter（400）：保持轻盈，不与代码抢视线
+ * - 字号统一 --text-md（14px），不额外放大——靠字重区分即可，
+ *   放大会撑开行高、破坏与其它面板的节奏一致
+ */
+.editorHost :global(.cm-editor) {
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: var(--weight-code);
+}
+
+.editorHost :global(.cm-scroller) {
+  overflow: auto;
+  line-height: var(--leading-relaxed);
+}
+
+.editorHost :global(.cm-content) {
+  font-weight: var(--weight-code);
+}
+
+.editorHost :global(.cm-gutters) {
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-default);
+  color: var(--text-disabled);
+  /* 行号与代码同字重会让整屏发糊，行号固定 regular */
+  font-weight: var(--weight-code-gutter);
+}
+
+.editorHost :global(.cm-lineNumbers .cm-gutterElement) {
+  font-weight: var(--weight-code-gutter);
+}
+
+/*
+ * 当前行高亮用半透明叠加（--bg-hover），不能用实色 --bg-subtle。
+ *
+ * .cm-line 位于 .cm-selectionLayer（z-index: -1）之上，实色底会把
+ * 当前行内的选区整段盖掉：跨行拖选时只有当前行那段没有颜色。
+ * 半透明底则能让下方的选区色透出来，两者正常叠加。
+ */
+.editorHost :global(.cm-activeLineGutter) {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.editorHost :global(.cm-activeLine) {
+  background: var(--bg-hover);
+}
+
+.editorHost :global(.cm-selectionBackground) {
+  background: color-mix(in srgb, var(--semi-color-primary) 30%, transparent) !important;
+}
+
+.editorHost :global(.cm-cursor) {
+  border-left-color: var(--brand-hover);
+}

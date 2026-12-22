@@ -1,0 +1,299 @@
+/**
+ * 上下文使用率指示器样式。
+ *
+ * 位置：对话流末尾、右对齐（与助手消息同侧）。
+ * 语义：本次对话「此刻」的上下文占用，不是历史快照。
+ *
+ * 浮层严格遵循 docs/08-UI设计规范.md §8.3：
+ * - 背景 --bg-overlay、圆角 --radius-md、阴影 --shadow-overlay
+ * - **不画边框**（只靠阴影分层，加描边会像「第二个面板」）
+ */
+
+.root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* 贴底留一点空隙，避免紧挨输入框 */
+  padding-top: var(--space-2xs);
+}
+
+/* ── 触发器：圆环 + 百分比 ── */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--duration-faster) var(--ease-standard),
+    color var(--duration-faster) var(--ease-standard);
+}
+
+.trigger:hover {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+/* 圆环：conic-gradient 画占用比例，内圈盖住中心形成环 */
+.ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.ringInner {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg-base);
+}
+
+/* 三档配色：正常 / 警告 / 危险 */
+.normal {
+  --ring-color: var(--text-tertiary);
+}
+
+.warn {
+  --ring-color: var(--warning);
+}
+
+.danger {
+  --ring-color: var(--danger);
+}
+
+.ring,
+.trigger {
+  --ring-track: var(--border-default);
+}
+
+.pct {
+  line-height: 1;
+}
+
+.trigger.warn .pct {
+  color: var(--warning);
+}
+
+.trigger.danger .pct {
+  color: var(--danger);
+}
+
+/* ── 气泡 ──
+   视觉属性与全局 `.zw-overlay`（docs/08-UI设计规范.md §8.3）完全一致：
+   --bg-overlay / --radius-md / --shadow-overlay / 不画边框。
+   但不复用该类：zw-overlay 自带 `padding: var(--space-xs) 0`（菜单语义，
+   行内缩进靠列表项），而本气泡是「卡片」语义，需要四周留白。
+   两者叠加会依赖 CSS 加载顺序决定胜负，不可靠。
+
+   为什么用 fixed 而不是 absolute：
+   指示器在 `.messages` 滚动容器内，容器有 overflow-y: auto，
+   absolute 定位的向上气泡会被容器边界裁掉。规范 §8.14 也明确要求
+   「fixed + 精确坐标」，坐标由组件用 getBoundingClientRect 计算。 */
+.popover {
+  position: fixed;
+  z-index: 1000;
+  width: 300px;
+  padding: var(--space-md);
+  background: var(--bg-overlay);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.headTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.headMeta {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 进度条 */
+.barTrack {
+  height: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--text-tertiary);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
+.barFill.warn {
+  background: var(--warning);
+}
+
+.barFill.danger {
+  background: var(--danger);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  margin-top: -4px;
+}
+
+/* ── 分区 ── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sectionTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.rowLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowValue {
+  flex: 0 0 auto;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.more {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.compressInfo {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+/* ── 设置面板 ── */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settingLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.settingDesc {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  line-height: 1.4;
+  margin-top: -4px;
+}
+
+.settingsNote {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  padding-top: 6px;
+  border-top: 1px solid var(--border-default);
+}
+
+/* ── 操作按钮 ── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.primaryBtn {
+  flex: 1;
+  height: 28px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color var(--duration-faster) var(--ease-standard);
+}
+
+.primaryBtn:hover {
+  background: var(--bg-hover);
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 40px;
+  height: 28px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-faster) var(--ease-standard),
+    color var(--duration-faster) var(--ease-standard);
+}
+
+.iconBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}

@@ -1,0 +1,2301 @@
+/* 底色由外层卡片提供，这里透明 */
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /*
+   * 高度用 flex 拉伸，不依赖 height: 100%。
+   *
+   * flex item 的百分比高度只有在父高「确定」时才解析；父高若由 flex
+   * 分配得出，某些窗口尺寸 / DPI 下会退化成 auto，导致整个面板塌成
+   * 内容高度——表现就是「输入框跑到顶部、下面一片空白」（真实故障）。
+   * flex: 1 1 auto + min-height: 0 不依赖百分比解析，任何尺寸都成立。
+   */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/*
+ * 面板头部：不画底部分隔线（第 4 条需求）。
+ * 头部与消息区同底，靠标题字重与色阶区分即可。
+ */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--control-md);
+  padding: 0 var(--space-xs) 0 var(--space-md);
+  flex: 0 0 auto;
+}
+
+/* 面板标题：与资源管理器 / Git 面板统一为 12px + semibold。
+   14px 在 340px 宽的对话栏里偏大，与消息正文抢重心。 */
+.title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  /* 图标按钮间距 2px：实测参考图图标中心距 40 物理 / 2 = 20 逻辑，
+     按钮 24 + gap 2 = 26 中心距，比参考略宽但更易点击 */
+  gap: var(--chat-header-icon-gap);
+}
+
+/* 头部图标按钮：24px（--chat-header-icon），圆角 4px，hover 才出底色 */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--chat-header-icon);
+  height: var(--chat-header-icon);
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.iconButton:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.iconButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.iconButtonDanger:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-subtle);
+}
+
+/* 激活态（如消息导航展开中）：品牌色点出当前状态 */
+.iconButtonActive {
+  color: var(--brand);
+  background: var(--brand-subtle);
+}
+
+.iconButton :global(.semi-icon) {
+  margin: 0;
+}
+
+/*
+ * 消息流：滚动容器。
+ * 间距用 --chat-message-gap（20px），实测参考图不同角色消息块之间的呼吸感。
+ * 左右内边距用 --chat-padding（16px），比旧的 12px 更舒展。
+ */
+.messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+  padding: var(--chat-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--chat-message-gap);
+}
+
+/*
+ * 空态（参考图 1）：品牌色方块图标 + Agent 标题 + 一行副标题 + 三条要点。
+ *
+ * 垂直居中需要 messages 容器本身是 flex column，
+ * 这里用 `margin: auto 0` 把整块推到中间，且不影响消息流（有消息时该块不渲染）。
+ */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: auto 0;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+}
+
+/* 品牌标识行：方块图标 + 名称，水平并排 */
+.emptyBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* 方块图标：品牌色实底 + 白色线性图标，是空态的视觉锚点 */
+.emptyLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  color: var(--text-on-brand);
+  background: var(--success);
+  border-radius: var(--radius-md);
+}
+
+.emptyName {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* 副标题：比名称小两档，tertiary 色，不抢重心 */
+.emptyTagline {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/*
+ * 能力要点：纯文本列表，不加任何前缀符号。
+ *
+ * 之前每行前面画了一个绿色对勾，问题有三个：
+ * 1. 对勾是「已完成 / 已勾选」的语义，用在能力声明上是误用；
+ * 2. 绿色是成功色，在空态里抢走了品牌色的视觉重心；
+ * 3. 三条并排的对勾形成一列强视觉锚点，反而压过了标题。
+ *
+ * 改成纯文本 + 统一左缩进，靠行距与色阶表达「这是一组说明」。
+ */
+.emptyFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.emptyFeatures li {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* 未打开项目时的补充提示 */
+.emptyHint {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+  color: var(--warning);
+}
+
+/* 消息块：垂直排列，内部间距用 --chat-paragraph-gap（12px） */
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chat-paragraph-gap);
+}
+
+/*
+ * 定位高亮：从消息导航跳转到某条消息时，短暂给一个品牌色淡底。
+ *
+ * 只滚动不给反馈时，用户很难确认「是否真的跳了」——尤其是
+ * 相邻两条消息外观接近时。高亮 1.2s 后由 JS 移除，不影响常态样式。
+ * 用 outline 而不是 border，避免高亮出现/消失时挤压布局造成抖动。
+ */
+.messageFlash {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+  animation: flashFade 1.2s var(--ease-out) forwards;
+}
+
+@keyframes flashFade {
+  0%,
+  60% {
+    outline-color: var(--brand);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+
+/* 用户消息：右对齐，气泡最宽 88%（留出左边距，视觉上区分左右） */
+.messageUser {
+  align-items: flex-end;
+}
+
+/*
+ * 回滚入口：悬停用户消息才显示，避免常驻的按钮把对话流弄得很吵。
+ * 与气泡同一行右对齐，位于气泡下方，不抢占正文宽度。
+ */
+.rewindRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 20px;
+  opacity: 0;
+  transition: opacity var(--duration-faster) var(--ease-out);
+}
+
+.messageUser:hover .rewindRow,
+.rewindRow:focus-within {
+  opacity: 1;
+}
+
+.rewindHint {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.rewindBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 2px var(--space-h-xs);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.rewindBtn:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.rewindBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 确认撤回：唯一会真正删数据的分支，用警示色强化 */
+.rewindBtnDanger {
+  color: var(--danger);
+}
+
+.rewindBtnDanger:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-subtle);
+}
+
+/*
+ * 系统提示（撤回记录等）：居中一行，弱化处理。
+ *
+ * 它是时间线上的注解而不是对话内容，所以：
+ * - 居中 + 小字号 + tertiary 色，视觉权重低于任何一条消息
+ * - 不加背景块，避免被误读成「AI 又发了一条消息」
+ * - 图标与文字同一行，垂直居中
+ */
+.systemNotice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-h-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.systemNotice :global(.semi-icon) {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+/*
+ * 用户气泡（对齐 Trae）：浅灰底、8px 圆角、内边距 10×14。
+ * 圆角比面板（4px）更圆，因为它是「聊天气泡」不是「面板」。
+ * 文字用 primary 保证可读，行高用 --chat-line-height。
+ */
+.userBubble {
+  max-width: var(--chat-bubble-max-width);
+  padding: var(--space-h-sm) var(--space-md);
+  font-size: var(--text-body);
+  line-height: var(--chat-line-height);
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+  border-radius: var(--chat-bubble-radius);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+/* 消息头：头像 + 名称，对齐 IDE 的对话块结构 */
+.role {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  /* 角色行是「标题性质」，比正文重一档：12px + semibold + secondary */
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+}
+
+/*
+ * 角色行与正文之间的间距。
+ *
+ * .message 是 flex + gap(--chat-paragraph-gap = 12px)，
+ * 标题行与正文之间用负 margin 抵消掉一部分 gap，得到想要的净间距。
+ *
+ * 净间距演进：-10px（几乎贴住）→ 4px（偏紧）→ **8px**。
+ * 8px 是「标题-内容」一组的合理呼吸：明显小于正文段间距 12px
+ * （说明它们同属一条消息），又足以让头像行与正文分行可辨。
+ */
+.role + * {
+  margin-top: calc(var(--space-sm) - var(--chat-paragraph-gap));
+}
+
+/*
+ * 头像：24px 圆形浅底 + 16px 线性图标。
+ *
+ * 之前圆里放 12px 的「AI」两个字母：字母是字形，重心与笔画都不可控，
+ * 在不同字体下胖瘦不一，看起来像「实心色块」而不是头像。
+ * 换成图标后形状由 SVG 决定，缩放不失真，也与全局线性图标语言一致。
+ */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--chat-avatar-size);
+  height: var(--chat-avatar-size);
+  border-radius: var(--semi-border-radius-circle);
+}
+
+/*
+ * 图标与角色名同色（secondary）：头像行整体是「弱化的标识」，不该抢正文。
+ *
+ * 底色用 fill-0（5% 叠加）而不是 fill-1（9%）：
+ * fill-1 在白色面板上是 #E8E9EB，比用户气泡（4.5%）明显更深，
+ * 两个头像/气泡并排时头像反而更「重」，主次颠倒。
+ * fill-0 与用户气泡的视觉重量接近，整体更轻。
+ */
+.avatarAssistant {
+  color: var(--text-secondary);
+  background: var(--semi-color-fill-0);
+}
+
+.roleName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 正文排版交给 Markdown 组件（Markdown.module.css），这里只保留流式占位 */
+
+.streaming {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/*
+ * 思考过程折叠块。
+ *
+ * 与工具步骤（.step / .stepHead）**同一层、同一左边界**：
+ * 两者都是助手回复里的「执行细节」，用户扫读时应该落在同一条竖线上。
+ * 之前 thinking 有 1px 左竖线 + 8px 缩进，而 stepHead 顶格，
+ * 同一条消息里出现两条左边界，层级看起来是「思考 > 工具」，
+ * 但它们在语义上是平级的（都是过程，不是结论）。
+ *
+ * 现在两者都不画竖线、都不缩进。层级靠「可折叠 + tertiary 文字」
+ * 表达，与步骤行完全一致。竖线只保留给展开后的明细（.stepBody）。
+ */
+.thinking {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/*
+ * 折叠行（summary）的盒模型与工具步骤行（.stepHead）**完全同构**：
+ * 同样的负外边距 + 等量内边距、同样的 gap、同样的 hover 底色。
+ *
+ * 只去掉竖线和缩进还不够——若 gap 一个 2px 一个 4px，
+ * 图标到文字的间距就差 2px，「思考过程」与「memory 219ms」
+ * 左边界看似对齐、文字起始位置却错开，扫读时仍会觉得两行不在一条线上。
+ */
+.thinking summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0 calc(-1 * var(--space-2xs));
+  padding: var(--space-2xs);
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-tertiary);
+  font-weight: var(--weight-regular);
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+  /* 隐藏原生三角，改用自绘右箭头（与全局线性图标风格一致） */
+  list-style: none;
+}
+
+/* Safari / WebKit 的默认标记是 ::-webkit-details-marker */
+.thinking summary::-webkit-details-marker {
+  display: none;
+}
+
+.thinking summary:hover {
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+}
+
+/* 右箭头：展开时旋转 90° 指向下方 */
+.thinkingChevron {
+  flex: 0 0 auto;
+  transition: transform var(--duration-faster) var(--ease-out);
+}
+
+.thinking[open] .thinkingChevron {
+  transform: rotate(90deg);
+}
+
+/*
+ * 展开后的思考正文：与工具步骤的明细（.stepBody）同构——
+ * 缩进 + 1px 左竖线。折叠标题行是「过程项」，展开内容是「明细」，
+ * 明细缩进一档是两者共同的层级表达，用户展开任一项看到的
+ * 缩进形态一致，不会觉得「思考的明细和工具的明细不是一个东西」。
+ */
+.thinking pre {
+  margin: var(--space-2xs) 0 0 var(--space-h-xs);
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--border-default);
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  max-height: 240px;
+  overflow: auto;
+  color: var(--text-tertiary);
+  background: transparent;
+}
+
+.msgError {
+  font-size: var(--text-sm);
+  color: var(--danger);
+  padding: var(--space-h-xs) var(--space-sm);
+  background: var(--danger-subtle);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+}
+
+/* ---------- 任务级交付报告 ----------
+   与文件变更卡片统一：12px 字号、regular 字重（不抢正文），
+   只有标题行用 semibold 点出「这是结论」。
+   竖线 2px：这是唯一带语义色（成功/失败）的竖线，比辅助线粗一档，
+   用来强调「这是本轮结论」；辅助线（思考 / 工具明细）一律 1px。 */
+.delivery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+  border-left: 2px solid var(--border-default);
+}
+
+.deliveryOk {
+  background: var(--success-subtle);
+  border-left-color: var(--success);
+}
+
+.deliveryFail {
+  background: var(--danger-subtle);
+  border-left-color: var(--danger);
+}
+
+.deliveryHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.deliveryMeta {
+  margin-left: auto;
+  font-weight: var(--weight-regular);
+  color: var(--text-tertiary);
+}
+
+.deliveryRow {
+  color: var(--text-secondary);
+}
+
+.deliveryCmd {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* ==================== 时间线（工具按执行顺序交错） ==================== */
+
+/*
+ * 助手消息的时间线容器：文本 / 工具步骤 / 任务进度按真实执行顺序纵向排列。
+ * 间距用 --chat-paragraph-gap（12px），与消息内部的其它元素同一节奏。
+ */
+/*
+ * 时间线：同一轮助手回复内的有序块。
+ *
+ * 间距用 --chat-paragraph-gap（12px）而不是消息之间的 20px：
+ * 同一条回复内部的「文本→工具→文本」是一个整体，
+ * 用更小的间距让它们聚成一组，与上下轮次拉开层次。
+ */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--chat-paragraph-gap);
+}
+
+/* ---------- 单个工具步骤 ---------- */
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/*
+ * 步骤行：一行灰字，hover 变亮并出现淡底，点击展开明细。
+ *
+ * 负外边距 + 等量内边距：让 hover 底色向左右延伸出内容区，
+ * 视觉上更像「一整行」而不是「一段文字被涂了背景」，
+ * 同时不改变文字的实际对齐位置（不破坏与正文的左对齐关系）。
+ */
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0 calc(-1 * var(--space-2xs));
+  padding: var(--space-2xs);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.stepHead:hover {
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+}
+
+/*
+ * 步骤状态改由**颜色**表达（图标表达「是什么操作」）。
+ *
+ * 之前每行都是同一个对勾图标，状态靠「有没有对勾」区分——
+ * 一屏十几行长得一模一样，扫读时无法定位「哪一步失败了」。
+ * 现在图标固定为该操作的类型（读/写/执行…），状态用色：
+ * - running：品牌色，表示「正在发生」
+ * - failed：危险色，一眼扫到
+ * - success：保持 tertiary 的默认弱化，成功是常态，不需要强调
+ */
+.stepHeadRunning .stepStatus {
+  color: var(--brand);
+}
+
+.stepHeadFailed .stepStatus {
+  color: var(--danger);
+}
+
+.stepStatus {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+.stepStatus :global(.semi-icon) {
+  margin: 0;
+}
+
+.stepText {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: var(--leading-normal);
+}
+
+/* 失败步骤用警示色，让用户一眼扫到问题 */
+.stepTextFail {
+  color: var(--danger);
+}
+
+.stepDuration {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-disabled);
+}
+
+.stepChevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.7;
+}
+
+.stepChevron :global(.semi-icon) {
+  margin: 0;
+}
+
+/* 展开明细：左侧竖线，弱化存在感 */
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-left: var(--space-h-xs);
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--border-default);
+}
+
+/*
+ * 参数 / 输出：无底色，只用等宽字体 + 左竖线表达「这是命令明细」。
+ *
+ * 之前给了 --bg-subtle 底色，展开后一整块灰底压在对话流里，
+ * 与任务进度/文件审查卡片撞视觉层级，显得很乱。
+ * 明细是次要信息，靠字体与缩进区分即可，不需要再叠一层背景。
+ *
+ * 竖线 1px，与 .stepBody / .thinking 统一（辅助线一律 1px）。
+ */
+.stepPre {
+  margin: 0;
+  padding: var(--space-2xs) 0 var(--space-2xs) var(--space-sm);
+  border-left: 1px solid var(--border-default);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-tertiary);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 160px;
+  overflow: auto;
+  user-select: text;
+}
+
+/* ---------- 工具产生的图片（截图 / 读图） ---------- */
+
+/*
+ * 图片列表：纵向排列，每张限高。
+ *
+ * 截图是「AI 看到了什么」的唯一证据，必须完整展示；但不能让它
+ * 无限撑高对话流——限高 260px + contain 缩放，点击可在新窗口看原图。
+ */
+.stepImages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.stepImage {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  cursor: zoom-in;
+}
+
+/* ---------- 输入框上方的常驻卡片区 ---------- */
+
+/*
+ * 固定状态区：任务进度 + 文件审查，钉在输入框正上方。
+ *
+ * 为什么需要独立容器而不是直接塞进 inputArea：
+ * 1. inputArea 自带 border-top 与背景，卡片塞进去会被当成输入框的一部分
+ * 2. 卡片可能同时出现两张，需要统一的内边距与间距
+ * 3. 独立容器可以单独控制「最多占多高」——超过就让卡片内部滚动，
+ *    不能让它把输入框顶出屏幕（小窗口下这是真实风险）
+ */
+.pinnedCards {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  /* 左右留白与输入区对齐，视觉上同属底部操作区 */
+  padding: var(--space-sm) var(--space-sm) 0;
+  /* 高度上限：给消息流留出至少一半空间 */
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+/* ---------- 输入框上方状态栏（三图标切换） ---------- */
+
+/*
+ * 一行容器：左侧三个图标（tab），右侧当前面板摘要 + 展开箭头。
+ * 展开后 statusBody 换行占满整行，面板内容在下方。
+ *
+ * 折叠态用 --bg-subtle：它是常驻元素，贴在输入框上方，
+ * 用更弱的底色才不会与输入卡片抢视觉重心。
+ * 展开态切到 --bg-overlay，见 .statusBarExpanded。
+ */
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  flex: 0 0 auto;
+  /* 左右与输入卡片对齐（inputArea 的内边距是 --space-sm） */
+  margin: 0 var(--space-sm);
+  padding: var(--space-2xs) var(--space-xs);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.statusBar :global(.semi-icon) {
+  margin: 0;
+}
+
+.statusIcons {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* 单个图标 tab：默认弱化，激活时提亮并加浅底 */
+.statusIcon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.statusIcon:hover {
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+}
+
+.statusIconActive {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* 只有一个面板时的静态图标：不可点，形态与 tab 一致 */
+.statusIconStatic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+/* 右侧摘要：点击展开/折叠当前面板 */
+.statusSummary {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  height: 24px;
+  padding: 0 var(--space-2xs);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.statusSummary:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.statusSummaryDot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--semi-border-radius-circle);
+}
+
+/* 状态点三态：完成绿 / 进行中品牌色 / 空闲描边灰 */
+.statusDot_done {
+  background: var(--success);
+}
+
+.statusDot_active {
+  background: var(--brand);
+}
+
+.statusDot_idle {
+  border: 1px solid var(--border-strong);
+}
+
+.statusSummaryText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusChevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-tertiary);
+}
+
+/*
+ * 展开区：**向上弹出的浮层**（贴在状态栏上沿，向消息区方向展开）。
+ *
+ * 方向依据用户明确要求：状态栏紧贴输入框，向下弹会盖住正在打字的区域，
+ * 必须向上弹。也不用 flex-basis: 100%——那会把状态栏整体撑高，
+ * 图标行被推上去，视觉上像「列表往上拉」，同样不符合预期。
+ *
+ * 为什么必须 fixed 而不是 absolute（规范 §8.14）：
+ * 状态栏祖先 .container 是 `overflow: hidden`，absolute 向上溢出
+ * 会被容器顶边直接裁掉（表现为「点了没反应」）。
+ * 坐标由 JS 用 getBoundingClientRect 算好后通过内联 style 传入
+ * （left / bottom / width / maxHeight），这里不写死方位。
+ *
+ * 视觉上与下方 statusBar 连成一体（参考图）：
+ * - 同底色 --bg-overlay（见下方说明），展开时 statusBar 也切到这一档
+ * - 只保留上方两角圆角，下方两角由 statusBar 承担（见 .statusBarExpanded）
+ * - 底部一条 1px 浅分割线，与 tab 行分隔
+ *
+ * 背景必须用不透明实色 --bg-overlay，不能用 --bg-subtle：
+ * --bg-subtle 在深色档是 rgba(255,255,255,0.04)（4% 白），作为**浮层**
+ * 叠在消息流上时下层文字会透过来，浮层里的命令列表与背景文字糊在一起，
+ * 完全看不清（用户反馈）。--bg-overlay 深色下是 #35363c，专门为浮层准备。
+ */
+.statusBody {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  overflow-y: auto;
+  padding: var(--space-sm);
+  background: var(--bg-overlay);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-bottom: 1px solid var(--border-default);
+  box-shadow: var(--shadow-overlay);
+}
+
+/*
+ * 展开时 tab 行只保留下方圆角，与上方浮层拼成同一个容器。
+ *
+ * 同时把底色切到 --bg-overlay：浮层是不透明实色，tab 行若仍用
+ * --bg-subtle（深色下 4% 白），两者交界处会出现明显的双色断层，
+ * 看起来像两个独立控件而不是一个整体。
+ */
+.statusBarExpanded {
+  background: var(--bg-overlay);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.statusEmpty {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* 命令列表：每行可点，跳到中间终端区对应标签 */
+.statusCmdList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.statusCmdRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  width: 100%;
+  padding: var(--space-2xs) var(--space-xs);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.statusCmdRow:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.statusCmdRow :global(.semi-icon),
+.statusCmdRow svg {
+  flex: 0 0 auto;
+}
+
+/* 命令文本用等宽字体：与终端里看到的一致，也便于区分空格/参数 */
+.statusCmdText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+
+/* 来源标签名（终端 1 / 终端 2）：弱化，不抢命令文本 */
+.statusCmdTab {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* ---------- 任务进度列表（状态栏内） ---------- */
+.todoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-h-xs);
+}
+
+.todoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* 状态标记：14px 圆形，完成打勾、进行中空心品牌色、未开始空心灰 */
+.todoMark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: var(--semi-border-radius-circle);
+}
+
+.todoMark :global(.semi-icon) {
+  margin: 0;
+}
+
+.todoMarkDone {
+  color: var(--text-on-brand);
+  background: var(--success);
+}
+
+.todoMarkActive {
+  border: 2px solid var(--brand);
+}
+
+.todoMarkPending {
+  border: 1px solid var(--border-strong);
+}
+
+.todoText {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.todoTextDone {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+/* ---------- 文件审查列表 ---------- */
+.reviewHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 36px;
+  padding: 0 var(--space-md);
+  font-size: var(--text-md);
+  color: var(--text-primary);
+}
+
+.reviewHead :global(.semi-icon) {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.reviewTitle {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* 总增删行数：绿色 +N / 红色 -N（参考图 2） */
+.reviewDiffStat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+.diffAdd {
+  color: var(--success);
+}
+
+.diffDel {
+  color: var(--danger);
+}
+
+/* 把右侧动作组推到最右 */
+.reviewSpacer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.reviewActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  flex: 0 0 auto;
+}
+
+/* 审查动作按钮：小号文字按钮，主操作（保留）用实心 */
+.reviewBtn {
+  padding: var(--space-2xs) var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.reviewBtn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.reviewBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.reviewBtnPrimary {
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border-color: transparent;
+}
+
+.reviewBtnPrimary:hover:not(:disabled) {
+  color: var(--text-on-brand);
+  background: var(--brand-hover);
+}
+
+.reviewFooter {
+  padding: var(--space-2xs) var(--space-md) var(--space-sm);
+}
+
+.reviewLink {
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--brand);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.reviewLink:hover {
+  text-decoration: underline;
+}
+
+/* 已处理态：折叠成一行灰字结论 */
+.reviewResolved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-h-xs);
+  align-self: flex-start;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.reviewResolved :global(.semi-icon) {
+  margin: 0;
+}
+
+/* ==================== 消息导航浮层（参考图 5） ==================== */
+
+/*
+ * 与历史会话气泡、标题栏下拉同一套浮层规范：
+ * --bg-overlay 底、--radius-md 圆角、--shadow-overlay 阴影、无描边、
+ * 上下 padding 4px、列表项左右内缩 4px、26px 行高、12px 字号。
+ *
+ * 定位仍是「贴右侧、锚在头部下方」，两者互斥打开避免叠在一起。
+ */
+.outline {
+  position: absolute;
+  top: 40px;
+  right: 8px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: 280px;
+  max-width: calc(100% - 16px);
+  max-height: 60%;
+  padding: var(--space-xs) 0;
+  background: var(--bg-overlay);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+}
+
+/* 头部：不画底部分隔线，靠标题字重分层 */
+.outlineHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  height: var(--control-md);
+  padding: 0 var(--space-xs) 0 var(--space-sm);
+  flex: 0 0 auto;
+}
+
+/* 标题：12px + medium，与顶部菜单按钮 / 历史会话气泡同档 */
+.outlineTitle {
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outlineBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.outlineEmpty {
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+/* 导航项：序号 + 消息摘要，与下拉菜单项同节奏（26px、12px、secondary） */
+.outlineItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: var(--overlay-item-height);
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.outlineItem:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.outlineItemActive {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.outlineIndex {
+  flex: 0 0 auto;
+  width: 18px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-disabled);
+  text-align: right;
+}
+
+.outlineText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * 提问卡片（ask_user，参考图 1）。
+ *
+ * 与审批卡片的区别（有意为之）：
+ * - 提问：**中性浅灰底**（--bg-subtle），是「补充信息」，不紧急
+ * - 审批：警示浅底（--warning-subtle），是「拦截放行」，需要警觉
+ * 之前两者都用品牌浅底，用户分不清「要信息」和「要授权」。
+ *
+ * 圆角 12px 比面板（4px）更圆：这是浮在消息流上的临时交互块，
+ * 与聊天气泡同档（8px）再大一点，强调「这是需要你操作的」。
+ */
+.question {
+  flex: 0 0 auto;
+  margin: 0 var(--space-sm) var(--space-sm);
+  padding: var(--space-md);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.questionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.questionTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+.questionText {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+}
+
+/*
+ * 选项列表：每项是「序号圆圈 + 文案」的一整行。
+ *
+ * 序号圆圈是参考图 1 的关键视觉：它让选项看起来像「可点的一列」，
+ * 而不是一段段文字。圆圈本身用 tertiary 细边框，选中后转品牌色实心。
+ */
+.questionOptions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.questionOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 34px;
+  padding: var(--space-2xs) var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+  text-align: left;
+  background: var(--bg-panel);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    border-color var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.questionOption:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* 选中态：品牌色描边 + 极浅品牌底，序号圆圈同时转品牌色 */
+.questionOptionActive,
+.questionOptionActive:hover {
+  color: var(--text-primary);
+  background: var(--brand-subtle);
+  border-color: var(--brand-border);
+}
+
+.questionIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+  background: var(--bg-subtle);
+  border-radius: var(--semi-border-radius-circle);
+}
+
+.questionOptionActive .questionIndex {
+  color: var(--text-on-brand);
+  background: var(--brand);
+}
+
+.questionOptionText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: var(--leading-normal);
+}
+
+/* 「其他」展开后的输入框：无边框，融进选项行内 */
+.questionOtherInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.questionOtherInput::placeholder {
+  color: var(--text-tertiary);
+}
+
+.questionOtherCount {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 纯自由提问（无选项）：整块输入框 */
+.questionFreeInput {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--duration-faster) var(--ease-out);
+}
+
+.questionFreeInput:focus {
+  border-color: var(--brand);
+}
+
+.questionFreeInput::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* 底部操作行：跳过（次要）在左，提交（主要）在右 */
+.questionActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding-top: var(--space-2xs);
+}
+
+.questionSkip {
+  height: 28px;
+  padding: 0 var(--space-md);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.questionSkip:hover {
+  color: var(--text-secondary);
+  background: var(--bg-hover);
+}
+
+.questionSubmit {
+  height: 28px;
+  padding: 0 var(--space-md);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-on-brand);
+  background: var(--brand);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    opacity var(--duration-faster) var(--ease-out);
+}
+
+.questionSubmit:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.questionSubmit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 审批卡片：不画描边，靠警示色浅底表达「需要确认」 */
+.approval {
+  flex: 0 0 auto;
+  margin: 0 var(--space-sm) var(--space-sm);
+  padding: var(--space-h-sm);
+  background: var(--warning-subtle);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.approvalTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--warning);
+}
+
+.approvalReason {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: var(--leading-normal);
+}
+
+.approvalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-h-xs);
+}
+
+/*
+ * 输入区：固定在面板底部（第 7 条需求）。
+ *
+ * flex: 0 0 auto 是关键——它让输入区永远按自身内容高度占位，
+ * 不会被上面的 messages 挤压；messages 用 flex: 1 1 auto 吃掉剩余空间。
+ * 两者配合才构成「消息滚动、输入区钉底」的结构。
+ *
+ * 不画顶部分隔线（第 4 条需求）：输入区本身就是一块浅灰圆角容器，
+ * 与消息区已有明确的形态差；再加一条横线会让面板显得「被切成两段」。
+ */
+.inputArea {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background: var(--bg-panel);
+}
+
+/*
+ * 底部控件行：+ 附件 / 审批 / 模型 / 发送。
+ *
+ * 布局规则（对齐参考图 1）：
+ * - 「+」与审批贴左侧，是一组「输入前的设置」
+ * - 模型名用 margin-left: auto 推到右侧，紧贴发送键
+ *   因为它表达的是「这次用哪个模型执行」，与发送动作强相关
+ * - 全部 align-items: center 保证图标、文字、按钮在同一水平线上
+ */
+.actionBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+/*
+ * 模型选择器容器：靠右、收缩到内容宽度。
+ *
+ * 关键：**不要用 flex: 1 1 auto**。
+ * 那会让容器吃掉所有剩余空间，把左侧的审批推离「+」，
+ * 两者之间空出一大片（用户反馈「审批为什么那么远」）。
+ * 现在用 margin-left: auto 实现「靠右」，宽度由内容决定。
+ */
+.modelPicker {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* 触发器在容器内左对齐，不拉伸 */
+.modelPicker > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/*
+ * 输入区内的下拉（模型 / 审批）统一排版。
+ *
+ * 字号取 --text-sm（12px）而不是 14px，理由与侧栏面板标题一致：
+ * 这两个是「工具条上的状态显示」，不是正文。输入框正文是 13px，
+ * 工具条上的控件必须比它弱一档，否则会和用户正在输入的内容抢注意力。
+ *
+ * 但「弱一档」不等于全部压成 tertiary：
+ * - 模型名是用户要读的信息（确认当前用哪个模型），用 secondary
+ * - 审批模式同理（确认当前放行策略），用 secondary
+ * - hover 才转 primary，表示「可点」
+ *
+ * 字重用 regular：medium 在 12px 下笔画几乎糊在一起，反而降低可读性。
+ */
+.modelPicker :global(.semi-select-selection-text),
+.approvalPicker :global(.semi-select-selection-text) {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+}
+
+/*
+ * 模型名用全局无衬线体，与下拉选项行保持一致。
+ *
+ * 之前这里写 --font-mono：触发器与下拉行必须是同一套字形，
+ * 否则「选之前是紧凑的无衬线、展开后是松散的等宽」，
+ * 视觉上像两个控件。等宽字体在 12px 下英文字母偏宽，
+ * 长模型名（deepseek-v4.1-flash）会显得字距被拉开。
+ */
+.modelPicker :global(.semi-select-selection-text) {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+.modelPicker :global(.semi-select:hover) :global(.semi-select-selection-text),
+.approvalPicker :global(.semi-select:hover) :global(.semi-select-selection-text) {
+  color: var(--text-primary);
+}
+
+/* 占位符（未选模型时）比已选值再淡一档 */
+.modelPicker :global(.semi-select-placeholder) {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-tertiary);
+}
+
+/*
+ * 下拉箭头：容器保持正方形并居中，只缩内部图标。
+ *
+ * 踩过的坑：之前直接把 `.semi-select-arrow` 的 width/height 写成 12px。
+ * Semi 给这个容器的是 `width: 32px; display: flex; align-items: center`，
+ * 宽度是**箭头的右侧留白**。压到 12px 后：① 图标（默认 16px）比容器还宽，
+ * 溢出导致垂直居中失效；② 箭头几乎贴住右边界，与左侧文字的间距失衡。
+ *
+ * 正确做法：容器留 20px（图标 12 + 左右各 4 呼吸），高度 100% 由 flex 居中，
+ * 内部图标显式 12px 并抹平 Semi 图标的默认 margin。
+ */
+.modelPicker :global(.semi-select-arrow),
+.approvalPicker :global(.semi-select-arrow) {
+  width: 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+}
+
+.modelPicker :global(.semi-select-arrow) :global(.semi-icon),
+.approvalPicker :global(.semi-select-arrow) :global(.semi-icon) {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  margin: 0;
+}
+
+.modelPicker :global(.semi-select:hover) :global(.semi-select-arrow),
+.approvalPicker :global(.semi-select:hover) :global(.semi-select-arrow) {
+  color: var(--text-secondary);
+}
+
+/*
+ * 输入区内的下拉（模型 / 审批）全部去边框（第 3 条需求）。
+ *
+ * Semi 的 Select 在常态给 `border: 1px solid transparent`，
+ * 但 hover / focus / 展开时会换成 `--semi-color-focus-border` 实色边框，
+ * 只有 borderless 属性还不够——它只处理常态。
+ * 所以这里把四个状态一次性压平，并同步清掉 box-shadow / outline。
+ *
+ * 特异性 (0,2,0) 高于 Semi 的 (0,1,0)，能稳定覆盖。
+ */
+.modelPicker :global(.semi-select),
+.modelPicker :global(.semi-select:hover),
+.modelPicker :global(.semi-select-focus),
+.modelPicker :global(.semi-select-focus:hover),
+.modelPicker :global(.semi-select-open),
+.modelPicker :global(.semi-select-open:hover),
+.approvalPicker :global(.semi-select),
+.approvalPicker :global(.semi-select:hover),
+.approvalPicker :global(.semi-select-focus),
+.approvalPicker :global(.semi-select-focus:hover),
+.approvalPicker :global(.semi-select-open),
+.approvalPicker :global(.semi-select-open:hover) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+/*
+ * 工具按钮（+ 附件等）：无边框纯图标钮，hover 才出底色。
+ * 尺寸对齐 Semi 的 small 控件（24），与右侧 Select 同高。
+ */
+.toolButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.toolButton:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.toolButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.toolButton :global(.semi-icon) {
+  margin: 0;
+}
+
+/*
+ * 审批选择器：宽度按最长档位定，而不是凭感觉给 96px。
+ * 「手动确认 / 自动放行 / 完全自动」都是 4 个汉字，14px 字号约 56px，
+ * 加上左右内边距（8+8）与下拉箭头（16）共约 88px；
+ * 再留出 hover 底色的呼吸，取 104px。
+ * 之前 96px 会把「完全自动」截成「完全...」（实测）。
+ */
+.approvalPicker {
+  flex: 0 0 auto;
+  width: 104px;
+}
+
+/*
+ * 两个下拉的垂直对齐。
+ *
+ * Semi 的 `.semi-select` 是 `display: inline-flex; vertical-align: middle`，
+ * 在 flex 容器里作为 flex item 时 vertical-align 不生效，
+ * 高度由 `.semi-select-small`（24px）决定。只要容器 align-items: center
+ * 就能对齐——但 selection 内部还有一层 `line-height: 24px`，
+ * 12px 文字在 24px 行高里是基线居中的，视觉上会略微偏下。
+ * 这里把 selection 的行高改成 normal，让文字按自身字高居中。
+ */
+.modelPicker :global(.semi-select-selection),
+.approvalPicker :global(.semi-select-selection) {
+  line-height: var(--leading-normal);
+}
+
+/*
+ * 输入卡片：TextArea 自身去边框（borderless），容器负责圆角与描边。
+ *
+ * 底色用 --bg-subtle 而不是 --bg-panel：
+ * 浅色下 panel 与输入卡片都是白，只靠描边区分会「白底叠白底」看不见；
+ * 用 4% 叠加色做出浅灰填充（对齐 Trae 输入框的 #F3F4F5 观感），
+ * 暗色下则是比面板略亮一档，两种主题都有「可输入区域」的体感。
+ */
+/*
+ * @ 技能选择面板。
+ *
+ * 贴输入卡片上方、向上展开（输入区在底部，向下展开会出屏幕）。
+ * 视觉与消息导航浮层同一套规范：--bg-overlay + --radius-md + --shadow-overlay。
+ */
+.skillPanel {
+  position: absolute;
+  bottom: calc(100% - var(--space-sm));
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  padding: var(--space-xs) 0;
+  background: var(--bg-overlay);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+  overflow-y: auto;
+}
+
+.skillPanelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0 var(--space-sm) var(--space-2xs);
+  flex: 0 0 auto;
+}
+
+.skillPanelTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+}
+
+.skillPanelHint {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.skillPanelEmpty {
+  padding: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--text-tertiary);
+}
+
+/* 列表项：名称 + 来源标签 + 描述，描述占剩余宽度并单行省略 */
+.skillItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  width: calc(100% - var(--space-xs) * 2);
+  margin: 0 var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: var(--text-sm);
+  text-align: left;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.skillItemActive {
+  background: var(--bg-subtle);
+}
+
+.skillItemName {
+  flex: 0 0 auto;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.skillItemTag {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.skillItemDesc {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-tertiary);
+}
+
+/*
+ * 待发送图片预览条。
+ *
+ * 贴在输入卡片顶部，横向排列、可换行。缩略图 52px：
+ * 再小看不清内容，再大就会把文本区挤到只剩一行。
+ * 尺寸取 52 而不是整 50，是为了与 4px 圆角、1px 描边配合后
+ * 视觉上接近参考图的正方形观感（内容区恰好 50×50）。
+ */
+.imageTray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-2xs) 0;
+}
+
+.imageThumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.imageThumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/*
+ * 移除按钮：**常显**，压在缩略图右上角。
+ *
+ * 之前是 hover 才出现（opacity: 0 → 1），问题在于：
+ * 触屏/触控板用户没有稳定的 hover 态，会以为图片「删不掉」；
+ * 而且 48px 的小图上 hover 才冒按钮，命中区还会抖动。
+ * 参考图的删除按钮就是常显的深色圆点，这里对齐。
+ *
+ * 位置用负偏移压到角上（top/right: -5px），让它「骑」在图片边缘，
+ * 不遮挡图片内容。
+ */
+.imageThumbRemove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  color: var(--text-on-brand);
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--bg-panel);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--duration-faster) var(--ease-out);
+}
+
+.imageThumbRemove:hover {
+  background: var(--danger);
+}
+
+.imageThumbRemove :global(.semi-icon) {
+  margin: 0;
+}
+
+/* ===== 文本附件条 ===== */
+
+/*
+ * 文本附件用「文件条」而不是缩略图：
+ * 代码文件没有可看的图像，展示文件名 + 大小才有信息量。
+ *
+ * 与图片缩略图同高（52px 会让文件条过高），这里用 32px 的单行高度，
+ * 与输入框上方的控件同一节奏；两者在同一 flex 容器里换行排列。
+ */
+.fileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 var(--space-2xs) 0 var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.fileChipIcon {
+  flex: 0 0 auto;
+  color: var(--text-tertiary);
+}
+
+.fileChipName {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+/* 大小 / 截断标记：弱化，等宽保证多行对齐 */
+.fileChipSize {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fileChipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.fileChipRemove:hover {
+  color: var(--danger);
+  background: var(--danger-subtle);
+}
+
+.fileChipRemove :global(.semi-icon) {
+  margin: 0;
+}
+
+/*
+ * 用户气泡里的图片：与预览同一套尺寸语言，
+ * 但用 64px 稍大一点——已发送的内容比待发送的更需要看清。
+ */
+.bubbleImages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+.bubbleImage {
+  display: block;
+  max-width: 160px;
+  max-height: 160px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+}
+
+/*
+ * 输入卡片：浅灰底 + 圆角，**不画边框**（第 1 条需求）。
+ * 选中/聚焦时也不加描边——聚焦感靠 TextArea 内的光标体现，
+ * 外面再套一圈品牌色边框在浅灰底上会显得脏。
+ */
+.inputCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  /* @ 技能面板以输入卡片为定位锚点，向上弹出 */
+  position: relative;
+  /*
+   * 上内边距比左右多 4px：缩略图的移除按钮用负偏移压在角上，
+   * 需要一点额外空间才不会被输入卡片的视觉边界「顶」出去。
+   */
+  padding: var(--space-md) var(--space-sm) var(--space-xs);
+  background: var(--bg-subtle);
+  border: none;
+  border-radius: var(--radius-md);
+}
+
+/*
+ * borderless TextArea 仍带自身内边距与底色，这里抹平成卡片的一部分。
+ *
+ * 选择器必须是 `.semi-input-textarea`：Semi 的 TextArea 根节点**不带**
+ * `.semi-input` 类（那是单行 Input 的类名）。此前写成 `.semi-input`
+ * 导致整条规则从未命中，输入框一直是 14px，与发送后显示的 13px 不一致。
+ */
+.inputCard :global(.semi-input-textarea) {
+  padding: 0;
+  background: transparent;
+  /* 与对话正文同字号：输入时看到的文字大小必须与发送后显示的一致 */
+  font-size: var(--text-body);
+  line-height: var(--chat-line-height);
+}
+
+/*
+ * 聚焦态不画边框（第 1 条需求「对话框选中不该有边框」）。
+ *
+ * Semi 的 TextArea 聚焦时是给 wrapper 加 `.semi-input-textarea-wrapper-focus`，
+ * 该规则同时设置 `border: 1px var(--semi-color-focus-border) solid` 与
+ * `background-color: var(--semi-color-fill-0)`。
+ * 之前这里写的 `.semi-input-wrapper:focus-within` 匹配不到这个类名，
+ * 所以描边一直存在（实测聚焦后 border = 1px solid rgb(99,102,241)）。
+ *
+ * 必须用 `.inputCard` 前缀把特异性抬到 (0,2,0) 才能压过 Semi 的 (0,1,0)。
+ */
+.inputCard :global(.semi-input-textarea-wrapper),
+.inputCard :global(.semi-input-textarea-wrapper-focus) {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+/*
+ * 发送：实心方形图标钮（对齐 Trae 的绿色发送键）。
+ *
+ * 为什么用绿色而不是品牌靛蓝：Trae/多数 AI 产品的发送键用绿色，
+ * 与「执行/前进」的语义绑定，且在浅灰输入容器里辨识度最高。
+ * 这是 IDE 聊天面板的既有约定，属于产品语义色，不是随意选色。
+ */
+.sendButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  padding: 0;
+  color: var(--semi-color-white);
+  background: var(--success);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    opacity var(--duration-faster) var(--ease-out);
+}
+
+.sendButton:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--success) 85%, var(--semi-color-black));
+}
+
+.sendButton:active:not(:disabled) {
+  background: color-mix(in srgb, var(--success) 72%, var(--semi-color-black));
+}
+
+/* 禁用态：不用灰底——灰底会让人以为「按钮坏了」，
+   改用低透明度保留形状，语义是「暂时不可用」而非「不存在」 */
+.sendButton:disabled {
+  background: var(--success);
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sendButton :global(.semi-icon) {
+  margin: 0;
+}
+
+/*
+ * 停止按钮：与发送同位置、同尺寸，换成中性色而非绿色。
+ * 绿色是「前进/提交」的语义，停止用绿色会误导；
+ * 用 danger 色太刺眼（停止是常规操作，不是危险操作），
+ * 因此取 --text-secondary 的实底，hover 转 danger。
+ */
+.stopButton {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.stopButton:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--semi-color-white);
+}
+
+.stopButton:active:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 85%, var(--semi-color-black));
+}
+
+/* 文件列表：每项 28px 高，与菜单项同节奏 */
+.fileList {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-xs) var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.fileItem:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 文件行：文件名 + 路径 + 跳转箭头 */
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  border-radius: var(--radius-sm);
+}
+
+.fileRow:hover {
+  background: var(--bg-hover);
+}
+
+/* 文件名：正文色，优先可读 */
+.fileName {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 跳转箭头：默认弱化，行 hover 时才明显 */
+.fileOpen {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: var(--space-xs);
+  padding: 0;
+  color: var(--text-tertiary);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--duration-faster) var(--ease-out),
+    color var(--duration-faster) var(--ease-out);
+}
+
+.fileRow:hover .fileOpen {
+  opacity: 1;
+}
+
+.fileOpen:hover {
+  color: var(--text-primary);
+}
+
+.fileStatus {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+}
+
+.fileStatus :global(.semi-icon) {
+  margin: 0;
+}
+
+/* 操作徽标（A/M/D）：16px 方块，与文件状态图标同尺寸 */
+.opBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-xs);
+}
+
+.op_add {
+  color: var(--success);
+  background: var(--success-subtle);
+}
+
+.op_mod {
+  color: var(--warning);
+  background: var(--warning-subtle);
+}
+
+.op_del {
+  color: var(--danger);
+  background: var(--danger-subtle);
+}
+
+.filePath {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-h-xs);
+  font-size: var(--text-sm);
+  color: var(--danger);
+  padding: var(--space-sm) var(--space-h-sm);
+  background: var(--danger-subtle);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  line-height: var(--leading-relaxed);
+}
+
+.error :global(.semi-icon) {
+  flex: 0 0 auto;
+  margin: var(--space-2xs) 0 0;
+}

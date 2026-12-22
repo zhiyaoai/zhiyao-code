@@ -1,0 +1,82 @@
+/* 图片预览：棋盘格舞台 + 底部信息条 */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+
+/*
+ * 图片舞台：占满剩余空间，图片按「完整可见」缩放（object-fit: contain）。
+ *
+ * 不用 object-fit: cover —— 那会裁掉图片边缘，预览一张设计稿时
+ * 被裁掉的部分恰恰可能是用户要看的。contain 保证「看得全」。
+ */
+.stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  overflow: auto;
+
+  /*
+   * 棋盘格：用两方向线性渐变叠出 16px 方格。
+   * 颜色取极淡的边框色，明暗主题下都只是「隐约的格」，不抢图片。
+   */
+  background-image:
+    linear-gradient(45deg, var(--border-default) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--border-default) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--border-default) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--border-default) 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+}
+
+/*
+ * 图片本体：最大宽高都限制在容器内，等比缩放。
+ * max-width/height 100% 配合 object-fit: contain 保证「小图不放大、
+ * 大图完整缩进视口」。
+ */
+.image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  /* 图片贴一层极淡阴影，让它与棋盘格底区分开 */
+  box-shadow: var(--shadow-popup);
+}
+
+/* 底部信息条：与终端标签栏同高，保持底栏刻度一致 */
+.info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 0 0 auto;
+  height: var(--control-md);
+  padding: 0 var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  border-top: 1px solid var(--border-default);
+  background: var(--bg-base);
+}
+
+.infoName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.infoHint {
+  flex: 0 0 auto;
+  margin-left: auto;
+}

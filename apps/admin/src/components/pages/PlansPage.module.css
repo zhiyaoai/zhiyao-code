@@ -1,0 +1,287 @@
+/*
+ * 订阅套餐页样式。
+ *
+ * 布局对齐参考图：当前套餐横幅 → 4 张订阅卡横排 → 支付区。
+ * 颜色 / 圆角 / 描边全部来自别名层（= Semi 令牌），本文件只写布局与卡片形态。
+ */
+
+/* ==================== 当前套餐 ==================== */
+
+.currentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.currentMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.currentName {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+}
+
+.currentBalance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  text-align: right;
+}
+
+.balanceLabel {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.balanceValue {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  line-height: var(--leading-tight);
+}
+
+/* ==================== 订阅计划 ==================== */
+
+/*
+ * 4 列网格。
+ *
+ * 用固定 4 列而不是 auto-fit：参考图是 4 张等宽卡横排，
+ * 而 auto-fit + minmax(200px) 会在内容区 < 836px 时掉成 2×2，
+ * 视觉上变成「两组两列」，失去订阅方案并排对比的意义。
+ *
+ * 断点写在**视口**宽度上（媒体查询只能这样），所以阈值要把侧栏宽度算进去：
+ * 侧栏 208px + 页面左右内边距 48px ≈ 256px 的固定开销。
+ * - 视口 ≥ 1100px → 内容区 ≥ 844px → 4 列（每张约 200px）
+ * - 视口 700~1100px → 2 列（每张约 220px，仍够放价格与权益）
+ * - 视口 < 700px → 1 列
+ *
+ * 不保留「任何宽度都 4 列」的写法：794px 视口下 4 列每张只有 118px，
+ * 价格 ¥499 会被折成两行，比 2×2 更糟。
+ */
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+@media (max-width: 1100px) {
+  .planGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .planGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * 订阅卡。
+ *
+ * 用 <button> 而不是 <div>：整卡可点选，键盘也能 Tab 到，
+ * 配合 aria-pressed 表达选中态，不需要自己补 role 与 keydown。
+ * 因此要清掉按钮的默认样式（背景、边框、字体、对齐）。
+ */
+.planCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--duration-faster) var(--ease-out),
+    background var(--duration-faster) var(--ease-out);
+}
+
+.planCard:hover {
+  border-color: var(--brand-border);
+}
+
+/*
+ * 选中态：品牌色描边 + 浅品牌底。
+ * 不放大、不加阴影——放大会让网格错位（同一行的卡片高度不同）。
+ */
+.planCardActive,
+.planCardActive:hover {
+  border-color: var(--brand);
+  background: var(--brand-subtle);
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  min-height: 22px;
+}
+
+.planName {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.planBadge {
+  flex: 0 0 auto;
+}
+
+.planPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  flex-wrap: wrap;
+}
+
+.planPrice {
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+/* ¥ 符号比数字小一档，避免抢占数字的视觉重量 */
+.planCurrency {
+  margin-right: 1px;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+}
+
+.planPeriod {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* 划线原价：比现价弱两档，只作「便宜了多少」的参照 */
+.planOriginal {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+/* ==================== 权益清单 ==================== */
+
+.planHighlights {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planHighlight {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* 强调行（积分额度）：参考图里是绿色 */
+.planHighlightEmphasis {
+  font-weight: var(--weight-medium);
+  color: var(--success);
+}
+
+/*
+ * 圆点用伪元素画，不用图标组件：
+ * 一行 12px 的小圆点不值得引一个 SVG，且伪元素能自动跟随行高居中。
+ */
+.highlightDot {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  margin-top: 7px;
+  background: currentColor;
+  border-radius: var(--radius-full);
+  opacity: 0.7;
+}
+
+.planAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+}
+
+.planSelectHint {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+
+.planCardActive .planSelectHint {
+  color: var(--brand);
+  font-weight: var(--weight-medium);
+}
+
+/* ==================== 支付区 ==================== */
+
+.payRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.paySummary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.payPlanName {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.payAmount {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  line-height: var(--leading-tight);
+}
+
+.payPeriod {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--text-secondary);
+}
+
+.payAction {
+  flex: 0 0 auto;
+}
+
+/* 真实渠道等待付款：提示 + 重选按钮，横排 */
+.payPending {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.payNotice {
+  display: block;
+  margin-top: var(--space-md);
+}
