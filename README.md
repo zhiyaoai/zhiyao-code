@@ -1,10 +1,17 @@
 # ZyWork Next
 
-通用 AI 编程工具。B 端与 C 端双线，内网与公网双形态。
+**可运营的 AI 编程工具：Agent 运行时纯 TS 化，全栈 Semi Design。**
+
+monorepo 架构重写：4 个跨端共享包 + 5 个应用。
+定位是「能对外运营的编程 AI 工具」——客户端之外还带账号、租户、额度、
+订阅套餐与运营后台，这是纯客户端类开源编程工具没有的部分。
 
 > 设计文档见 [docs/](./docs/README.md)。
 > 旧版实现（Electron + FastAPI 的 1.x 系列）在独立仓库 `zywork-legacy`，仅作参考，不作为本项目依赖。
-> 本仓库是架构重写：monorepo 分层、agent-core 纯 TS 化、全栈 Semi Design。
+
+**现状**：P1 进行中。`agent-core`（运行时 / 审批 / 压缩 / 子代理）、`tool-registry`
+（文件 / 终端 / Git / 搜索 / 浏览器 / Web 工具）、`server`（Key 池网关 / 计费 / 额度 / 技能 / 记忆）
+已可用；`desktop` 为 Electron 壳 + Semi Design，仍在补齐。
 
 ## 技术栈
 
