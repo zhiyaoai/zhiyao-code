@@ -14,6 +14,10 @@ aiosqlite==0.22.1
 pydantic==2.10.4
 pydantic-settings==2.7.0
 python-dotenv==1.0.1
+# pydantic EmailStr 需要（注册接口校验邮箱）
+email-validator==2.3.0
+# FastAPI 文件上传（技能 zip / 图标）需要
+python-multipart==0.0.20
 
 # 认证
 PyJWT==2.10.1
