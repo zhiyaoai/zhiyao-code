@@ -38,7 +38,7 @@ zywork-next/
 
 ### 环境要求
 
-- Node.js ≥ 20
+- Node.js ≥ 20.19（chokidar / sass 等依赖的下限）
 - pnpm ≥ 9
 - Python ≥ 3.10（后端）
 - MySQL 8 / Redis 7（生产；本地开发可用 SQLite）
@@ -55,9 +55,8 @@ cp .env.example .env      # 编辑 .env，至少改 JWT_SECRET_KEY / ENCRYPTION_
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 
-# 管理端（另开终端）
-cd apps/admin
-node node_modules/vite/bin/vite.js --port 5174
+# 管理端（另开终端；端口由 vite.config.ts 固定为 5174）
+pnpm --filter @zywork/admin dev
 
 # 桌面端（另开终端）
 pnpm --filter @zywork/desktop dev
@@ -66,10 +65,17 @@ pnpm --filter @zywork/desktop dev
 ### 常用命令
 
 ```bash
-pnpm test          # 运行全部测试
+# 前端各包（vitest）
+pnpm test          # 运行全部前端测试
 pnpm build         # 构建全部包
 pnpm typecheck     # 类型检查
+
+# 后端（pytest，独立于 pnpm test）
+cd apps/server
+python -m pytest tests -q
 ```
+
+> 后端测试用 SQLite 跑全量用例（`tests/conftest.py` 设置 `DATABASE_URL=sqlite:///./test_zywork.db`），无需启动 MySQL / Redis。
 
 ## 核心设计约束
 

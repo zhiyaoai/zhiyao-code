@@ -5,7 +5,7 @@
   "description": "ZyWork Next — 通用 AI 编程工具（B 端 + C 端双线，内网 + 公网双形态）",
   "packageManager": "pnpm@11.21.0",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "build": "turbo run build",
