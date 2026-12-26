@@ -249,7 +249,7 @@ export interface SkillFilePayload {
 
 /** 安装平台技能的参数 */
 export interface SkillInstallParams {
-  /** 项目根目录：技能装到 `<root>/.zywork/skills/<name>/` */
+  /** 项目根目录：技能装到 `<root>/.zhiyao/skills/<name>/` */
   root: string
   /** 技能标识，同时作为目录名 */
   name: string

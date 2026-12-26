@@ -3,7 +3,7 @@
  *
  * 职责边界（docs/06-前端规范.md §4.2）：
  * - 本 store 只管理 UI 状态（消息、流式标记、审批队列）
- * - Agent 逻辑在 @zywork/agent-core，通过事件回调驱动状态更新
+ * - Agent 逻辑在 @zhiyao/agent-core，通过事件回调驱动状态更新
  */
 
 import { create } from 'zustand'
@@ -19,8 +19,8 @@ import {
   type AskUserRequest,
   type CompressionInfo,
   type ModelClient,
-} from '@zywork/agent-core'
-import type { ChatMessage, ImageAttachment, ToolDefinition } from '@zywork/protocol'
+} from '@zhiyao/agent-core'
+import type { ChatMessage, ImageAttachment, ToolDefinition } from '@zhiyao/protocol'
 
 import { DesktopToolExecutor } from '@/adapters/desktopToolExecutor'
 import { DirectModelClient } from '@/adapters/directModelClient'

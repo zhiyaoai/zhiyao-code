@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ChatMessage } from '@zywork/protocol'
+import type { ChatMessage } from '@zhiyao/protocol'
 
 import { compressMessages, groupAtomic } from '../compression.js'
 

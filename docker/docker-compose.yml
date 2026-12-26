@@ -4,8 +4,8 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?必须设置 MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${DB_NAME:-zywork}
-      MYSQL_USER: ${DB_USER:-zywork}
+      MYSQL_DATABASE: ${DB_NAME:-zhiyao}
+      MYSQL_USER: ${DB_USER:-zhiyao}
       MYSQL_PASSWORD: ${DB_PASSWORD:?必须设置 DB_PASSWORD}
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:

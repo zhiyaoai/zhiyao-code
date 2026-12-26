@@ -1,5 +1,5 @@
 /**
- * @zywork/agent-core — 可移植的 Agent 运行时。
+ * @zhiyao/agent-core — 可移植的 Agent 运行时。
  *
  * 纯 TypeScript，零平台依赖。桌面端、CLI、未来移动端共用同一份实现。
  */

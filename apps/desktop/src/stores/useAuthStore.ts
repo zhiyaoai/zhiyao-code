@@ -70,8 +70,8 @@ interface AuthState {
 /** 客户端名：展示在浏览器授权页上，让用户确认是谁在请求登录 */
 function clientLabel(): string {
   const platform = window.desktopAPI?.getAppInfo?.().platform
-  if (platform) return `ZyWork 桌面端（${platform}）`
-  return 'ZyWork 桌面端（浏览器调试）'
+  if (platform) return `Zhiyao Code 桌面端（${platform}）`
+  return 'Zhiyao Code 桌面端（浏览器调试）'
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -210,7 +210,7 @@ export const useAuthStore = create<AuthState>()(
       clearError: () => set({ error: null }),
     }),
     {
-      name: 'zywork:auth',
+      name: 'zhiyao:auth',
       partialize: (state) => ({
         token: state.token,
         apiBase: state.apiBase,

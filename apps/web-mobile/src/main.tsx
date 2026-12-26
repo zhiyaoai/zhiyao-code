@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 
-import { applyBrandTokens } from '@zywork/design-tokens'
+import { applyBrandTokens } from '@zhiyao/design-tokens'
 
 // Semi 的主题令牌（--semi-color-* / --semi-border-radius-*）
 // 只存在于主题包的 SCSS 里，必须显式引入，否则组件样式全部取不到变量。

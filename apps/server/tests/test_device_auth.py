@@ -11,7 +11,7 @@ from tests.conftest import make_tenant, make_user
 async def _issue(client) -> dict:
     resp = await client.post(
         "/api/client/auth/device/code",
-        json={"client_name": "ZyWork 桌面端"},
+        json={"client_name": "Zhiyao Code 桌面端"},
     )
     assert resp.status_code == 200
     return resp.json()["data"]
@@ -128,7 +128,7 @@ async def test_lookup_returns_client_name(client) -> None:
     )
     assert resp.status_code == 200
     body = resp.json()["data"]
-    assert body["client_name"] == "ZyWork 桌面端"
+    assert body["client_name"] == "Zhiyao Code 桌面端"
     assert body["status"] == "pending"
 
 

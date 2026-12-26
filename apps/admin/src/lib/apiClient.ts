@@ -5,7 +5,7 @@
  * 安全说明：Key 明文只在新增时上传一次，任何查询都拿不到明文。
  */
 
-import type { ApiResponse } from '@zywork/protocol'
+import type { ApiResponse } from '@zhiyao/protocol'
 
 /**
  * 默认后端地址。

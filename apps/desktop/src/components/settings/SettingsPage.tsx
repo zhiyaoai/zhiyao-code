@@ -78,7 +78,7 @@ import { useWorkspaceStore } from '@/stores/useWorkspaceStore'
 
 import styles from './SettingsPage.module.css'
 
-import type { ApprovalMode } from '@zywork/agent-core'
+import type { ApprovalMode } from '@zhiyao/agent-core'
 import type { InstalledSkillRecord, McpServerConfig, McpTransport } from '../../../shared/ipc.js'
 
 /** 设置分组 */
@@ -1131,7 +1131,7 @@ function SkillIcon({ icon, title }: { icon?: string | null | undefined; title: s
 /**
  * 技能分组。
  *
- * 只做三件事：列出扫描到的技能、启停、新建（写到项目的 .zywork/skills）。
+ * 只做三件事：列出扫描到的技能、启停、新建（写到项目的 .zhiyao/skills）。
  * 不做在线市场/版本管理——那是后续阶段，先保证「本地技能能被模型用上」。
  *
  * 启停状态存 localStorage（按技能名），因为它是「这台机器上的偏好」，
@@ -1161,7 +1161,7 @@ function SkillsSection() {
    *
    * 与上面「本地技能」是两条独立数据源：
    * - platform：后端市场里可安装的（运营维护）
-   * - 本地：磁盘上扫描到的（项目内 .zywork/skills，以及早期装在应用数据目录的旧版）
+   * - 本地：磁盘上扫描到的（项目内 .zhiyao/skills，以及早期装在应用数据目录的旧版）
    * 安装后平台技能会出现在本地列表里（source=user），因此两段会重叠，
    * 这是符合预期的——用户看到的是「市场里有什么」和「我本机有什么」。
    */
@@ -1215,7 +1215,7 @@ function SkillsSection() {
     setPendingName(skill.name)
     try {
       await installPlatformSkill(token, projectRoot, skill.name)
-      Toast.success(`已安装「${skill.title}」到 .zywork/skills`)
+      Toast.success(`已安装「${skill.title}」到 .zhiyao/skills`)
       await Promise.all([refreshInstalled(), refresh()])
     } catch (err) {
       Toast.error(err instanceof Error ? err.message : '安装失败')
@@ -1281,7 +1281,7 @@ function SkillsSection() {
     saveDisabledSkills(next)
   }
 
-  /** 新建技能：在项目 .zywork/skills/<目录名>/SKILL.md 写入模板 */
+  /** 新建技能：在项目 .zhiyao/skills/<目录名>/SKILL.md 写入模板 */
   const create = async () => {
     const name = newName.trim()
     if (!name) {
@@ -1299,7 +1299,7 @@ function SkillsSection() {
       return
     }
 
-    const dir = `.zywork/skills/${name}`
+    const dir = `.zhiyao/skills/${name}`
     const file = `${dir}/SKILL.md`
     const desc = newDesc.trim() || `${name} 技能`
     const content = [
@@ -1448,7 +1448,7 @@ function SkillsSection() {
 
           {!loading && !scanError && skills.length === 0 && (
             <p className={styles.hint}>
-              还没有技能。技能目录是项目的 <code>.zywork/skills/&lt;名字&gt;/SKILL.md</code>，
+              还没有技能。技能目录是项目的 <code>.zhiyao/skills/&lt;名字&gt;/SKILL.md</code>，
               可以从上面的平台技能市场安装，或点下方「新建技能」。
             </p>
           )}
@@ -1511,7 +1511,7 @@ function SkillsSection() {
                           const dirName = skill.id.slice('project:'.length)
                           void useWorkspaceStore
                             .getState()
-                            .openFile(`.zywork/skills/${dirName}/SKILL.md`)
+                            .openFile(`.zhiyao/skills/${dirName}/SKILL.md`)
                         }}
                       >
                         编辑
@@ -1846,7 +1846,7 @@ function AboutSection() {
 
   return (
     <div className={styles.section}>
-      <SectionTitle title="关于" description="ZyWork —— AI 驱动的桌面开发工作台" />
+      <SectionTitle title="关于" description="Zhiyao Code —— AI 驱动的桌面开发工作台" />
 
       <div className={styles.card}>
         <SettingRow title="版本">

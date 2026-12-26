@@ -20,7 +20,7 @@
  * 为什么写在 body 而不是 :root：
  * Semi 2.x 把 --semi-* 声明在 body / body[theme-mode] 上（主题 SCSS，由 main.tsx 引入），
  * 写在 :root 的 var(--semi-*) 取不到值，会让整条声明失效。
- * 品牌色由 @zywork/design-tokens 注入到 body。
+ * 品牌色由 @zhiyao/design-tokens 注入到 body。
  */
 body {
   --brand: var(--semi-color-primary);

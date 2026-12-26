@@ -1,9 +1,9 @@
 {
-  "name": "@zywork/web-mobile",
+  "name": "@zhiyao/web-mobile",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ZyWork 移动端 Web 审批台（响应式，任务查看 / diff 审阅 / 批准驳回）",
+  "description": "Zhiyao Code 移动端 Web 审批台（响应式，任务查看 / diff 审阅 / 批准驳回）",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -15,8 +15,8 @@
   "dependencies": {
     "@douyinfe/semi-theme-default": "^2.105.2",
     "@douyinfe/semi-ui": "^2.66.0",
-    "@zywork/design-tokens": "workspace:*",
-    "@zywork/protocol": "workspace:*",
+    "@zhiyao/design-tokens": "workspace:*",
+    "@zhiyao/protocol": "workspace:*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.0.2"

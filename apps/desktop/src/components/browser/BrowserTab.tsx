@@ -70,7 +70,7 @@ export function BrowserTab({ tabId, initialUrl }: BrowserTabProps) {
     const wv = document.createElement('webview') as WebviewElement
     wv.setAttribute('src', normalizeUrl(initialUrl) || 'about:blank')
     wv.setAttribute('allowpopups', 'false')
-    wv.setAttribute('partition', 'persist:zywork-browser')
+    wv.setAttribute('partition', 'persist:zhiyao-browser')
     wv.style.width = '100%'
     wv.style.height = '100%'
     wv.style.border = 'none'

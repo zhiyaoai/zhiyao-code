@@ -4,7 +4,7 @@
  * 只负责非流式接口；流式对话由 HttpModelClient 处理。
  */
 
-import type { ApiResponse } from '@zywork/protocol'
+import type { ApiResponse } from '@zhiyao/protocol'
 
 /** 默认后端地址（开发环境） */
 export const DEFAULT_API_BASE = 'http://localhost:8000'

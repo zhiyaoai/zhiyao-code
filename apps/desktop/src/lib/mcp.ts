@@ -10,11 +10,11 @@
  * 又增加泄露面。等团队共享需求出现时再加服务端同步。
  */
 
-import type { ToolDefinition } from '@zywork/protocol'
+import type { ToolDefinition } from '@zhiyao/protocol'
 import type { McpServerConfig, McpToolDef } from '../../shared/ipc.js'
 
 /** 存储键 */
-const STORAGE_KEY = 'zywork.mcp.servers'
+const STORAGE_KEY = 'zhiyao.mcp.servers'
 
 /** 工具名前缀分隔符：mcp__<serverId>__<toolName> */
 const PREFIX = 'mcp__'

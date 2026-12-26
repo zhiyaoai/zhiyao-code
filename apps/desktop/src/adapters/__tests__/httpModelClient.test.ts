@@ -6,7 +6,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { StreamEvent } from '@zywork/protocol'
+import type { StreamEvent } from '@zhiyao/protocol'
 
 import { HttpModelClient } from '../httpModelClient'
 

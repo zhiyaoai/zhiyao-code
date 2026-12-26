@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     )
 
     # ===== 应用 =====
-    app_name: str = "ZyWork"
+    app_name: str = "Zhiyao Code"
     app_env: Literal["development", "production", "test"] = "development"
     debug: bool = False
     server_url: str = "http://localhost:8000"
@@ -32,9 +32,9 @@ class Settings(BaseSettings):
     # ===== 数据库 =====
     db_host: str = "127.0.0.1"
     db_port: int = 3306
-    db_user: str = "zywork"
-    db_password: str = "zywork"
-    db_name: str = "zywork"
+    db_user: str = "zhiyao"
+    db_password: str = "zhiyao"
+    db_name: str = "zhiyao"
     # 显式覆盖数据库 URL（测试用 SQLite 时设置）
     database_url: str | None = None
 

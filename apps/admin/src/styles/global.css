@@ -38,7 +38,7 @@ body {
   /*
    * 背景三层，直接对齐 Semi 的 bg 刻度。
    *
-   * 之前管理端自造了 --zw-bg-frame(#edeff2) 作为页面灰底，
+   * 之前管理端自造了 --zy-bg-frame(#edeff2) 作为页面灰底，
    * 结果是「Semi 组件用 bg-0，我们的页面用另一套灰」，同一个界面里
    * 两套背景体系并存——这是「后台与 Semi Design 不沾边」的根源之一。
    *
@@ -90,8 +90,8 @@ body {
   --radius-lg: var(--semi-border-radius-large);
   --radius-full: var(--semi-border-radius-full);
 
-  --font-sans: var(--zw-font-sans);
-  --font-mono: var(--zw-font-mono);
+  --font-sans: var(--zy-font-sans);
+  --font-mono: var(--zy-font-mono);
 
   /*
    * 字号四档：与桌面端、Semi 完全同源（12 / 14 / 16 / 20）。
@@ -100,41 +100,41 @@ body {
    * 同一个页面里出现六七种字号，层级反而看不出来。
    * 现在只允许四档，需要更强层级时靠字重与颜色，而不是继续加字号。
    */
-  --text-sm: var(--zw-font-size-sm);
-  --text-md: var(--zw-font-size-md);
-  --text-lg: var(--zw-font-size-lg);
-  --text-xl: var(--zw-font-size-xl);
+  --text-sm: var(--zy-font-size-sm);
+  --text-md: var(--zy-font-size-md);
+  --text-lg: var(--zy-font-size-lg);
+  --text-xl: var(--zy-font-size-xl);
   /* 展示级：只给落地页主标题用，应用内界面不要引用 */
-  --text-display: var(--zw-font-size-display);
+  --text-display: var(--zy-font-size-display);
 
-  --weight-regular: var(--zw-weight-regular);
-  --weight-medium: var(--zw-weight-medium);
-  --weight-semibold: var(--zw-weight-semibold);
+  --weight-regular: var(--zy-weight-regular);
+  --weight-medium: var(--zy-weight-medium);
+  --weight-semibold: var(--zy-weight-semibold);
 
-  --leading-tight: var(--zw-leading-tight);
-  --leading-normal: var(--zw-leading-normal);
-  --leading-relaxed: var(--zw-leading-relaxed);
+  --leading-tight: var(--zy-leading-tight);
+  --leading-normal: var(--zy-leading-normal);
+  --leading-relaxed: var(--zy-leading-relaxed);
 
-  --space-2xs: var(--zw-space-2xs);
-  --space-xs: var(--zw-space-xs);
-  --space-h-xs: var(--zw-space-h-xs);
-  --space-sm: var(--zw-space-sm);
-  --space-h-sm: var(--zw-space-h-sm);
-  --space-md: var(--zw-space-md);
-  --space-lg: var(--zw-space-lg);
-  --space-xl: var(--zw-space-xl);
-  --space-2xl: var(--zw-space-2xl);
-  --space-3xl: var(--zw-space-3xl);
-  --space-4xl: var(--zw-space-4xl);
+  --space-2xs: var(--zy-space-2xs);
+  --space-xs: var(--zy-space-xs);
+  --space-h-xs: var(--zy-space-h-xs);
+  --space-sm: var(--zy-space-sm);
+  --space-h-sm: var(--zy-space-h-sm);
+  --space-md: var(--zy-space-md);
+  --space-lg: var(--zy-space-lg);
+  --space-xl: var(--zy-space-xl);
+  --space-2xl: var(--zy-space-2xl);
+  --space-3xl: var(--zy-space-3xl);
+  --space-4xl: var(--zy-space-4xl);
 
-  --control-sm: var(--zw-control-sm);
-  --control-md: var(--zw-control-md);
-  --control-lg: var(--zw-control-lg);
+  --control-sm: var(--zy-control-sm);
+  --control-md: var(--zy-control-md);
+  --control-lg: var(--zy-control-lg);
 
   --shadow-popup: var(--semi-shadow-elevated);
   --shadow-overlay: var(--semi-shadow-elevated);
-  --duration-faster: var(--zw-duration-faster);
-  --ease-out: var(--zw-ease-out);
+  --duration-faster: var(--zy-duration-faster);
+  --ease-out: var(--zy-ease-out);
 }
 
 * {
@@ -351,7 +351,7 @@ body .semi-tabs-bar-line .semi-tabs-tab-active {
 
 ::-webkit-scrollbar-thumb {
   background: var(--semi-color-fill-2);
-  border-radius: var(--zw-radius-xs);
+  border-radius: var(--zy-radius-xs);
 }
 
 ::-webkit-scrollbar-thumb:hover {

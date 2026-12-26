@@ -95,13 +95,13 @@ export function AuthorizePage({ onNeedLogin, onBack }: AuthorizePageProps) {
           <div className={styles.brand}>
             <div className={styles.logo}>Z</div>
             <div>
-              <div className={styles.brandTitle}>ZyWork</div>
+              <div className={styles.brandTitle}>Zhiyao Code</div>
               <div className={styles.brandSub}>设备授权登录</div>
             </div>
           </div>
 
           <p className={styles.bodyText}>
-            有一个设备正在请求登录 ZyWork。请先登录你的账号，再确认这次授权。
+            有一个设备正在请求登录 Zhiyao Code。请先登录你的账号，再确认这次授权。
           </p>
 
           {codeInput && (
@@ -131,7 +131,7 @@ export function AuthorizePage({ onNeedLogin, onBack }: AuthorizePageProps) {
         <div className={styles.brand}>
           <div className={styles.logo}>Z</div>
           <div>
-            <div className={styles.brandTitle}>ZyWork</div>
+            <div className={styles.brandTitle}>Zhiyao Code</div>
             <div className={styles.brandSub}>设备授权登录</div>
           </div>
         </div>

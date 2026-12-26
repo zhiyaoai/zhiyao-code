@@ -10,7 +10,7 @@
  * 2. 拉起 Vite dev server（渲染层热更新）
  * 3. 等端口就绪后再启动 Electron，避免白屏
  *
- * 运行：pnpm --filter @zywork/desktop dev:electron
+ * 运行：pnpm --filter @zhiyao/desktop dev:electron
  * 前置：后端已在 127.0.0.1:8000 运行（否则登录会失败，但界面能打开）
  *
  * 注意：改 electron/ 目录下的主进程代码后需要重启本脚本；

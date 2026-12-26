@@ -15,7 +15,7 @@ import {
   toUiMessages,
 } from '../conversationHistory'
 
-import type { ChatMessage } from '@zywork/protocol'
+import type { ChatMessage } from '@zhiyao/protocol'
 import type { StoredChatMessage } from '../../../shared/ipc.js'
 
 /** 构造一个 tool_call（非可选，避免 exactOptionalPropertyTypes 报错） */

@@ -16,7 +16,7 @@ let root: string
 let owner: CliToolExecutor
 
 beforeAll(async () => {
-  root = await fs.mkdtemp(path.join(os.tmpdir(), 'zywork-cli-'))
+  root = await fs.mkdtemp(path.join(os.tmpdir(), 'zhiyao-cli-'))
   await fs.writeFile(path.join(root, 'a.txt'), 'hello\nworld\n', 'utf-8')
   await fs.mkdir(path.join(root, 'src'), { recursive: true })
   await fs.writeFile(path.join(root, 'src', 'b.ts'), 'export const x = 1\n', 'utf-8')

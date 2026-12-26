@@ -8,7 +8,7 @@
  * 执行器被单元测试直接实例化，注入后测试可以替换成假实现。
  */
 
-import type { ToolResult } from '@zywork/tool-registry'
+import type { ToolResult } from '@zhiyao/tool-registry'
 
 import type { DesktopSkillsAPI } from '../../shared/ipc.js'
 
@@ -46,12 +46,12 @@ export async function execReadSkill(
     `技能：${result.data.name}（${source === 'project' ? '项目级' : '用户级'}，${actualFile}）`,
     /*
      * 技能目录的相对路径：正文里常写 `python scripts/xxx.py` 这种相对命令，
-     * 模型必须知道从哪个目录执行。技能装在项目内（.zywork/skills/<name>），
+     * 模型必须知道从哪个目录执行。技能装在项目内（.zhiyao/skills/<name>），
      * 相对项目根可直接使用，无需暴露绝对路径。
      * 旧版装在应用数据目录、不在项目根内，给不出可用路径，故省略。
      */
     source === 'project'
-      ? `技能目录：.zywork/skills/${result.data.name}（正文里的相对路径命令需先 cd 到该目录再执行）`
+      ? `技能目录：.zhiyao/skills/${result.data.name}（正文里的相对路径命令需先 cd 到该目录再执行）`
       : '',
     result.data.description ? `用途：${result.data.description}` : '',
     /*

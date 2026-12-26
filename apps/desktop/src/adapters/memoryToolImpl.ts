@@ -9,7 +9,7 @@
  * 会把整个 store 链（含 apiClient）拖进测试环境，导致模块解析失败。
  */
 
-import type { ToolResult } from '@zywork/tool-registry'
+import type { ToolResult } from '@zhiyao/tool-registry'
 
 interface MemoryItem {
   id: number

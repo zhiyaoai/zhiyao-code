@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ChatMessage, StreamEvent, ToolDefinition } from '@zywork/protocol'
-import type { ToolResult } from '@zywork/tool-registry'
+import type { ChatMessage, StreamEvent, ToolDefinition } from '@zhiyao/protocol'
+import type { ToolResult } from '@zhiyao/tool-registry'
 
 import {
   SUB_AGENT_TOOLS,

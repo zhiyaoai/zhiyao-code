@@ -17,7 +17,7 @@ import { getApiBase } from '@/lib/apiClient'
 import type { InstalledSkillRecord, SkillSummary } from '../../shared/ipc.js'
 
 /** 被禁用技能名的存储键 */
-const STORAGE_KEY = 'zywork.skills.disabled'
+const STORAGE_KEY = 'zhiyao.skills.disabled'
 
 /** 技能清单项（与主进程返回一致） */
 export type SkillEntry = SkillSummary

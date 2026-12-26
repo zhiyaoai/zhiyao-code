@@ -11,13 +11,13 @@
  * 都支持这套协议，是自定义模型场景下性价比最高的选择。
  */
 
-import type { ModelClient } from '@zywork/agent-core'
+import type { ModelClient } from '@zhiyao/agent-core'
 import type {
   ChatMessage,
   StreamEvent,
   TokenUsage,
   ToolDefinition,
-} from '@zywork/protocol'
+} from '@zhiyao/protocol'
 
 import { coerceValue, setBodyParam } from '@/lib/paramPath'
 

@@ -15,7 +15,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import type { CompressionPrefs, ToolResultMode } from '@zywork/agent-core'
+import type { CompressionPrefs, ToolResultMode } from '@zhiyao/agent-core'
 
 interface CompressionState extends CompressionPrefs {
   /** 保留最近多少条消息（约 3~4 轮 ReAct） */
@@ -56,7 +56,7 @@ export const useCompressionStore = create<CompressionState>()(
       setKeepImages: (keep) => set({ keepImages: keep }),
     }),
     {
-      name: 'zywork:compression',
+      name: 'zhiyao:compression',
       // 只持久化三个旋钮，不持久化 setter
       partialize: (s) => ({
         keepTail: s.keepTail,

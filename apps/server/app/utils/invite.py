@@ -6,9 +6,6 @@
 
 编码表为 32 字符的 base32 变体，去掉了易混淆的 0/O/I/1/L。
 编码时加偏移量 1000，避免 user_id=1 生成全是填充字符的码。
-
-移植自旧版 Zycode-server/app/utils/invite.py，逻辑一致，
-补充了输入校验与边界测试覆盖。
 """
 
 from __future__ import annotations

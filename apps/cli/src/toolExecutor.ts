@@ -14,8 +14,8 @@ import { exec } from 'node:child_process'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 
-import type { RuntimeToolExecutor } from '@zywork/agent-core'
-import type { ToolResult } from '@zywork/tool-registry'
+import type { RuntimeToolExecutor } from '@zhiyao/agent-core'
+import type { ToolResult } from '@zhiyao/tool-registry'
 
 /** 单文件读取上限 */
 const MAX_FILE_BYTES = 10 * 1024 * 1024

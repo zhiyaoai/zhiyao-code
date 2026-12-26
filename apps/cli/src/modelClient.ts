@@ -2,16 +2,16 @@
  * CLI 模型客户端。
  *
  * 把 agent-core 的 ModelClient 映射到后端 /api/client/chat/stream，
- * 复用 @zywork/protocol 的 SSE 解析器。
+ * 复用 @zhiyao/protocol 的 SSE 解析器。
  */
 
-import type { ModelClient } from '@zywork/agent-core'
+import type { ModelClient } from '@zhiyao/agent-core'
 import {
   parseSseStream,
   type ChatMessage,
   type StreamEvent,
   type ToolDefinition,
-} from '@zywork/protocol'
+} from '@zhiyao/protocol'
 
 export interface CliModelClientOptions {
   baseUrl: string
@@ -29,7 +29,7 @@ export class CliModelClient implements ModelClient {
   }): AsyncGenerator<StreamEvent> {
     const token = this.options.getToken()
     if (!token) {
-      yield { type: 'error', error: '未登录，请先执行 zywork login' }
+      yield { type: 'error', error: '未登录，请先执行 zhiyaoc login' }
       return
     }
 

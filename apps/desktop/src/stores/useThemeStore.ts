@@ -2,7 +2,7 @@
  * 明暗主题状态。
  *
  * 只存偏好；实际的 DOM 属性与 Electron 窗口色由 syncThemeEffects 应用。
- * 持久化 key 'zywork:theme' 与 lib/theme.readStoredTheme 对齐。
+ * 持久化 key 'zhiyao:theme' 与 lib/theme.readStoredTheme 对齐。
  */
 
 import { create } from 'zustand'
@@ -44,7 +44,7 @@ export const useThemeStore = create<ThemeState>()(
       },
     }),
     {
-      name: 'zywork:theme',
+      name: 'zhiyao:theme',
       partialize: (state) => ({ theme: state.theme }),
     },
   ),

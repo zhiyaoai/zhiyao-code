@@ -130,7 +130,7 @@ class PaymentService:
         sign_payload = {
             "appid": config.app_id,
             "mchid": config.merchant_id,
-            "description": f"ZyWork 订单 {order.order_no}",
+            "description": f"Zhiyao Code 订单 {order.order_no}",
             "out_trade_no": order.order_no,
             "notify_url": config.notify_url or "",
             "amount": {"total": order.amount_cents, "currency": order.currency},
@@ -152,7 +152,7 @@ class PaymentService:
         biz_content = {
             "out_trade_no": order.order_no,
             "total_amount": f"{order.amount_cents / 100:.2f}",
-            "subject": f"ZyWork 订单 {order.order_no}",
+            "subject": f"Zhiyao Code 订单 {order.order_no}",
             "product_code": "FAST_INSTANT_TRADE_PAY",
         }
         return {

@@ -10,7 +10,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import type { ApprovalMode } from '@zywork/agent-core'
+import type { ApprovalMode } from '@zhiyao/agent-core'
 
 interface ApprovalState {
   mode: ApprovalMode
@@ -36,6 +36,6 @@ export const useApprovalStore = create<ApprovalState>()(
       mode: 'manual',
       setMode: (mode) => set({ mode }),
     }),
-    { name: 'zywork:approval' },
+    { name: 'zhiyao:approval' },
   ),
 )

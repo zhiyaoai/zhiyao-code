@@ -2,13 +2,13 @@
  * CLI 入口。
  *
  * 命令：
- *   zywork login              登录
- *   zywork logout             登出
- *   zywork config             查看当前配置
- *   zywork models             列出可用模型
- *   zywork quota              查看额度
- *   zywork chat               进入交互式对话（默认命令）
- *   zywork run "<任务>"       单次执行任务后退出（适合脚本 / CI）
+ *   zhiyaoc login              登录
+ *   zhiyaoc logout             登出
+ *   zhiyaoc config             查看当前配置
+ *   zhiyaoc models             列出可用模型
+ *   zhiyaoc quota              查看额度
+ *   zhiyaoc chat               进入交互式对话（默认命令）
+ *   zhiyaoc run "<任务>"       单次执行任务后退出（适合脚本 / CI）
  *
  * 设计（docs/01-PRD.md §4.3）：
  * - 复用 agent-core，与桌面端同一套 ReAct 循环
@@ -20,7 +20,7 @@ import path from 'node:path'
 import process from 'node:process'
 import readline from 'node:readline'
 
-import { AgentRuntime, type ApprovalDecision } from '@zywork/agent-core'
+import { AgentRuntime, type ApprovalDecision } from '@zhiyao/agent-core'
 
 import {
   ApiError,
@@ -48,16 +48,16 @@ const TOOLS = [
   'run_tests',
 ] as const
 
-const HELP = `ZyWork CLI — 终端里的 AI 编程助手
+const HELP = `Zhiyao Code CLI — 终端里的 AI 编程助手
 
 用法：
-  zywork login                    登录（交互输入用户名密码）
-  zywork logout                   登出
-  zywork config [--base-url URL]  查看 / 设置后端地址
-  zywork models                   列出可用模型
-  zywork quota                    查看额度
-  zywork chat [--dir DIR]         进入交互式对话
-  zywork run "<任务>" [--dir DIR] 单次执行任务（脚本 / CI 用）
+  zhiyaoc login                    登录（交互输入用户名密码）
+  zhiyaoc logout                   登出
+  zhiyaoc config [--base-url URL]  查看 / 设置后端地址
+  zhiyaoc models                   列出可用模型
+  zhiyaoc quota                    查看额度
+  zhiyaoc chat [--dir DIR]         进入交互式对话
+  zhiyaoc run "<任务>" [--dir DIR] 单次执行任务（脚本 / CI 用）
 
 选项：
   --dir DIR         指定项目根目录（默认当前目录）
@@ -246,7 +246,7 @@ async function cmdQuota(config: CliConfig): Promise<void> {
 async function cmdRun(config: CliConfig, argv: string[]): Promise<void> {
   const task = argv[1]
   if (!task || task.startsWith('--')) {
-    process.stderr.write('缺少任务内容，例如：zywork run "把 README 翻译成英文"\n')
+    process.stderr.write('缺少任务内容，例如：zhiyaoc run "把 README 翻译成英文"\n')
     process.exitCode = 1
     return
   }
@@ -270,7 +270,7 @@ async function cmdChat(config: CliConfig, argv: string[]): Promise<void> {
   const { runtime, modelId, root } = created
 
   process.stdout.write(
-    `\nZyWork CLI · 模型 ${modelId} · 目录 ${root}\n` +
+    `\nZhiyao Code CLI · 模型 ${modelId} · 目录 ${root}\n` +
       `输入内容开始对话；/exit 退出，/clear 清空上下文，/models 查看模型\n\n`,
   )
 
@@ -343,7 +343,7 @@ function parseOptions(argv: string[]): RunOptions {
 
 function requireToken(config: CliConfig): string | null {
   if (!config.token) {
-    process.stderr.write('尚未登录，请先执行：zywork login\n')
+    process.stderr.write('尚未登录，请先执行：zhiyaoc login\n')
     process.exitCode = 1
     return null
   }

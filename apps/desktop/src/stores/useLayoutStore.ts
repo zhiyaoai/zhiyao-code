@@ -104,7 +104,7 @@ export const useLayoutStore = create<LayoutState>()(
       },
     }),
     {
-      name: 'zywork:layout',
+      name: 'zhiyao:layout',
       // 只持久化数据字段，不持久化方法
       partialize: (state) => ({
         sidebarWidth: state.sidebarWidth,

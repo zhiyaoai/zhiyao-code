@@ -1,5 +1,5 @@
 /**
- * ZyWork 设计令牌 —— CSS 值层（**样式的唯一来源**）。
+ * Zhiyao Code 设计令牌 —— CSS 值层（**样式的唯一来源**）。
  *
  * 与 tokens.ts 的分工：
  * - 本文件供 CSS 消费（99% 的 UI 都是样式）
@@ -8,9 +8,9 @@
  * 因此必须成对维护：改任何一边都要同步另一边，并在 PR 里说明。
  *
  * 命名约定：
- * - `--zw-*` 是**值层**，只在本文件定义，业务代码不直接引用
+ * - `--zy-*` 是**值层**，只在本文件定义，业务代码不直接引用
  * - 语义别名（--bg-frame / --text-primary 等）在各端 global.css 里
- *   指向 --zw-*，业务代码只引用别名
+ *   指向 --zy-*，业务代码只引用别名
  *
  * 为什么所有值都写在 body 而不是 :root：
  * Semi 2.x 的 --semi-* 声明在 body / body[theme-mode="dark"] 上，
@@ -32,48 +32,48 @@ body {
    * 染色幅度控制在每档 B 比 R 高 5~10，超过就会变成「蓝色」而非「冷灰」。
    * 最深档 grey-9 取 #22252c，与参考图实测 49,53,58 的冷调一致。
    */
-  --zw-grey-0: #fafafc;
-  --zw-grey-1: #e7e9ef;
-  --zw-grey-2: #c7cad4;
-  --zw-grey-3: #a8abb7;
-  --zw-grey-4: #8a8d99;
-  --zw-grey-5: #6d707c;
-  --zw-grey-6: #575a66;
-  --zw-grey-7: #434650;
-  --zw-grey-8: #31343c;
-  --zw-grey-9: #22252c;
+  --zy-grey-0: #fafafc;
+  --zy-grey-1: #e7e9ef;
+  --zy-grey-2: #c7cad4;
+  --zy-grey-3: #a8abb7;
+  --zy-grey-4: #8a8d99;
+  --zy-grey-5: #6d707c;
+  --zy-grey-6: #575a66;
+  --zy-grey-7: #434650;
+  --zy-grey-8: #31343c;
+  --zy-grey-9: #22252c;
 
   /* ===== 色组：品牌色阶（靛蓝，明度结构对齐 Semi blue） ===== */
-  --zw-brand-0: #eef2ff;
-  --zw-brand-1: #e0e7ff;
-  --zw-brand-2: #c7d2fe;
-  --zw-brand-3: #a5b4fc;
-  --zw-brand-4: #818cf8;
-  --zw-brand-5: #6366f1;
-  --zw-brand-6: #4f46e5;
-  --zw-brand-7: #4338ca;
-  --zw-brand-8: #3730a3;
-  --zw-brand-9: #312e81;
+  --zy-brand-0: #eef2ff;
+  --zy-brand-1: #e0e7ff;
+  --zy-brand-2: #c7d2fe;
+  --zy-brand-3: #a5b4fc;
+  --zy-brand-4: #818cf8;
+  --zy-brand-5: #6366f1;
+  --zy-brand-6: #4f46e5;
+  --zy-brand-7: #4338ca;
+  --zy-brand-8: #3730a3;
+  --zy-brand-9: #312e81;
 
   /* ===== 色组：语义色（主色 / 浅底 / 深色） ===== */
-  --zw-success: #3bb346;
-  --zw-success-light: #ecf7ec;
-  --zw-success-dark: #30953b;
-  --zw-warning: #f0b114;
-  --zw-warning-light: #fefbeb;
-  --zw-warning-dark: #c88a0f;
-  --zw-danger: #ef4444;
-  --zw-danger-light: #fef2f2;
-  --zw-danger-dark: #dc2626;
-  --zw-info: #0064fa;
-  --zw-info-light: #eaf5ff;
-  --zw-info-dark: #0062d6;
+  --zy-success: #3bb346;
+  --zy-success-light: #ecf7ec;
+  --zy-success-dark: #30953b;
+  --zy-warning: #f0b114;
+  --zy-warning-light: #fefbeb;
+  --zy-warning-dark: #c88a0f;
+  --zy-danger: #ef4444;
+  --zy-danger-light: #fef2f2;
+  --zy-danger-dark: #dc2626;
+  --zy-info: #0064fa;
+  --zy-info-light: #eaf5ff;
+  --zy-info-dark: #0062d6;
 
   /* ===== 字号：严格对齐 Semi 的 12 / 14 / 16 / 20 ===== */
-  --zw-font-size-sm: 12px;
-  --zw-font-size-md: 14px;
-  --zw-font-size-lg: 16px;
-  --zw-font-size-xl: 20px;
+  --zy-font-size-sm: 12px;
+  --zy-font-size-md: 14px;
+  --zy-font-size-lg: 16px;
+  --zy-font-size-xl: 20px;
   /*
    * 展示级字号：只用于营销页 / 落地页主标题。
    *
@@ -84,7 +84,7 @@ body {
    * **禁止在应用内界面使用**：IDE 与后台的面板标题最高只到 xl(20px)，
    * 再大就会挤压内容区。
    */
-  --zw-font-size-display: 32px;
+  --zy-font-size-display: 32px;
   /*
    * 长文正文专用 13px（**不用于 UI 控件**）。
    *
@@ -99,12 +99,12 @@ body {
    * 取 13 而不是 12：12px 中文在 125% 系统缩放下偏小，
    * 13px 是 VS Code / Cursor / Trae 这类 IDE 正文的通行值。
    */
-  --zw-font-size-body: 13px;
+  --zy-font-size-body: 13px;
 
   /* ===== 字重：Semi 只有 regular / bold，medium 用于行内强调 ===== */
-  --zw-weight-regular: 400;
-  --zw-weight-medium: 500;
-  --zw-weight-semibold: 600;
+  --zy-weight-regular: 400;
+  --zy-weight-medium: 500;
+  --zy-weight-semibold: 600;
   /*
    * 代码专用字重：比正文重一档。
    *
@@ -113,8 +113,8 @@ body {
    * 笔画明显更实，能立刻与周围的说明文字区分开。
    * 行号用 regular（与代码拉开层次，且避免整屏过重）。
    */
-  --zw-weight-code: 500;
-  --zw-weight-code-gutter: 400;
+  --zy-weight-code: 500;
+  --zy-weight-code-gutter: 400;
   /*
    * 按钮字重：与全局正文一致（400）。
    *
@@ -123,12 +123,12 @@ body {
    * 「普通层次字重与 1.5px 图标笔画一致」的既定原则冲突。
    * 需要更强的层级时由「主题色（solid/primary）」承担，而不是加粗。
    */
-  --zw-weight-button: 400;
+  --zy-weight-button: 400;
 
   /* ===== 行高 ===== */
-  --zw-leading-tight: 1.25;
-  --zw-leading-normal: 1.5;
-  --zw-leading-relaxed: 1.65;
+  --zy-leading-tight: 1.25;
+  --zy-leading-normal: 1.5;
+  --zy-leading-relaxed: 1.65;
 
   /* ===== 字体族：只写系统字体，不写未打包的 Inter =====
    *
@@ -143,46 +143,46 @@ body {
    * 抢先命中 Segoe UI，导致显式声明的 'Segoe UI Variable Text' 反而
    * 永远不生效——顺序问题，不是字体缺失。
    */
-  --zw-font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Microsoft YaHei UI',
+  --zy-font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Microsoft YaHei UI',
     'Microsoft YaHei', 'PingFang SC', sans-serif;
-  --zw-font-mono: 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  --zy-font-mono: 'Cascadia Code', 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
 
   /* ===== 间距：对齐 Semi 的 $spacing-*，另补 6/10 两个半档 ===== */
-  --zw-space-0: 0;
-  --zw-space-2xs: 2px;
-  --zw-space-xs: 4px;
-  --zw-space-h-xs: 6px;
-  --zw-space-sm: 8px;
-  --zw-space-h-sm: 10px;
-  --zw-space-md: 12px;
-  --zw-space-lg: 16px;
-  --zw-space-xl: 20px;
-  --zw-space-2xl: 24px;
-  --zw-space-3xl: 32px;
-  --zw-space-4xl: 40px;
+  --zy-space-0: 0;
+  --zy-space-2xs: 2px;
+  --zy-space-xs: 4px;
+  --zy-space-h-xs: 6px;
+  --zy-space-sm: 8px;
+  --zy-space-h-sm: 10px;
+  --zy-space-md: 12px;
+  --zy-space-lg: 16px;
+  --zy-space-xl: 20px;
+  --zy-space-2xl: 24px;
+  --zy-space-3xl: 32px;
+  --zy-space-4xl: 40px;
 
   /* ===== 圆角：xs/sm/md/lg 复用 Semi，sm=4 是实测 Trae 的面板圆角 ===== */
-  --zw-radius-xs: 3px;
-  --zw-radius-sm: 4px;
-  --zw-radius-md: 6px;
-  --zw-radius-lg: 12px;
-  --zw-radius-full: 9999px;
+  --zy-radius-xs: 3px;
+  --zy-radius-sm: 4px;
+  --zy-radius-md: 6px;
+  --zy-radius-lg: 12px;
+  --zy-radius-full: 9999px;
 
   /* ===== 控件高度：对齐 Semi 的 $height-control-* ===== */
-  --zw-control-sm: 24px;
-  --zw-control-md: 32px;
-  --zw-control-lg: 40px;
+  --zy-control-sm: 24px;
+  --zy-control-md: 32px;
+  --zy-control-lg: 40px;
 
   /* ===== 图标尺寸：对齐 Semi 的 $width-icon-* ===== */
-  --zw-icon-2xs: 8px;
-  --zw-icon-xs: 12px;
-  --zw-icon-sm: 16px;
-  --zw-icon-md: 20px;
-  --zw-icon-lg: 24px;
+  --zy-icon-2xs: 8px;
+  --zy-icon-xs: 12px;
+  --zy-icon-sm: 16px;
+  --zy-icon-md: 20px;
+  --zy-icon-lg: 24px;
 
   /* ===== IDE 专属尺寸（Semi 没有对应刻度，均为实测 + 产品调整得出） ===== */
-  --zw-row-tree: 22px;
-  --zw-row-status: 18px;
+  --zy-row-tree: 22px;
+  --zy-row-status: 18px;
   /*
    * 活动栏宽度 = 标题栏高度（38px）。
    *
@@ -190,26 +190,26 @@ body {
    * 视觉上「竖边与横边同宽」，这是 IDE 的经典比例（VS Code 也是 48/48）。
    * 之前是 42 / 38，差 4px 在窗口左上角会露出一个不齐的小缺口。
    */
-  --zw-activitybar-width: 38px;
+  --zy-activitybar-width: 38px;
   /* 标题栏 38px：容纳 logo + 菜单 + 头像不拥挤 */
-  --zw-titlebar-height: 38px;
-  --zw-statusbar-height: 22px;
+  --zy-titlebar-height: 38px;
+  --zy-statusbar-height: 22px;
   /* 面板间隙 4px：上一版 3px 略紧，4 是「看得出分离但不浪费空间」的值 */
-  --zw-layout-gap: 4px;
-  --zw-layout-inset: 4px;
-  --zw-panel-radius: 4px;
+  --zy-layout-gap: 4px;
+  --zy-layout-inset: 4px;
+  --zy-panel-radius: 4px;
 
   /* ===== 浮层尺寸（标题栏下拉 / 历史会话气泡 / 命令面板共用一套） =====
      浮层是「临时浮起的东西」，行高比面板里的树节点（22）略高、
      比控件（24）再高一点，26 是「鼠标好点、又不松散」的折中值。 */
-  --zw-overlay-item-height: 26px;
+  --zy-overlay-item-height: 26px;
 
   /* ===== 对话面板尺寸（实测 Trae 2x 截图换算） =====
      对话是最需要精确排版的地方：行间距与段间距直接决定可读性，
      这里的值都从参考图逐像素测出，不是估的。 */
-  --zw-chat-padding: 16px;
+  --zy-chat-padding: 16px;
   /*
-   * 正文行高 20px：配合 --zw-font-size-body(13px)，13 × 1.54 ≈ 20。
+   * 正文行高 20px：配合 --zy-font-size-body(13px)，13 × 1.54 ≈ 20。
    *
    * 为什么正文与代码要分开两档：
    * - 中文正文（对话、Markdown 段落）没有西文的上下留白，行高偏紧会
@@ -218,18 +218,18 @@ body {
    *   （参考图实测约 17px）。用 20px 反而松散，一屏少看几行。
    * 因此正文 20px、代码 18px，各自取最合适的比例。
    */
-  --zw-chat-line-height: 20px;
+  --zy-chat-line-height: 20px;
   /* 代码专用行高：13px 字号 × 1.38 ≈ 18，与 VS Code 默认一致 */
-  --zw-code-line-height: 18px;
+  --zy-code-line-height: 18px;
   /* 段间距 12px：实测两段文字间 59 物理 / 2 ≈ 29.5 逻辑，
      减去行高 22 后约 8px 额外留白，视觉上 12px 段落外边距最接近 */
-  --zw-chat-paragraph-gap: 12px;
+  --zy-chat-paragraph-gap: 12px;
   /* 消息间距 20px：不同角色消息块之间的呼吸感 */
-  --zw-chat-message-gap: 20px;
+  --zy-chat-message-gap: 20px;
   /* 用户气泡圆角 8px：比面板 4px 更圆，因为它是「聊天气泡」不是「面板」 */
-  --zw-chat-bubble-radius: 8px;
+  --zy-chat-bubble-radius: 8px;
   /* 用户气泡最大宽度 88%：留出右边距，视觉上区分左右 */
-  --zw-chat-bubble-max-width: 88%;
+  --zy-chat-bubble-max-width: 88%;
   /*
    * 头像 24px。
    *
@@ -240,19 +240,19 @@ body {
    * 20px 圆里必然贴边、看起来像「实心色块」；换成图标后尺寸与
    * 字形无关，24px 是稳定的下限。
    */
-  --zw-chat-avatar-size: 24px;
+  --zy-chat-avatar-size: 24px;
   /* 对话头部图标按钮 24px，间距 2px（实测图标中心距 40 物理 / 2 = 20，
      按钮 24 + gap 2 会让中心距为 26，略宽于参考但更易点击） */
-  --zw-chat-header-icon: 24px;
-  --zw-chat-header-icon-gap: 2px;
+  --zy-chat-header-icon: 24px;
+  --zy-chat-header-icon-gap: 2px;
 
   /* ===== 动效：启用 Semi 官方注释里的 50/100/200/500 刻度 ===== */
-  --zw-duration-fastest: 50ms;
-  --zw-duration-faster: 100ms;
-  --zw-duration-fast: 200ms;
-  --zw-duration-normal: 500ms;
-  --zw-ease-standard: cubic-bezier(0.62, 0.05, 0.36, 0.95);
-  --zw-ease-out: ease-out;
+  --zy-duration-fastest: 50ms;
+  --zy-duration-faster: 100ms;
+  --zy-duration-fast: 200ms;
+  --zy-duration-normal: 500ms;
+  --zy-ease-standard: cubic-bezier(0.62, 0.05, 0.36, 0.95);
+  --zy-ease-out: ease-out;
 
   /* ===== 阴影（浅色档） =====
      浮层阴影刻意做轻：只保留「1px 描边感 + 一档柔光」。
@@ -260,18 +260,18 @@ body {
      一圈明显的灰色投影，气泡看起来像「浮在空中的卡片」而不是
      「贴着界面弹出来的一层」。Semi 的 elevated 也只是一层 14px 扩散，
     这里对齐同一量级。 */
-  --zw-shadow-popup: 0 0 0 1px rgba(34, 37, 44, 0.04), 0 2px 8px rgba(34, 37, 44, 0.06);
-  --zw-shadow-overlay: 0 0 0 1px rgba(34, 37, 44, 0.04), 0 4px 14px rgba(34, 37, 44, 0.08);
+  --zy-shadow-popup: 0 0 0 1px rgba(34, 37, 44, 0.04), 0 2px 8px rgba(34, 37, 44, 0.06);
+  --zy-shadow-overlay: 0 0 0 1px rgba(34, 37, 44, 0.04), 0 4px 14px rgba(34, 37, 44, 0.08);
 
   /* ===== 背景分层（浅色档） =====
      浅色下 Semi 的 bg-0~bg-4 全是白色（官方分层靠阴影，不适合 IDE），
      因此 panel=白、frame=grey-1 与白的 7:3 混合。
      取 #edeff2（参考图实测 237,239,242）——比旧的 #edeff0 多一点蓝，
      与「中性色注入品牌色相」的整体方向一致。 */
-  --zw-bg-frame: #edeff2;
-  --zw-bg-panel: #ffffff;
-  --zw-bg-base: #ffffff;
-  --zw-bg-overlay: #ffffff;
+  --zy-bg-frame: #edeff2;
+  --zy-bg-panel: #ffffff;
+  --zy-bg-base: #ffffff;
+  --zy-bg-overlay: #ffffff;
   /*
    * 浅底：**必须是实色，不能用半透明叠加**。
    *
@@ -287,18 +287,18 @@ body {
    * 对比：--bg-hover / --bg-active 必须保持半透明——它们要叠在各种
    * 不同底色上（树行、菜单项、按钮），实色会盖住下层内容。
    */
-  --zw-bg-subtle: #f4f5f9;
+  --zy-bg-subtle: #f4f5f9;
 
   /* 交互态：用半透明填充，叠加时自动适配下层背景 */
-  --zw-bg-hover: rgba(34, 37, 44, 0.055);
-  --zw-bg-active: rgba(34, 37, 44, 0.095);
+  --zy-bg-hover: rgba(34, 37, 44, 0.055);
+  --zy-bg-active: rgba(34, 37, 44, 0.095);
 
   /* 文本 / 边框（rgba 基准色同步换成带蓝的 grey-9，与色阶一致） */
-  --zw-text-primary: var(--zw-grey-9);
-  --zw-text-secondary: rgba(34, 37, 44, 0.62);
-  --zw-text-tertiary: rgba(34, 37, 44, 0.38);
-  --zw-border-default: rgba(34, 37, 44, 0.08);
-  --zw-border-strong: rgba(34, 37, 44, 0.13);
+  --zy-text-primary: var(--zy-grey-9);
+  --zy-text-secondary: rgba(34, 37, 44, 0.62);
+  --zy-text-tertiary: rgba(34, 37, 44, 0.38);
+  --zy-border-default: rgba(34, 37, 44, 0.08);
+  --zy-border-strong: rgba(34, 37, 44, 0.13);
 
   /*
    * 压暗基准色：供 color-mix 把面板色「往暗里调」时使用。
@@ -308,7 +308,7 @@ body {
    * 层级方向被反转（标签栏比内容还亮，看起来是「凹进去」）。
    * 固定黑则两种主题下都是「暗一档」，方向稳定。
    */
-  --zw-shade: #000;
+  --zy-shade: #000;
 }
 
 /* ===== 暗色档：覆盖背景分层、阴影、交互态 ===== */
@@ -316,20 +316,20 @@ body[theme-mode='dark'] {
   color-scheme: dark;
 
   /* 暗色下 frame 用最深档，panel 亮一档（与 VS Code / Trae 一致） */
-  --zw-bg-frame: #16161a;
-  --zw-bg-panel: #232429;
-  --zw-bg-base: #16161a;
-  --zw-bg-overlay: #35363c;
-  --zw-bg-subtle: rgba(255, 255, 255, 0.04);
+  --zy-bg-frame: #16161a;
+  --zy-bg-panel: #232429;
+  --zy-bg-base: #16161a;
+  --zy-bg-overlay: #35363c;
+  --zy-bg-subtle: rgba(255, 255, 255, 0.04);
 
-  --zw-bg-hover: rgba(255, 255, 255, 0.12);
-  --zw-bg-active: rgba(255, 255, 255, 0.16);
+  --zy-bg-hover: rgba(255, 255, 255, 0.12);
+  --zy-bg-active: rgba(255, 255, 255, 0.16);
 
-  --zw-text-primary: rgba(255, 255, 255, 0.92);
-  --zw-text-secondary: rgba(255, 255, 255, 0.62);
-  --zw-text-tertiary: rgba(255, 255, 255, 0.35);
-  --zw-border-default: rgba(255, 255, 255, 0.08);
-  --zw-border-strong: rgba(255, 255, 255, 0.16);
+  --zy-text-primary: rgba(255, 255, 255, 0.92);
+  --zy-text-secondary: rgba(255, 255, 255, 0.62);
+  --zy-text-tertiary: rgba(255, 255, 255, 0.35);
+  --zy-border-default: rgba(255, 255, 255, 0.08);
+  --zy-border-strong: rgba(255, 255, 255, 0.16);
 
   /*
    * 暗色阴影同样做轻。
@@ -338,12 +338,12 @@ body[theme-mode='dark'] {
    * 反而看不出边界。用一档 16px 扩散 + 极淡描边，
    * 与浅色档保持同一「轻浮层」的观感，只把不透明度提高一档。
    */
-  --zw-shadow-popup: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 8px rgba(0, 0, 0, 0.3);
-  --zw-shadow-overlay: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.36);
+  --zy-shadow-popup: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --zy-shadow-overlay: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.36);
 
   /* 语义色的浅底在暗色下需要压暗，否则刺眼 */
-  --zw-success-light: rgba(59, 179, 70, 0.16);
-  --zw-warning-light: rgba(240, 177, 20, 0.16);
-  --zw-danger-light: rgba(239, 68, 68, 0.16);
-  --zw-info-light: rgba(0, 100, 250, 0.16);
+  --zy-success-light: rgba(59, 179, 70, 0.16);
+  --zy-warning-light: rgba(240, 177, 20, 0.16);
+  --zy-danger-light: rgba(239, 68, 68, 0.16);
+  --zy-info-light: rgba(0, 100, 250, 0.16);
 }

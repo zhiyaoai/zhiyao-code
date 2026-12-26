@@ -379,7 +379,7 @@ function SmsSection() {
         </Field>
 
         <Field label="签名">
-          <Input value={signName} onChange={setSignName} placeholder="短信签名，如「ZyWork」" />
+          <Input value={signName} onChange={setSignName} placeholder="短信签名，如「Zhiyao Code」" />
         </Field>
 
         <Field label="模板 Code">

@@ -10,7 +10,7 @@ from collections.abc import AsyncGenerator
 
 # 必须在导入 app 之前设置环境变量
 os.environ["APP_ENV"] = "test"
-os.environ["DATABASE_URL"] = "sqlite:///./test_zywork.db"
+os.environ["DATABASE_URL"] = "sqlite:///./test_zhiyao.db"
 os.environ["JWT_SECRET_KEY"] = "test-secret-key-at-least-32-bytes-long-ok"
 # 测试专用 Fernet key（固定值，仅用于测试）
 os.environ["ENCRYPTION_KEY"] = "FbBCJbhOWuuMdIZ-E-5WJ_UJ3W-m3LspNaPAmFTqhGE="

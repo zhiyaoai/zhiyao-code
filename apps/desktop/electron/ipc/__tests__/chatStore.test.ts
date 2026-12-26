@@ -24,7 +24,7 @@ vi.mock('electron', () => ({
 const loadModule = () => import('../chatStore.js')
 
 beforeAll(async () => {
-  userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'zywork-chat-'))
+  userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'zhiyao-chat-'))
 })
 
 afterAll(async () => {

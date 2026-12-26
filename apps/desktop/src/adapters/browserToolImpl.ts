@@ -10,7 +10,7 @@
  * 因此所有失败分支都尽量附上「当前页面实际有哪些编号」，让它一次失败就能自纠。
  */
 
-import type { ToolResult } from '@zywork/tool-registry'
+import type { ToolResult } from '@zhiyao/tool-registry'
 
 import {
   browserTargetTabId,

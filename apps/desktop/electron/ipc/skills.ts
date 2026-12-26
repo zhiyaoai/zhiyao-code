@@ -87,7 +87,7 @@ const SKILL_FILE_PATH_RE = new RegExp(
 )
 
 /** 项目级技能目录（相对项目根） */
-export const PROJECT_SKILLS_DIR = '.zywork/skills'
+export const PROJECT_SKILLS_DIR = '.zhiyao/skills'
 
 /** 用户级技能目录（绝对路径） */
 function userSkillsDir(): string {
@@ -535,7 +535,7 @@ async function readTextFile(abs: string, skillDir: string): Promise<string> {
 /**
  * 已安装记录文件路径。
  *
- * 与技能目录同级放在**项目内**（`.zywork/skills/_installed.json`）：
+ * 与技能目录同级放在**项目内**（`.zhiyao/skills/_installed.json`）：
  * 安装目标从用户级改成项目级后，版本记录必须跟着项目走，
  * 否则 A 项目装过、B 项目没装，却会读到同一份记录。
  */
@@ -609,7 +609,7 @@ async function ensureSkillsIgnored(projectRoot: string): Promise<void> {
     // 没有 .gitignore 就新建
   }
 
-  // 匹配 `.zywork/skills`、`.zywork/skills/`、`/.zywork/skills/` 等写法
+  // 匹配 `.zhiyao/skills`、`.zhiyao/skills/`、`/.zhiyao/skills/` 等写法
   const already = content
     .split(/\r?\n/)
     .some((line) => line.trim().replace(/^\//, '').replace(/\/$/, '') === PROJECT_SKILLS_DIR)
@@ -623,7 +623,7 @@ async function ensureSkillsIgnored(projectRoot: string): Promise<void> {
 /**
  * 安装或更新一个平台技能。
  *
- * 落到 `<项目根>/.zywork/skills/<name>/`：
+ * 落到 `<项目根>/.zhiyao/skills/<name>/`：
  * - `SKILL.md`：主文件（frontmatter + 正文）
  * - `references/*.md`：附加参考文档
  *

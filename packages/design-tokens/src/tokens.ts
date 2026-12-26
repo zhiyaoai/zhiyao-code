@@ -1,5 +1,5 @@
 /**
- * ZyWork 设计令牌 —— **全产品唯一来源**。
+ * Zhiyao Code 设计令牌 —— **全产品唯一来源**。
  *
  * 三端（desktop / admin / web-mobile）的色组、字号、字重、圆角、间距、
  * 阴影、动效全部从这里取值，禁止在 CSS 里另写色值或尺寸。
@@ -43,7 +43,7 @@ export const grey = {
   9: '34, 37, 44',
 } as const
 
-/** 品牌色阶：用 Semi blue 的明度结构，替换成 ZyWork 靛蓝 */
+/** 品牌色阶：用 Semi blue 的明度结构，替换成 Zhiyao Code 靛蓝 */
 export const brandPalette = {
   0: '238, 242, 255',
   1: '224, 231, 255',
@@ -112,7 +112,7 @@ export const lineHeight = {
 /** 字体族：只写系统字体，不写未打包的 Inter（写了也只会静默回退） */
 export const fontFamily = {
   /*
-   * 顺序与 base.css 的 --zw-font-sans 保持一致：
+   * 顺序与 base.css 的 --zy-font-sans 保持一致：
    * Segoe UI Variable Text 放最前（Win11 可变字重，小字号笔画更均匀），
    * macOS 没有该字体，自动跳过命中 -apple-system。
    */
@@ -190,7 +190,7 @@ export const iconSize = {
 /**
  * IDE 专属尺寸（Semi 没有对应刻度，它面向中后台，列表行不会这么紧）。
  *
- * **必须与 base.css 的 --zw-* 逐项一致**：这两份是同一套值的两个运行时表达
+ * **必须与 base.css 的 --zy-* 逐项一致**：这两份是同一套值的两个运行时表达
  * （CSS 给样式、TS 给 JS 消费），任一改动都要成对同步。
  */
 export const ideSize = {

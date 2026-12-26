@@ -675,7 +675,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       },
     }),
     {
-      name: 'zywork:workspace',
+      name: 'zhiyao:workspace',
       // 只持久化项目路径，文件内容不持久化（重启后重新读取）
       partialize: (state) => ({ projectRoot: state.projectRoot }),
     },

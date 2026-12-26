@@ -91,9 +91,9 @@
 }
 
 /* ── 气泡 ──
-   视觉属性与全局 `.zw-overlay`（docs/08-UI设计规范.md §8.3）完全一致：
+   视觉属性与全局 `.zy-overlay`（docs/08-UI设计规范.md §8.3）完全一致：
    --bg-overlay / --radius-md / --shadow-overlay / 不画边框。
-   但不复用该类：zw-overlay 自带 `padding: var(--space-xs) 0`（菜单语义，
+   但不复用该类：zy-overlay 自带 `padding: var(--space-xs) 0`（菜单语义，
    行内缩进靠列表项），而本气泡是「卡片」语义，需要四周留白。
    两者叠加会依赖 CSS 加载顺序决定胜负，不可靠。
 

@@ -1,8 +1,8 @@
 {
-  "name": "zywork-next",
+  "name": "zhiyao-code",
   "version": "0.1.0",
   "private": true,
-  "description": "ZyWork Next — 通用 AI 编程工具（B 端 + C 端双线，内网 + 公网双形态）",
+  "description": "Zhiyao Code — 通用 AI 编程工具（B 端 + C 端双线，内网 + 公网双形态）",
   "packageManager": "pnpm@11.21.0",
   "engines": {
     "node": ">=20"

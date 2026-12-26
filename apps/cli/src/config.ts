@@ -1,7 +1,7 @@
 /**
  * CLI 配置读写。
  *
- * 位置：~/.zywork/config.json
+ * 位置：~/.zhiyao/config.json
  * 安全：文件权限 0600（仅本人可读写），token 存本地不落日志。
  */
 
@@ -35,7 +35,7 @@ const EMPTY_CONFIG: CliConfig = {
 
 /** 配置目录 */
 export function configDir(): string {
-  return path.join(os.homedir(), '.zywork')
+  return path.join(os.homedir(), '.zhiyao')
 }
 
 /** 配置文件路径 */

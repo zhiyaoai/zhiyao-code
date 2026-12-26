@@ -29,7 +29,7 @@ import {
   useCompressionStore,
 } from '@/stores/useCompressionStore'
 import { useChatStore, type UiMessage } from '@/stores/useChatStore'
-import type { ToolResultMode } from '@zywork/agent-core'
+import type { ToolResultMode } from '@zhiyao/agent-core'
 
 import styles from './ContextUsage.module.css'
 

@@ -75,7 +75,7 @@ export const useAuthStore = create<AuthState>()(
       clearError: () => set({ error: null }),
     }),
     {
-      name: 'zywork:mobile:auth',
+      name: 'zhiyao:mobile:auth',
       partialize: (state) => ({
         token: state.token,
         apiBase: state.apiBase,

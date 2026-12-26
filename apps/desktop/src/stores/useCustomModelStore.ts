@@ -176,7 +176,7 @@ export const useCustomModelStore = create<CustomModelState>()(
       getModel: (id) => get().models.find((m) => m.id === id),
     }),
     {
-      name: 'zywork:custom-models',
+      name: 'zhiyao:custom-models',
       partialize: (state) => ({ models: state.models }),
     },
   ),

@@ -17,7 +17,7 @@
  * 否则会导致协议不合法（OpenAI 要求 tool 消息必须紧跟 tool_calls）。
  */
 
-import type { ChatMessage } from '@zywork/protocol'
+import type { ChatMessage } from '@zhiyao/protocol'
 
 /** 工具结果的保留方式 */
 export type ToolResultMode = 'keep-recent' | 'summary-only' | 'drop-all'

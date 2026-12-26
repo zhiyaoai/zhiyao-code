@@ -45,7 +45,7 @@ export function LandingPage({ onLogin, onRegister }: LandingPageProps) {
       <header className={styles.header}>
         <div className={styles.brand}>
           <div className={styles.logo}>Z</div>
-          <span className={styles.brandName}>ZyWork</span>
+          <span className={styles.brandName}>Zhiyao Code</span>
         </div>
         <div className={styles.headerActions}>
           {token ? null : (
@@ -93,7 +93,7 @@ export function LandingPage({ onLogin, onRegister }: LandingPageProps) {
       </section>
 
       <footer className={styles.footer}>
-        ZyWork · 通用 AI 编程工具 · 支持内网与公网双形态部署
+        Zhiyao Code · 通用 AI 编程工具 · 支持内网与公网双形态部署
       </footer>
     </div>
   )

@@ -27,4 +27,4 @@ data/
 *.db-wal
 
 # 平台安装的技能（本地资产，不随项目提交）
-.zywork/skills/
+.zhiyao/skills/

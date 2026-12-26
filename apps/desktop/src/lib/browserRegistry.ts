@@ -3,10 +3,9 @@
  *
  * 职责：把「渲染进程 DOM 里的 webview」登记起来，供 AI 工具按标签 id 找到目标页面。
  *
- * 移植自旧版 ZyCode 的 browserRegistry，改动：
- * - 从「画板节点 id」改为「编辑器标签 id」，与新的标签页模型对齐
- * - 去掉画板专属逻辑（节点定位、AI 动作条、人机锁）
- * - snapshot 增强：元素直接带 checked / disabled / value（旧版要单独调三个工具）
+ * 设计要点：
+ * - 以「编辑器标签 id」为主键，与标签页模型对齐
+ * - snapshot 元素直接带 checked / disabled / value，省掉单独查询的三轮往返
  *
  * 为什么用 Electron <webview> 而不是 BrowserView：
  * webview 是渲染进程里的 DOM 元素，能随标签页一起布局、隐藏、销毁，

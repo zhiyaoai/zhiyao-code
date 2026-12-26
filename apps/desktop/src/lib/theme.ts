@@ -12,11 +12,11 @@
 export type ThemeMode = 'dark' | 'light'
 
 /**
- * 窗口外壳颜色：必须与 design-tokens 的 --zw-bg-frame 两档取值一致。
+ * 窗口外壳颜色：必须与 design-tokens 的 --zy-bg-frame 两档取值一致。
  *
  * 这里是 CSS 变量无法覆盖的地方——Electron 的窗口底色与
  * titleBarOverlay 是原生层，只认具体的 #rrggbb，不认 CSS 变量，
- * 所以必须在这份 TS 里再写一遍。**改动时务必同步 base.css 的 --zw-bg-frame**。
+ * 所以必须在这份 TS 里再写一遍。**改动时务必同步 base.css 的 --zy-bg-frame**。
  *
  * 浅色 #edeff0 = grey-1 与白的 7:3 混合；暗色 #16161a = Semi bg-0。
  */
@@ -25,7 +25,7 @@ export const THEME_CHROME: Record<ThemeMode, { background: string; overlay: stri
   light: { background: '#edeff0', overlay: '#edeff0', symbol: '#1c1f23' },
 }
 
-/** 与 --zw-titlebar-height 一致（38），overlay 高度必须相等 */
+/** 与 --zy-titlebar-height 一致（38），overlay 高度必须相等 */
 export const TITLEBAR_HEIGHT = 38
 
 export function applyTheme(mode: ThemeMode): void {
@@ -38,7 +38,7 @@ export function applyTheme(mode: ThemeMode): void {
  */
 export function readStoredTheme(): ThemeMode {
   try {
-    const raw = localStorage.getItem('zywork:theme')
+    const raw = localStorage.getItem('zhiyao:theme')
     if (!raw) return 'dark'
     const parsed = JSON.parse(raw) as { state?: { theme?: unknown } }
     return parsed.state?.theme === 'light' ? 'light' : 'dark'

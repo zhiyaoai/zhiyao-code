@@ -7,7 +7,7 @@ SQLAlchemy==2.0.36
 aiomysql==0.2.0
 pymysql==1.1.1
 
-# SQLite 异步驱动（测试用，conftest.py 以 sqlite:///./test_zywork.db 跑全量用例）
+# SQLite 异步驱动（测试用，conftest.py 以 sqlite:///./test_zhiyao.db 跑全量用例）
 aiosqlite==0.22.1
 
 # 配置与校验

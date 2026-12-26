@@ -227,7 +227,7 @@ async function main() {
   // 9. 模型列表（需登录态）
   const models = await cdp.evaluate(`
     (async () => {
-      const raw = localStorage.getItem('zywork:auth')
+      const raw = localStorage.getItem('zhiyao:auth')
       if (!raw) return { ok: false, error: '无登录态' }
       const token = JSON.parse(raw)?.state?.token
       if (!token) return { ok: false, error: '无 token' }
@@ -244,7 +244,7 @@ async function main() {
   const projectRoot = process.cwd()
   const treeState = await cdp.evaluate(`
     (async () => {
-      const store = window.__zywork_workspace_store
+      const store = window.__zhiyao_workspace_store
       return { hasDebugHook: Boolean(store) }
     })()
   `)
@@ -254,10 +254,10 @@ async function main() {
   // 改为通过 localStorage 注入 projectRoot 后刷新页面，验证文件树与编辑器
   await cdp.evaluate(`
     (async () => {
-      const raw = localStorage.getItem('zywork:workspace')
+      const raw = localStorage.getItem('zhiyao:workspace')
       const parsed = raw ? JSON.parse(raw) : { state: {}, version: 0 }
       parsed.state = { ...(parsed.state ?? {}), projectRoot: ${JSON.stringify(projectRoot)} }
-      localStorage.setItem('zywork:workspace', JSON.stringify(parsed))
+      localStorage.setItem('zhiyao:workspace', JSON.stringify(parsed))
       return true
     })()
   `)
@@ -271,7 +271,7 @@ async function main() {
         .map(el => el.innerText.trim())
         .filter(Boolean)
       return {
-        hasRootName: /zywork-next|desktop|src|electron/.test(text),
+        hasRootName: /zhiyao-code|desktop|src|electron/.test(text),
         itemCount: items.length,
         sample: items.slice(0, 8),
       }

@@ -16,8 +16,8 @@
  * 「快速刷几十次小调用」。
  */
 
-import type { ChatMessage, ToolCall } from '@zywork/protocol'
-import type { ToolResult } from '@zywork/tool-registry'
+import type { ChatMessage, ToolCall } from '@zhiyao/protocol'
+import type { ToolResult } from '@zhiyao/tool-registry'
 
 import { AgentRuntime } from './runtime.js'
 import type {

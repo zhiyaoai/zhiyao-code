@@ -5,7 +5,7 @@
  * 这样 agent-core 保持零平台依赖，桌面端负责具体实现。
  */
 
-import type { DirEntry, FileSystemAdapter } from '@zywork/tool-registry'
+import type { DirEntry, FileSystemAdapter } from '@zhiyao/tool-registry'
 
 import type { DesktopFsAPI } from '../../shared/ipc.js'
 

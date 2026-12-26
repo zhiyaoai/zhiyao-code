@@ -79,7 +79,7 @@ Electron 壳 + Semi Design：
 复用 `agent-core`，与桌面端同一套 ReAct 循环；纯 JS 依赖，可在 Termux 跑。
 
 ```
-zywork login / logout / config / models / quota / chat / run "<任务>"
+zhiyaoc login / logout / config / models / quota / chat / run "<任务>"
 ```
 
 `run` 为非交互模式，适合脚本与 CI 集成。
@@ -138,10 +138,10 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 
 # 管理端（另开终端；端口由 vite.config.ts 固定为 5174）
-pnpm --filter @zywork/admin dev
+pnpm --filter @zhiyao/admin dev
 
 # 桌面端（另开终端）
-pnpm --filter @zywork/desktop dev
+pnpm --filter @zhiyao/desktop dev
 ```
 
 ### 常用命令
@@ -157,7 +157,7 @@ cd apps/server
 python -m pytest tests -q
 ```
 
-> 后端测试用 SQLite 跑全量用例（`tests/conftest.py` 设置 `DATABASE_URL=sqlite:///./test_zywork.db`），无需启动 MySQL / Redis。
+> 后端测试用 SQLite 跑全量用例（`tests/conftest.py` 设置 `DATABASE_URL=sqlite:///./test_zhiyao.db`），无需启动 MySQL / Redis。
 
 ## 核心设计约束
 

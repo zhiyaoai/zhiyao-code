@@ -49,7 +49,7 @@ export interface ToolMeta {
 
 /** 注册项：schema + 元信息 */
 export interface ToolEntry {
-  definition: import('@zywork/protocol').ToolDefinition
+  definition: import('@zhiyao/protocol').ToolDefinition
   meta: ToolMeta
 }
 

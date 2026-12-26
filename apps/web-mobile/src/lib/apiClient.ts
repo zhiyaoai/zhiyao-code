@@ -2,7 +2,7 @@
  * 后端 API 客户端（移动审批台）。
  */
 
-import type { ApiResponse } from '@zywork/protocol'
+import type { ApiResponse } from '@zhiyao/protocol'
 
 /**
  * 默认后端地址。

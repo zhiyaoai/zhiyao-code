@@ -10,8 +10,8 @@ function workspaceAlias(name: string, relativePath: string) {
 export default defineConfig({
   resolve: {
     alias: [
-      workspaceAlias('@zywork/protocol', '../protocol/src/index.ts'),
-      workspaceAlias('@zywork/tool-registry', '../tool-registry/src/index.ts'),
+      workspaceAlias('@zhiyao/protocol', '../protocol/src/index.ts'),
+      workspaceAlias('@zhiyao/tool-registry', '../tool-registry/src/index.ts'),
     ],
   },
   test: {

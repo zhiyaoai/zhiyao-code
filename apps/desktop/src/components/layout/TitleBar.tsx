@@ -347,8 +347,8 @@ export function TitleBar({ onOpenPalette }: TitleBarProps) {
   return (
     <header className={styles.bar}>
       <div className={styles.left}>
-        <img className={styles.logo} src={logoUrl} alt="ZyWork" />
-        <span className={styles.brand}>ZyWork</span>
+        <img className={styles.logo} src={logoUrl} alt="Zhiyao Code" />
+        <span className={styles.brand}>Zhiyao Code</span>
 
         {/* 竖线：品牌区与菜单区分隔（第 6 条需求） */}
         <span className={styles.divider} aria-hidden />

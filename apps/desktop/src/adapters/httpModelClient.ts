@@ -2,17 +2,17 @@
  * HTTP 模型客户端。
  *
  * 把 agent-core 的 ModelClient 接口映射到后端 `/api/client/chat/stream`。
- * 复用 @zywork/protocol 的 SSE 解析器，把后端事件转为统一的 StreamEvent。
+ * 复用 @zhiyao/protocol 的 SSE 解析器，把后端事件转为统一的 StreamEvent。
  */
 
-import type { ModelClient } from '@zywork/agent-core'
+import type { ModelClient } from '@zhiyao/agent-core'
 import {
   parseSseStream,
   type ChatMessage,
   type StreamEvent,
   type TokenUsage,
   type ToolDefinition,
-} from '@zywork/protocol'
+} from '@zhiyao/protocol'
 
 export interface HttpModelClientOptions {
   /** 后端地址，如 http://localhost:8000 */

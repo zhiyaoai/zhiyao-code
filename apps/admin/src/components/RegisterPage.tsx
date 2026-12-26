@@ -92,7 +92,7 @@ export function RegisterPage({ onBack, onSwitchToLogin }: RegisterPageProps) {
       <aside className={styles.brandPane}>
         <div className={styles.brandMark}>
           <span className={styles.brandMarkIcon}>Z</span>
-          ZyWork
+          Zhiyao Code
         </div>
 
         <div className={styles.brandCopy}>

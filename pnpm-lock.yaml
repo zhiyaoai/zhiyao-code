@@ -38,10 +38,10 @@ importers:
       '@douyinfe/semi-ui':
         specifier: ^2.66.0
         version: 2.105.2(@floating-ui/dom@1.8.0)(@tiptap/suggestion@3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1))(@types/react-dom@18.3.5(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@zywork/design-tokens':
+      '@zhiyao/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
-      '@zywork/protocol':
+      '@zhiyao/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
       react:
@@ -78,13 +78,13 @@ importers:
 
   apps/cli:
     dependencies:
-      '@zywork/agent-core':
+      '@zhiyao/agent-core':
         specifier: workspace:*
         version: link:../../packages/agent-core
-      '@zywork/protocol':
+      '@zhiyao/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@zywork/tool-registry':
+      '@zhiyao/tool-registry':
         specifier: workspace:*
         version: link:../../packages/tool-registry
     devDependencies:
@@ -172,16 +172,16 @@ importers:
       '@xterm/addon-web-links':
         specifier: ^0.12.0
         version: 0.12.0
-      '@zywork/agent-core':
+      '@zhiyao/agent-core':
         specifier: workspace:*
         version: link:../../packages/agent-core
-      '@zywork/design-tokens':
+      '@zhiyao/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
-      '@zywork/protocol':
+      '@zhiyao/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@zywork/tool-registry':
+      '@zhiyao/tool-registry':
         specifier: workspace:*
         version: link:../../packages/tool-registry
       codemirror:
@@ -242,10 +242,10 @@ importers:
       '@douyinfe/semi-ui':
         specifier: ^2.66.0
         version: 2.105.2(@floating-ui/dom@1.8.0)(@tiptap/suggestion@3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1))(@types/react-dom@18.3.5(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@zywork/design-tokens':
+      '@zhiyao/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
-      '@zywork/protocol':
+      '@zhiyao/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
       react:
@@ -285,10 +285,10 @@ importers:
 
   packages/agent-core:
     dependencies:
-      '@zywork/protocol':
+      '@zhiyao/protocol':
         specifier: workspace:*
         version: link:../protocol
-      '@zywork/tool-registry':
+      '@zhiyao/tool-registry':
         specifier: workspace:*
         version: link:../tool-registry
     devDependencies:
@@ -316,7 +316,7 @@ importers:
 
   packages/tool-registry:
     dependencies:
-      '@zywork/protocol':
+      '@zhiyao/protocol':
         specifier: workspace:*
         version: link:../protocol
     devDependencies:

@@ -119,7 +119,7 @@ export function AdminLayout() {
         <div className={styles.brand}>
           <div className={styles.logo}>Z</div>
           <div className={styles.brandText}>
-            <span>ZyWork</span>
+            <span>Zhiyao Code</span>
             <span className={styles.brandSub}>AI 编程助手</span>
           </div>
         </div>

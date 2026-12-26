@@ -105,7 +105,7 @@ export function LoginPage() {
       <div className={styles.card}>
         <div className={styles.brand}>
           <Typography.Title heading={3} style={{ margin: 0 }}>
-            ZyWork
+            Zhiyao Code
           </Typography.Title>
           <Typography.Text type="tertiary" size="small">
             登录以开始使用 AI 编程助手

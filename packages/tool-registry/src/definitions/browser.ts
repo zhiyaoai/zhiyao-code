@@ -8,7 +8,7 @@
  * - **错误即教学**：缺参或找不到元素时，提示里附当前可用编号，避免零信息增量的死循环
  *
  * 与 Trae 33 个的差异（有意为之）：
- * - 不做 plugin / lock / unlock / waiting_for_user_interaction（ZyWork 无对应基础设施）
+ * - 不做 plugin / lock / unlock / waiting_for_user_interaction（Zhiyao Code 无对应基础设施）
  * - 不做 is_checked / is_enabled / is_visible / get_bounding_box / get_input_value
  *   （snapshot 已包含这些信息，独立工具只会增加往返）
  * - 不做 drag / search / highlight（低频或纯视觉）

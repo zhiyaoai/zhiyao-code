@@ -10,8 +10,8 @@
  * 3. 参数错误与执行失败区分，便于模型自纠
  */
 
-import type { RuntimeToolExecutor } from '@zywork/agent-core'
-import type { ToolResult } from '@zywork/tool-registry'
+import type { RuntimeToolExecutor } from '@zhiyao/agent-core'
+import type { ToolResult } from '@zhiyao/tool-registry'
 
 import { computeDiff } from '../lib/diff.js'
 import { detectTestCommand, withTestTarget } from '../lib/testCommand.js'

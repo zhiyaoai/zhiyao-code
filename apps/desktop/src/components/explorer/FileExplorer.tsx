@@ -447,15 +447,15 @@ export function FileExplorer() {
         </div>
 
         {/*
-          「…」气泡：与标题栏下拉、文件右键同一套全局浮层类（zw-overlay）。
+          「…」气泡：与标题栏下拉、文件右键同一套全局浮层类（zy-overlay）。
           之前这里各自写了一份 .headerMenu / .menuItem，细节与全局漂移。
         */}
         {headerMenuOpen && projectRoot && (
-          <div className={`${styles.headerMenu} zw-overlay`} role="menu" data-explorer-header-menu>
+          <div className={`${styles.headerMenu} zy-overlay`} role="menu" data-explorer-header-menu>
             <button
               type="button"
               role="menuitem"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 setHeaderMenuOpen(false)
                 void startCreate('', false)
@@ -466,7 +466,7 @@ export function FileExplorer() {
             <button
               type="button"
               role="menuitem"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 setHeaderMenuOpen(false)
                 void startCreate('', true)
@@ -477,7 +477,7 @@ export function FileExplorer() {
             <button
               type="button"
               role="menuitem"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 setHeaderMenuOpen(false)
                 void useWorkspaceStore.getState().setProject(projectRoot)
@@ -488,7 +488,7 @@ export function FileExplorer() {
             <button
               type="button"
               role="menuitem"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 setHeaderMenuOpen(false)
                 useWorkspaceStore.getState().collapseAll()
@@ -496,11 +496,11 @@ export function FileExplorer() {
             >
               全部折叠
             </button>
-            <div className="zw-overlay-divider" />
+            <div className="zy-overlay-divider" />
             <button
               type="button"
               role="menuitem"
-              className="zw-overlay-item zw-overlay-item-danger"
+              className="zy-overlay-item zy-overlay-item-danger"
               onClick={() => {
                 setHeaderMenuOpen(false)
                 clearProject()
@@ -640,16 +640,16 @@ export function FileExplorer() {
         需要看完整路径时用右键「复制路径」或标题栏的项目名 tooltip。
       */}
 
-      {/* 右键菜单：外观全部复用全局浮层类（zw-overlay-*），与标题栏下拉完全一致 */}
+      {/* 右键菜单：外观全部复用全局浮层类（zy-overlay-*），与标题栏下拉完全一致 */}
       {menu && (
         <div
-          className={`${styles.menu} zw-overlay`}
+          className={`${styles.menu} zy-overlay`}
           style={{ left: menu.x, top: menu.y }}
           onClick={(e) => e.stopPropagation()}
         >
           <button
             type="button"
-            className="zw-overlay-item"
+            className="zy-overlay-item"
             onClick={() => {
               void startCreate(targetDir, false)
               setMenu(null)
@@ -659,7 +659,7 @@ export function FileExplorer() {
           </button>
           <button
             type="button"
-            className="zw-overlay-item"
+            className="zy-overlay-item"
             onClick={() => {
               void startCreate(targetDir, true)
               setMenu(null)
@@ -668,12 +668,12 @@ export function FileExplorer() {
             新建文件夹…
           </button>
 
-          <div className="zw-overlay-divider" />
+          <div className="zy-overlay-divider" />
 
           {menuNode && (
             <button
               type="button"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 const path = menuNode.path
                 setMenu(null)
@@ -685,7 +685,7 @@ export function FileExplorer() {
           )}
           <button
             type="button"
-            className="zw-overlay-item"
+            className="zy-overlay-item"
             onClick={() => {
               setMenu(null)
               openInTerminal(targetDir)
@@ -695,7 +695,7 @@ export function FileExplorer() {
           </button>
           <button
             type="button"
-            className="zw-overlay-item"
+            className="zy-overlay-item"
             onClick={() => {
               setMenu(null)
               searchInFolder(targetDir)
@@ -706,7 +706,7 @@ export function FileExplorer() {
           {menuNode && (
             <button
               type="button"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 const path = menuNode.path
                 setMenu(null)
@@ -717,12 +717,12 @@ export function FileExplorer() {
             </button>
           )}
 
-          <div className="zw-overlay-divider" />
+          <div className="zy-overlay-divider" />
 
           {menuNode && (
             <button
               type="button"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 const node = menuNode
                 setMenu(null)
@@ -735,7 +735,7 @@ export function FileExplorer() {
           {menuNode && (
             <button
               type="button"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 const node = menuNode
                 setMenu(null)
@@ -747,7 +747,7 @@ export function FileExplorer() {
           )}
           <button
             type="button"
-            className="zw-overlay-item"
+            className="zy-overlay-item"
             disabled={!clip}
             onClick={() => {
               setMenu(null)
@@ -757,12 +757,12 @@ export function FileExplorer() {
             粘贴
           </button>
 
-          <div className="zw-overlay-divider" />
+          <div className="zy-overlay-divider" />
 
           {menuNode && (
             <button
               type="button"
-              className="zw-overlay-item"
+              className="zy-overlay-item"
               onClick={() => {
                 const path = menuNode.path
                 setMenu(null)
@@ -774,7 +774,7 @@ export function FileExplorer() {
           )}
           <button
             type="button"
-            className="zw-overlay-item"
+            className="zy-overlay-item"
             onClick={() => {
               setMenu(null)
               void copyPath(menuNode ? menuNode.path : '', true)
@@ -783,11 +783,11 @@ export function FileExplorer() {
             复制路径
           </button>
 
-          <div className="zw-overlay-divider" />
+          <div className="zy-overlay-divider" />
 
           <button
             type="button"
-            className="zw-overlay-item"
+            className="zy-overlay-item"
             onClick={() => {
               setMenu(null)
               void runTests(menuNode && menuNode.type === 'file' ? menuNode.path : targetDir)
@@ -798,10 +798,10 @@ export function FileExplorer() {
 
           {menuNode && (
             <>
-              <div className="zw-overlay-divider" />
+              <div className="zy-overlay-divider" />
               <button
                 type="button"
-                className="zw-overlay-item"
+                className="zy-overlay-item"
                 onClick={() => {
                   setRenaming(menuNode.path)
                   setRenameValue(menuNode.name)
@@ -812,7 +812,7 @@ export function FileExplorer() {
               </button>
               <button
                 type="button"
-                className="zw-overlay-item zw-overlay-item-danger"
+                className="zy-overlay-item zy-overlay-item-danger"
                 onClick={() => {
                   const path = menuNode.path
                   setMenu(null)

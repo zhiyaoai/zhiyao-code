@@ -18,7 +18,7 @@
  * 红线：dangerous 级别在任何审批模式下都必须确认，不允许被 full 模式跳过。
  */
 
-import type { RiskLevel } from '@zywork/tool-registry'
+import type { RiskLevel } from '@zhiyao/tool-registry'
 
 /**
  * 受保护路径：对这些位置的写/删视为危险。

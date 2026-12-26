@@ -36,7 +36,7 @@ function createWindow(): void {
           titleBarOverlay: {
             color: '#16161a',
             symbolColor: '#d4d4d4',
-            // 必须与 design-tokens 的 --zw-titlebar-height 一致（38），
+            // 必须与 design-tokens 的 --zy-titlebar-height 一致（38），
             // 否则原生窗口按钮区与自绘标题栏错位
             height: 38,
           },

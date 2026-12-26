@@ -1,9 +1,9 @@
 {
-  "name": "@zywork/admin",
+  "name": "@zhiyao/admin",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ZyWork Web Console（工作区 / 管理 / 平台运营，Semi Design）",
+  "description": "Zhiyao Code Web Console（工作区 / 管理 / 平台运营，Semi Design）",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -16,8 +16,8 @@
     "@douyinfe/semi-icons": "^2.66.0",
     "@douyinfe/semi-theme-default": "^2.105.2",
     "@douyinfe/semi-ui": "^2.66.0",
-    "@zywork/design-tokens": "workspace:*",
-    "@zywork/protocol": "workspace:*",
+    "@zhiyao/design-tokens": "workspace:*",
+    "@zhiyao/protocol": "workspace:*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.0.2"

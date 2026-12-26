@@ -22,7 +22,7 @@ import {
 let root: string
 
 beforeAll(async () => {
-  root = await fs.mkdtemp(path.join(os.tmpdir(), 'zywork-index-'))
+  root = await fs.mkdtemp(path.join(os.tmpdir(), 'zhiyao-index-'))
 
   await fs.mkdir(path.join(root, 'src'), { recursive: true })
   await fs.writeFile(
@@ -67,7 +67,7 @@ beforeAll(async () => {
 
   await fs.writeFile(
     path.join(root, 'README.md'),
-    '# ZyWork\n\n## 鉴权设计\n\n使用 JWT 令牌。\n',
+    '# Zhiyao Code\n\n## 鉴权设计\n\n使用 JWT 令牌。\n',
     'utf-8',
   )
 

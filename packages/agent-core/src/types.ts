@@ -5,8 +5,8 @@
  * 所有外部能力通过接口注入，由各端提供实现。
  */
 
-import type { ChatMessage, StreamEvent, TokenUsage, ToolDefinition } from '@zywork/protocol'
-import type { RiskLevel, ToolResult } from '@zywork/tool-registry'
+import type { ChatMessage, StreamEvent, TokenUsage, ToolDefinition } from '@zhiyao/protocol'
+import type { RiskLevel, ToolResult } from '@zhiyao/tool-registry'
 
 import type { CompressionPrefs } from './compression.js'
 

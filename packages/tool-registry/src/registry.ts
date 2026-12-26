@@ -2,7 +2,7 @@
  * 工具注册表：聚合所有工具定义，提供查询与校验。
  */
 
-import type { ToolDefinition } from '@zywork/protocol'
+import type { ToolDefinition } from '@zhiyao/protocol'
 
 import { fileTools } from './definitions/file.js'
 import { searchTools } from './definitions/search.js'

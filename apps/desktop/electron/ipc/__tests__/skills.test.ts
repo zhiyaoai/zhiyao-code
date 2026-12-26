@@ -40,8 +40,8 @@ async function writeSkill(
 }
 
 beforeAll(async () => {
-  userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'zywork-skills-'))
-  projectRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'zywork-proj-'))
+  userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'zhiyao-skills-'))
+  projectRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'zhiyao-proj-'))
 })
 
 afterAll(async () => {
@@ -51,7 +51,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
   await fs.rm(path.join(userDataDir, 'skills'), { recursive: true, force: true })
-  await fs.rm(path.join(projectRoot, '.zywork'), { recursive: true, force: true })
+  await fs.rm(path.join(projectRoot, '.zhiyao'), { recursive: true, force: true })
 })
 
 describe('parseFrontmatter', () => {
@@ -166,7 +166,7 @@ describe('parseFrontmatter', () => {
 describe('listSkills', () => {
   it('扫描项目级与用户级，项目级同名优先', async () => {
     await writeSkill(
-      path.join(projectRoot, '.zywork', 'skills'),
+      path.join(projectRoot, '.zhiyao', 'skills'),
       'review',
       ['name: review', 'description: 项目版审查'],
     )
@@ -211,12 +211,12 @@ describe('listSkills', () => {
 describe('readSkill', () => {
   beforeEach(async () => {
     await writeSkill(
-      path.join(projectRoot, '.zywork', 'skills'),
+      path.join(projectRoot, '.zhiyao', 'skills'),
       'demo',
       ['name: demo', 'description: 演示技能'],
       '# 演示\n\n步骤一。\n',
     )
-    const refDir = path.join(projectRoot, '.zywork', 'skills', 'demo', 'references')
+    const refDir = path.join(projectRoot, '.zhiyao', 'skills', 'demo', 'references')
     await fs.mkdir(refDir, { recursive: true })
     await fs.writeFile(path.join(refDir, 'api.md'), '# API 参考\n', 'utf-8')
   })
@@ -293,7 +293,7 @@ describe('readSkill', () => {
 describe('installSkill / uninstallSkill', () => {
   beforeEach(async () => {
     await fs.rm(path.join(userDataDir, 'skills'), { recursive: true, force: true })
-    await fs.rm(path.join(projectRoot, '.zywork'), { recursive: true, force: true })
+    await fs.rm(path.join(projectRoot, '.zhiyao'), { recursive: true, force: true })
     await fs.rm(path.join(projectRoot, '.gitignore'), { force: true })
   })
 
@@ -322,7 +322,7 @@ describe('installSkill / uninstallSkill', () => {
     expect(detail.content).not.toContain('description:')
   })
 
-  it('安装落盘到项目的 .zywork/skills，并自动写 .gitignore', async () => {
+  it('安装落盘到项目的 .zhiyao/skills，并自动写 .gitignore', async () => {
     const { installSkill } = await loadModule()
 
     await installSkill({
@@ -335,17 +335,17 @@ describe('installSkill / uninstallSkill', () => {
     })
 
     // 技能目录在项目内，脚本里的相对路径才能被模型直接用
-    const skillFile = path.join(projectRoot, '.zywork', 'skills', 'gitignore-test', 'SKILL.md')
+    const skillFile = path.join(projectRoot, '.zhiyao', 'skills', 'gitignore-test', 'SKILL.md')
     await expect(fs.stat(skillFile)).resolves.toBeTruthy()
 
     const ignore = await fs.readFile(path.join(projectRoot, '.gitignore'), 'utf-8')
-    expect(ignore).toContain('.zywork/skills/')
+    expect(ignore).toContain('.zhiyao/skills/')
   })
 
   it('.gitignore 已有该规则时不重复追加', async () => {
     const { installSkill } = await loadModule()
     const ignoreFile = path.join(projectRoot, '.gitignore')
-    await fs.writeFile(ignoreFile, 'node_modules/\n.zywork/skills/\n', 'utf-8')
+    await fs.writeFile(ignoreFile, 'node_modules/\n.zhiyao/skills/\n', 'utf-8')
 
     await installSkill({
       root: projectRoot,
@@ -357,7 +357,7 @@ describe('installSkill / uninstallSkill', () => {
     })
 
     const ignore = await fs.readFile(ignoreFile, 'utf-8')
-    const count = ignore.split(/\r?\n/).filter((l) => l.trim() === '.zywork/skills/').length
+    const count = ignore.split(/\r?\n/).filter((l) => l.trim() === '.zhiyao/skills/').length
     expect(count).toBe(1)
   })
 

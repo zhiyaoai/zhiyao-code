@@ -15,8 +15,8 @@ import type {
   StreamEvent,
   ToolCall,
   TokenUsage,
-} from '@zywork/protocol'
-import { buildToolSchemas, getToolMeta, getToolRisk } from '@zywork/tool-registry'
+} from '@zhiyao/protocol'
+import { buildToolSchemas, getToolMeta, getToolRisk } from '@zhiyao/tool-registry'
 
 import { classifyCommand, describeRisk, needsApproval } from './approval.js'
 import { compressMessages } from './compression.js'

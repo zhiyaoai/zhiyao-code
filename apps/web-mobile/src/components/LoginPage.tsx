@@ -33,7 +33,7 @@ export function LoginPage() {
     <div className={styles.page}>
       <div className={styles.brand}>
         <div className={styles.logo}>Z</div>
-        <h1 className={styles.title}>ZyWork</h1>
+        <h1 className={styles.title}>Zhiyao Code</h1>
         <p className={styles.subtitle}>移动审批台</p>
       </div>
 

@@ -68,8 +68,8 @@ import { ContextUsageIndicator } from './ContextUsage'
 import { ModelSelector, SELECT_ARROW } from './ModelSelector'
 import styles from './ChatPanel.module.css'
 
-import type { ApprovalMode } from '@zywork/agent-core'
-import type { ImageAttachment } from '@zywork/protocol'
+import type { ApprovalMode } from '@zhiyao/agent-core'
+import type { ImageAttachment } from '@zhiyao/protocol'
 
 const APPROVAL_OPTIONS: Array<{ value: ApprovalMode; label: string }> = [
   { value: 'manual', label: APPROVAL_MODE_LABELS.manual },
@@ -776,7 +776,7 @@ export function ChatPanel() {
 
   /** 导出会话为 Markdown 文件（Blob 下载，不造假元数据） */
   const exportConversation = () => {
-    const lines: string[] = ['# ZyWork 会话导出', '', `导出时间：${new Date().toLocaleString()}`, '']
+    const lines: string[] = ['# Zhiyao Code 会话导出', '', `导出时间：${new Date().toLocaleString()}`, '']
     for (const m of messages) {
       const who = m.role === 'user' ? userName : m.role === 'assistant' ? '助手' : '系统'
       lines.push(`## ${who}`, '', m.content || '（无文本内容）', '')
@@ -785,7 +785,7 @@ export function ChatPanel() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `zywork-会话-${new Date().toISOString().slice(0, 10)}.md`
+    a.download = `zhiyao-code-会话-${new Date().toISOString().slice(0, 10)}.md`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -1042,7 +1042,7 @@ export function ChatPanel() {
               {skillMatches.length === 0 ? (
                 <div className={styles.skillPanelEmpty}>
                   {skills.length === 0
-                    ? '当前没有可用技能。在「设置 → 技能」里新建，或把技能放到项目的 .zywork/skills 下。'
+                    ? '当前没有可用技能。在「设置 → 技能」里新建，或把技能放到项目的 .zhiyao/skills 下。'
                     : '没有匹配的技能'}
                 </div>
               ) : (
@@ -1395,7 +1395,7 @@ const MessageBubble = memo(function MessageBubble({ message }: { message: UiMess
         <span className={`${styles.avatar} ${styles.avatarAssistant}`}>
           <IconAgentLinear size="small" />
         </span>
-        <span className={styles.roleName}>zywork</span>
+        <span className={styles.roleName}>zhiyao</span>
       </div>
 
       {hasBlocks ? (

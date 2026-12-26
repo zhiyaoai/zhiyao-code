@@ -1,5 +1,5 @@
 {
-  "name": "@zywork/agent-core",
+  "name": "@zhiyao/agent-core",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -20,8 +20,8 @@
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {
-    "@zywork/protocol": "workspace:*",
-    "@zywork/tool-registry": "workspace:*"
+    "@zhiyao/protocol": "workspace:*",
+    "@zhiyao/tool-registry": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.2",

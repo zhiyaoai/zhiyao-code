@@ -2,9 +2,9 @@
  * 桌面端全局样式。
  *
  * 结构（三层，不要跨层写值）：
- * 1. **值层**：@zywork/design-tokens/base.css 定义 --zw-*，
+ * 1. **值层**：@zhiyao/design-tokens/base.css 定义 --zy-*，
  *    是全产品唯一来源。本文件不写任何色值/尺寸字面量。
- * 2. **别名层**：本文件把 --zw-* 映射为业务语义名（--bg-frame / --text-primary 等），
+ * 2. **别名层**：本文件把 --zy-* 映射为业务语义名（--bg-frame / --text-primary 等），
  *    组件只引用别名。这样换一套值层就能整体换肤。
  * 3. **基础样式**：reset、滚动条、字体。
  *
@@ -29,17 +29,17 @@ body {
   color-scheme: light;
 
   /* ===== 背景别名 → 值层 ===== */
-  --bg-frame: var(--zw-bg-frame);
-  --bg-panel: var(--zw-bg-panel);
-  --bg-base: var(--zw-bg-base);
+  --bg-frame: var(--zy-bg-frame);
+  --bg-panel: var(--zy-bg-panel);
+  --bg-base: var(--zy-bg-base);
   /*
    * 卡片底色：白色。
    *
-   * 与管理端同名变量保持一致（那里也是 --zw-bg-panel）。
+   * 与管理端同名变量保持一致（那里也是 --zy-bg-panel）。
    * 之前桌面端漏了这个定义，用到它的地方（技能卡片）背景变透明，
    * 直接露出父容器的浅灰底，整片看起来「比预期深一档」。
    */
-  --bg-card: var(--zw-bg-panel);
+  --bg-card: var(--zy-bg-panel);
   /*
    * 面板头部专用：比面板正文亮/暗一档，形成层次。
    *
@@ -49,126 +49,126 @@ body {
    * - 浅色：叠加少量黑 → 略深于白底
    * - 深色：叠加少量白 → 略亮于 #232429
    */
-  --bg-elevated: color-mix(in srgb, var(--zw-bg-panel) 92%, var(--zw-text-primary) 8%);
-  --bg-overlay: var(--zw-bg-overlay);
-  --bg-subtle: var(--zw-bg-subtle);
-  --bg-hover: var(--zw-bg-hover);
-  --bg-active: var(--zw-bg-active);
+  --bg-elevated: color-mix(in srgb, var(--zy-bg-panel) 92%, var(--zy-text-primary) 8%);
+  --bg-overlay: var(--zy-bg-overlay);
+  --bg-subtle: var(--zy-bg-subtle);
+  --bg-hover: var(--zy-bg-hover);
+  --bg-active: var(--zy-bg-active);
 
   /* ===== 文本 / 边框别名 ===== */
-  --text-primary: var(--zw-text-primary);
-  --text-secondary: var(--zw-text-secondary);
-  --text-tertiary: var(--zw-text-tertiary);
-  --text-disabled: var(--zw-text-tertiary);
-  --border-default: var(--zw-border-default);
-  --border-strong: var(--zw-border-strong);
+  --text-primary: var(--zy-text-primary);
+  --text-secondary: var(--zy-text-secondary);
+  --text-tertiary: var(--zy-text-tertiary);
+  --text-disabled: var(--zy-text-tertiary);
+  --border-default: var(--zy-border-default);
+  --border-strong: var(--zy-border-strong);
   /* 压暗基准：把面板色往暗里调时用，见 base.css 说明 */
-  --shade: var(--zw-shade);
+  --shade: var(--zy-shade);
 
   /* ===== 品牌 / 语义色别名 ===== */
   --brand: var(--semi-color-primary);
   --brand-hover: var(--semi-color-primary-hover);
   --brand-active: var(--semi-color-primary-active);
-  --success: var(--zw-success);
-  --warning: var(--zw-warning);
-  --danger: var(--zw-danger);
+  --success: var(--zy-success);
+  --warning: var(--zy-warning);
+  --danger: var(--zy-danger);
 
   /* 语义浅底：直接用值层的浅色档，不再用 color-mix 现算（避免两处不一致） */
   --brand-subtle: color-mix(in srgb, var(--semi-color-primary) 10%, transparent);
   --brand-border: color-mix(in srgb, var(--semi-color-primary) 40%, transparent);
-  --success-subtle: var(--zw-success-light);
-  --success-border: color-mix(in srgb, var(--zw-success) 35%, transparent);
-  --danger-subtle: var(--zw-danger-light);
-  --danger-border: color-mix(in srgb, var(--zw-danger) 30%, transparent);
-  --warning-subtle: var(--zw-warning-light);
-  --warning-border: color-mix(in srgb, var(--zw-warning) 40%, transparent);
+  --success-subtle: var(--zy-success-light);
+  --success-border: color-mix(in srgb, var(--zy-success) 35%, transparent);
+  --danger-subtle: var(--zy-danger-light);
+  --danger-border: color-mix(in srgb, var(--zy-danger) 30%, transparent);
+  --warning-subtle: var(--zy-warning-light);
+  --warning-border: color-mix(in srgb, var(--zy-warning) 40%, transparent);
 
   /* 品牌色底上的文字 */
   --text-on-brand: #ffffff;
   --text-on-brand-weak: rgba(255, 255, 255, 0.75);
 
   /* ===== 圆角别名 ===== */
-  --radius-xs: var(--zw-radius-xs);
-  --radius-sm: var(--zw-radius-sm);
-  --radius-md: var(--zw-radius-md);
-  --radius-lg: var(--zw-radius-lg);
+  --radius-xs: var(--zy-radius-xs);
+  --radius-sm: var(--zy-radius-sm);
+  --radius-md: var(--zy-radius-md);
+  --radius-lg: var(--zy-radius-lg);
 
   /* ===== 字体 / 字号 / 字重 / 行高别名 ===== */
-  --font-sans: var(--zw-font-sans);
-  --font-mono: var(--zw-font-mono);
-  --text-sm: var(--zw-font-size-sm);
-  --text-md: var(--zw-font-size-md);
+  --font-sans: var(--zy-font-sans);
+  --font-mono: var(--zy-font-mono);
+  --text-sm: var(--zy-font-size-sm);
+  --text-md: var(--zy-font-size-md);
   /* 长文正文（对话/Markdown）：比 UI 控件小一档，避免大段中文过于松散 */
-  --text-body: var(--zw-font-size-body);
-  --text-lg: var(--zw-font-size-lg);
-  --text-xl: var(--zw-font-size-xl);
-  --weight-regular: var(--zw-weight-regular);
-  --weight-medium: var(--zw-weight-medium);
-  --weight-semibold: var(--zw-weight-semibold);
+  --text-body: var(--zy-font-size-body);
+  --text-lg: var(--zy-font-size-lg);
+  --text-xl: var(--zy-font-size-xl);
+  --weight-regular: var(--zy-weight-regular);
+  --weight-medium: var(--zy-weight-medium);
+  --weight-semibold: var(--zy-weight-semibold);
   /* 代码字重：比正文重一档，让代码块与说明文字有明确层次 */
-  --weight-code: var(--zw-weight-code);
-  --weight-code-gutter: var(--zw-weight-code-gutter);
-  --weight-button: var(--zw-weight-button);
-  --leading-tight: var(--zw-leading-tight);
-  --leading-normal: var(--zw-leading-normal);
-  --leading-relaxed: var(--zw-leading-relaxed);
+  --weight-code: var(--zy-weight-code);
+  --weight-code-gutter: var(--zy-weight-code-gutter);
+  --weight-button: var(--zy-weight-button);
+  --leading-tight: var(--zy-leading-tight);
+  --leading-normal: var(--zy-leading-normal);
+  --leading-relaxed: var(--zy-leading-relaxed);
 
   /* ===== 间距别名 ===== */
-  --space-0: var(--zw-space-0);
-  --space-2xs: var(--zw-space-2xs);
-  --space-xs: var(--zw-space-xs);
-  --space-h-xs: var(--zw-space-h-xs);
-  --space-sm: var(--zw-space-sm);
-  --space-h-sm: var(--zw-space-h-sm);
-  --space-md: var(--zw-space-md);
-  --space-lg: var(--zw-space-lg);
-  --space-xl: var(--zw-space-xl);
-  --space-2xl: var(--zw-space-2xl);
-  --space-3xl: var(--zw-space-3xl);
-  --space-4xl: var(--zw-space-4xl);
+  --space-0: var(--zy-space-0);
+  --space-2xs: var(--zy-space-2xs);
+  --space-xs: var(--zy-space-xs);
+  --space-h-xs: var(--zy-space-h-xs);
+  --space-sm: var(--zy-space-sm);
+  --space-h-sm: var(--zy-space-h-sm);
+  --space-md: var(--zy-space-md);
+  --space-lg: var(--zy-space-lg);
+  --space-xl: var(--zy-space-xl);
+  --space-2xl: var(--zy-space-2xl);
+  --space-3xl: var(--zy-space-3xl);
+  --space-4xl: var(--zy-space-4xl);
 
   /* ===== 图标 / 控件 / IDE 尺寸别名 ===== */
-  --icon-2xs: var(--zw-icon-2xs);
-  --icon-xs: var(--zw-icon-xs);
-  --icon-sm: var(--zw-icon-sm);
-  --icon-md: var(--zw-icon-md);
-  --icon-lg: var(--zw-icon-lg);
-  --control-sm: var(--zw-control-sm);
-  --control-md: var(--zw-control-md);
-  --control-lg: var(--zw-control-lg);
-  --row-tree: var(--zw-row-tree);
-  --row-status: var(--zw-row-status);
-  --activitybar-width: var(--zw-activitybar-width);
-  --titlebar-height: var(--zw-titlebar-height);
-  --statusbar-height: var(--zw-statusbar-height);
-  --layout-gap: var(--zw-layout-gap);
-  --layout-inset: var(--zw-layout-inset);
-  --panel-radius: var(--zw-panel-radius);
+  --icon-2xs: var(--zy-icon-2xs);
+  --icon-xs: var(--zy-icon-xs);
+  --icon-sm: var(--zy-icon-sm);
+  --icon-md: var(--zy-icon-md);
+  --icon-lg: var(--zy-icon-lg);
+  --control-sm: var(--zy-control-sm);
+  --control-md: var(--zy-control-md);
+  --control-lg: var(--zy-control-lg);
+  --row-tree: var(--zy-row-tree);
+  --row-status: var(--zy-row-status);
+  --activitybar-width: var(--zy-activitybar-width);
+  --titlebar-height: var(--zy-titlebar-height);
+  --statusbar-height: var(--zy-statusbar-height);
+  --layout-gap: var(--zy-layout-gap);
+  --layout-inset: var(--zy-layout-inset);
+  --panel-radius: var(--zy-panel-radius);
   /* 浮层列表项高度：标题栏下拉 / 历史会话气泡 / 命令面板共用 */
-  --overlay-item-height: var(--zw-overlay-item-height);
+  --overlay-item-height: var(--zy-overlay-item-height);
 
   /* ===== 对话面板尺寸别名 ===== */
-  --chat-padding: var(--zw-chat-padding);
-  --chat-line-height: var(--zw-chat-line-height);
+  --chat-padding: var(--zy-chat-padding);
+  --chat-line-height: var(--zy-chat-line-height);
   /* 代码专用行高：比正文紧一档，见 base.css 说明 */
-  --code-line-height: var(--zw-code-line-height);
-  --chat-paragraph-gap: var(--zw-chat-paragraph-gap);
-  --chat-message-gap: var(--zw-chat-message-gap);
-  --chat-bubble-radius: var(--zw-chat-bubble-radius);
-  --chat-bubble-max-width: var(--zw-chat-bubble-max-width);
-  --chat-avatar-size: var(--zw-chat-avatar-size);
-  --chat-header-icon: var(--zw-chat-header-icon);
-  --chat-header-icon-gap: var(--zw-chat-header-icon-gap);
+  --code-line-height: var(--zy-code-line-height);
+  --chat-paragraph-gap: var(--zy-chat-paragraph-gap);
+  --chat-message-gap: var(--zy-chat-message-gap);
+  --chat-bubble-radius: var(--zy-chat-bubble-radius);
+  --chat-bubble-max-width: var(--zy-chat-bubble-max-width);
+  --chat-avatar-size: var(--zy-chat-avatar-size);
+  --chat-header-icon: var(--zy-chat-header-icon);
+  --chat-header-icon-gap: var(--zy-chat-header-icon-gap);
 
   /* ===== 动效 / 阴影别名 ===== */
-  --duration-fastest: var(--zw-duration-fastest);
-  --duration-faster: var(--zw-duration-faster);
-  --duration-fast: var(--zw-duration-fast);
-  --duration-normal: var(--zw-duration-normal);
-  --ease-standard: var(--zw-ease-standard);
-  --ease-out: var(--zw-ease-out);
-  --shadow-popup: var(--zw-shadow-popup);
-  --shadow-overlay: var(--zw-shadow-overlay);
+  --duration-fastest: var(--zy-duration-fastest);
+  --duration-faster: var(--zy-duration-faster);
+  --duration-fast: var(--zy-duration-fast);
+  --duration-normal: var(--zy-duration-normal);
+  --ease-standard: var(--zy-ease-standard);
+  --ease-out: var(--zy-ease-out);
+  --shadow-popup: var(--zy-shadow-popup);
+  --shadow-overlay: var(--zy-shadow-overlay);
 
   /* ===== 标题栏平台避让 =====
      frameless 窗口上原生控件浮在渲染内容之上：
@@ -351,7 +351,7 @@ html body[theme-mode] {
    *
    * 为什么必须覆盖：Semi 的 fill-0/1/2 定义是
    *   rgba(var(--semi-grey-8), .05/.09/.13)
-   * 而 --semi-grey-8 是**纯中性灰（R=G=B）**，与我们的 --zw-grey-*
+   * 而 --semi-grey-8 是**纯中性灰（R=G=B）**，与我们的 --zy-grey-*
    * （注入了品牌色相 H239）不是同一套。两者混排时，AI 头像、
    * Markdown 代码块、编辑器当前行、标题栏搜索框会呈现「暖灰」，
    * 而周围所有自建元素是「冷灰」——同一屏里出现两种灰调，肉眼很别扭。
@@ -375,7 +375,7 @@ html body[theme-mode] {
  * 在深色面板上是一块块发白的色块，文字压在上面几乎看不清。
  *
  * 取值对齐 Semi 官方暗色定义（white 12% / 16% / 20%），
- * 与我们的 --zw-bg-hover(12%) / --zw-bg-active(16%) 同一档，
+ * 与我们的 --zy-bg-hover(12%) / --zy-bg-active(16%) 同一档，
  * 这样「Semi 控件」与「自建元素」在深色下的层级完全一致。
  *
  * 暗色下用半透明而不是实色：半透明白叠在 #232429 面板上，
@@ -543,14 +543,14 @@ html body .semi-select-option-list-wrapper {
  * 收敛成一组全局类，组件只负责定位，外观一律复用这里。
  *
  * 用法：
- *   <div className={`${styles.menu} zw-overlay`}>      ← 容器（styles 只管 position）
- *     <button className="zw-overlay-item">新建文件…</button>
- *     <div className="zw-overlay-divider" />
- *     <button className="zw-overlay-item zw-overlay-item-danger">删除</button>
+ *   <div className={`${styles.menu} zy-overlay`}>      ← 容器（styles 只管 position）
+ *     <button className="zy-overlay-item">新建文件…</button>
+ *     <div className="zy-overlay-divider" />
+ *     <button className="zy-overlay-item zy-overlay-item-danger">删除</button>
  *   </div>
  * ========================================================================== */
 
-.zw-overlay {
+.zy-overlay {
   padding: var(--space-xs) 0;
   background: var(--bg-overlay);
   border: none;
@@ -559,7 +559,7 @@ html body .semi-select-option-list-wrapper {
 }
 
 /* 列表项：26px 行高 / 12px 字号 / regular / secondary，hover 转 primary */
-.zw-overlay-item {
+.zy-overlay-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -583,31 +583,31 @@ html body .semi-select-option-list-wrapper {
     color var(--duration-faster) var(--ease-out);
 }
 
-.zw-overlay-item:hover:not(:disabled) {
+.zy-overlay-item:hover:not(:disabled) {
   color: var(--text-primary);
   background: var(--bg-hover);
 }
 
-.zw-overlay-item:disabled {
+.zy-overlay-item:disabled {
   color: var(--text-disabled);
   cursor: default;
 }
 
-.zw-overlay-item:disabled:hover {
+.zy-overlay-item:disabled:hover {
   background: transparent;
 }
 
-.zw-overlay-item-danger {
+.zy-overlay-item-danger {
   color: var(--danger);
 }
 
-.zw-overlay-item-danger:hover:not(:disabled) {
+.zy-overlay-item-danger:hover:not(:disabled) {
   color: var(--danger);
   background: var(--danger-subtle);
 }
 
 /* 快捷键提示：等宽 + tertiary，右对齐 */
-.zw-overlay-shortcut {
+.zy-overlay-shortcut {
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -615,14 +615,14 @@ html body .semi-select-option-list-wrapper {
 }
 
 /* 分隔线：左右内缩，不与菜单项边缘齐平 */
-.zw-overlay-divider {
+.zy-overlay-divider {
   height: 1px;
   margin: var(--space-xs) var(--space-sm);
   background: var(--border-default);
 }
 
 /* 浮层内的图标：抹平 Semi 默认外边距，避免行高被撑开 */
-.zw-overlay-item .semi-icon {
+.zy-overlay-item .semi-icon {
   margin: 0;
   flex: 0 0 auto;
 }

@@ -85,7 +85,7 @@ class McpConnection {
     await this.call('initialize', {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: {},
-      clientInfo: { name: 'ZyWork', version: '1.0.0' },
+      clientInfo: { name: 'Zhiyao Code', version: '1.0.0' },
     })
     await this.notify('notifications/initialized', {})
 

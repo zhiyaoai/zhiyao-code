@@ -1,11 +1,11 @@
 {
-  "name": "@zywork/cli",
+  "name": "@zhiyao/cli",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ZyWork CLI — 终端里的 AI 编程助手（登录、交互式对话、工具执行）",
+  "description": "Zhiyao Code CLI — 终端里的 AI 编程助手（登录、交互式对话、工具执行）",
   "bin": {
-    "zywork": "./dist/index.js"
+    "zhiyaoc": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -14,9 +14,9 @@
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {
-    "@zywork/agent-core": "workspace:*",
-    "@zywork/protocol": "workspace:*",
-    "@zywork/tool-registry": "workspace:*"
+    "@zhiyao/agent-core": "workspace:*",
+    "@zhiyao/protocol": "workspace:*",
+    "@zhiyao/tool-registry": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

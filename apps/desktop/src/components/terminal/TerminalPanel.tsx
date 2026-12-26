@@ -607,13 +607,13 @@ export function TerminalPanel({ cwd, visible = true }: TerminalPanelProps) {
           </button>
 
           {openPopover === 'instances' && (
-            <div className={`${styles.popover} zw-overlay`} role="menu">
+            <div className={`${styles.popover} zy-overlay`} role="menu">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   role="menuitem"
-                  className={`zw-overlay-item ${styles.popoverItem} ${
+                  className={`zy-overlay-item ${styles.popoverItem} ${
                     tab.id === activeId ? styles.popoverItemActive : ''
                   }`}
                   onClick={() => {
@@ -629,11 +629,11 @@ export function TerminalPanel({ cwd, visible = true }: TerminalPanelProps) {
           )}
 
           {openPopover === 'more' && (
-            <div className={`${styles.popover} zw-overlay`} role="menu">
+            <div className={`${styles.popover} zy-overlay`} role="menu">
               <button
                 type="button"
                 role="menuitem"
-                className="zw-overlay-item"
+                className="zy-overlay-item"
                 onClick={handleClear}
               >
                 清空终端
@@ -641,7 +641,7 @@ export function TerminalPanel({ cwd, visible = true }: TerminalPanelProps) {
               <button
                 type="button"
                 role="menuitem"
-                className="zw-overlay-item"
+                className="zy-overlay-item"
                 disabled={!activeId}
                 onClick={() => {
                   if (activeId) handleClose(activeId)

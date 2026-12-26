@@ -79,7 +79,7 @@
 /*
  * 「…」溢出菜单：只负责定位与宽度。
  * 外观（底色 / 圆角 / 阴影 / 列表项 / 分隔线）全部来自全局浮层类
- * `zw-overlay` + `zw-overlay-item`（见 styles/global.css），
+ * `zy-overlay` + `zy-overlay-item`（见 styles/global.css），
  * 与标题栏下拉、右键菜单完全同源，不再各自维护一份。
  */
 .headerMenu {
@@ -275,7 +275,7 @@
 }
 
 /* ===== 右键菜单 =====
-   只负责定位与宽度；外观统一由全局浮层类 zw-overlay 提供（§8.3）。 */
+   只负责定位与宽度；外观统一由全局浮层类 zy-overlay 提供（§8.3）。 */
 
 .menu {
   position: fixed;

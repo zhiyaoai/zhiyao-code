@@ -27,8 +27,8 @@ let root: string
 let outside: string
 
 beforeAll(async () => {
-  root = await fs.mkdtemp(path.join(os.tmpdir(), 'zywork-fs-root-'))
-  outside = await fs.mkdtemp(path.join(os.tmpdir(), 'zywork-fs-outside-'))
+  root = await fs.mkdtemp(path.join(os.tmpdir(), 'zhiyao-fs-root-'))
+  outside = await fs.mkdtemp(path.join(os.tmpdir(), 'zhiyao-fs-outside-'))
 
   // 准备测试文件
   await fs.writeFile(path.join(root, 'hello.txt'), 'line1\nline2\nline3\n', 'utf-8')

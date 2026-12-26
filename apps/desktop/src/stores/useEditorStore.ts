@@ -48,7 +48,7 @@ export const useEditorStore = create<EditorPreferences>()(
       setAutoSave: (enabled) => set({ autoSave: enabled }),
     }),
     {
-      name: 'zywork:editor',
+      name: 'zhiyao:editor',
       partialize: (state) => ({
         fontSize: state.fontSize,
         tabSize: state.tabSize,

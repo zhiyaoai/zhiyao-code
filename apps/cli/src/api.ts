@@ -4,7 +4,7 @@
  * 只用 Node 内置 fetch，不引第三方 HTTP 库（降低安装体积，利于 Termux 使用）。
  */
 
-import type { ApiResponse } from '@zywork/protocol'
+import type { ApiResponse } from '@zhiyao/protocol'
 
 /** 业务错误 */
 export class ApiError extends Error {

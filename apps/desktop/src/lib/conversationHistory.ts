@@ -14,7 +14,7 @@
  * 整个 UI 依赖图。
  */
 
-import type { ChatMessage } from '@zywork/protocol'
+import type { ChatMessage } from '@zhiyao/protocol'
 
 import type { StoredChatMessage } from '../../shared/ipc.js'
 

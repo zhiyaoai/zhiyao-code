@@ -876,7 +876,7 @@ export function ModelsPage() {
             {/* autoComplete 显式声明，避免浏览器密码管理器把登录密码自动填进来 */}
             <Input
               mode="password"
-              name="zywork-model-api-key"
+              name="zhiyao-model-api-key"
               autoComplete="new-password"
               value={keyValue}
               onChange={setKeyValue}
