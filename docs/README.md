@@ -1,4 +1,4 @@
-# ZyWork Next · 设计文档索引
+# Zhiyao Code · 设计文档索引
 
 > 版本：v1.0
 > 日期：2026-12-01
@@ -21,7 +21,7 @@
 |---|---|---|
 | [01-PRD.md](./01-PRD.md) | 产品定位、目标用户、场景、功能分级、差异化、商业模式、指标 | 全员，尤其产品决策 |
 | [02-架构设计.md](./02-架构设计.md) | 技术栈选型、Monorepo 结构、分层原则、5 条 ADR、部署形态 | 全员，尤其架构决策 |
-| [03-数据模型.md](./03-数据模型.md) | 工作区与多租户、24 张表定义、索引策略、与旧版差异 | 后端开发 |
+| [03-数据模型.md](./03-数据模型.md) | 工作区与多租户、24 张表定义、索引策略、设计要点 | 后端开发 |
 | [04-Agent运行时.md](./04-Agent运行时.md) | agent-core 接口、ReAct 循环、上下文压缩、工具系统、审批 | 前端 + 核心开发 |
 | [05-API规范.md](./05-API规范.md) | 统一响应、错误码、SSE 事件、管理端接口、限流、安全 | 前后端开发 |
 | [06-前端规范.md](./06-前端规范.md) | Semi 全栈落地方案、自建 IDE 组件、状态管理边界 | 前端开发 |
@@ -40,27 +40,25 @@
 | Web 后台 | **一个 Console**（`apps/admin`），按角色显示工作区 / 管理 / 运营三组菜单 | PRD §4.2 |
 | 应用外壳 | IDE 三栏（放弃画板外壳） | 架构 ADR |
 | UI 组件库 | **全栈 Semi Design** | 前端规范 §2 |
-| 后端策略 | **从零重写**，旧版策略提炼为规格复用 | 架构 ADR-003 |
+| 后端策略 | 多租户内置，已验证策略提炼为规格复用 | 架构 ADR-003 |
 | Agent 运行时 | 独立 `agent-core` 包，纯 TS 零平台依赖 | Agent 运行时 |
 | Agent 执行位置 | 客户端本地（不做服务端执行） | 架构 §1.1 |
 | 移动端 | 响应式 Web 审批台（不做原生 App） | PRD §4.4 |
 | 多租户 | 共享库 + `tenant_id`，强制 TenantSession 隔离 | 数据模型 §2 |
-| 状态存储 | Redis（解决旧版单进程约束） | 架构 ADR-004 |
-| 工具范围 | 约 30 个（移除画板 14 个 + 办公 9 个） | Agent 运行时 §4.2 |
+| 状态存储 | Redis（支持多实例水平扩展） | 架构 ADR-004 |
+| 工具范围 | 47 个，聚焦编程域（不含画板与办公工具） | Agent 运行时 §4.2 |
 
 ---
 
 ## 目录结构约定
 
 ```
-zywork-next/
+zhiyao-code/
 ├── docs/           # 设计文档（本目录）
-├── packages/       # 共享包：agent-core / tool-registry / protocol / design-tokens / ui-kit
-├── apps/           # 应用：desktop / admin / cli / server
+├── packages/       # 共享包：agent-core / tool-registry / protocol / design-tokens
+├── apps/           # 应用：desktop / admin / web-mobile / cli / server
 └── docker/         # 部署编排
 ```
-
-旧版 `ZyCode` / `Zycode-server` / `Zy-code-admin` / `zywork官网` / `zycode-cli` **仅作参考实现**，不作为新项目依赖。
 
 ---
 
@@ -68,4 +66,4 @@ zywork-next/
 
 **请先读 [07-编码规范与路线图.md](./07-编码规范与路线图.md) 的 P0 部分。**
 
-上一版产品失败的核心教训是"方向未验证就投入重写"。P0 的客户访谈是硬门禁，未通过不得进入 P1。
+方向未验证就投入开发是最大风险。P0 的客户访谈是硬门禁，未通过不得进入 P1。

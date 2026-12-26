@@ -1,13 +1,12 @@
-# ZyWork Next
+# Zhiyao Code
 
 **可运营的 AI 编程工具：Agent 运行时纯 TS 化，全栈 Semi Design。**
 
-monorepo 架构重写：4 个跨端共享包 + 5 个应用。
+monorepo 架构：4 个跨端共享包 + 5 个应用。
 定位是「能对外运营的编程 AI 工具」——客户端之外还带账号、租户、额度、
 订阅套餐与运营后台，这是纯客户端类开源编程工具没有的部分。
 
 > 设计文档见 [docs/](./docs/README.md)。
-> 旧版实现（Electron + FastAPI 的 1.x 系列）在独立仓库 [`zhiyao-work`](https://github.com/18835508637/zhiyao-work)，仅作参考，不作为本项目依赖。
 
 **现状**：P1 进行中。`agent-core`（运行时 / 审批 / 压缩 / 子代理）、`tool-registry`
 （文件 / 终端 / Git / 搜索 / 浏览器 / Web 工具）、`server`（Key 池网关 / 计费 / 额度 / 技能 / 记忆）

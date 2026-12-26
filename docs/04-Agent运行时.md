@@ -1,4 +1,4 @@
-# ZyWork Next · Agent Core 运行时设计
+# Zhiyao Code · Agent Core 运行时设计
 
 > 版本：v1.0
 > 状态：草案，待评审
@@ -17,7 +17,7 @@
 | **可复用** | 桌面、CLI、未来移动端共用同一份运行时 |
 | **可观测** | 每一步都产出结构化事件，供 UI 渲染与埋点 |
 
-> **这是对旧版最大架构债的直接修正。** 旧版 `useAIStore.ts` 271KB 把 ReAct 循环、工具分发、上下文压缩全写在 Zustand action 里，直接 `set({messages})` 改 UI 状态，导致 CLI / 移动端完全无法复用。新版必须彻底分离。
+> **为什么必须独立成包**：ReAct 循环、工具分发、上下文压缩一旦写进 UI 层的 store action，就会直接操作 UI 状态，CLI 与移动端无法复用。运行时与 UI 必须彻底分离。
 
 ---
 
@@ -176,8 +176,8 @@ export class AgentRuntime {
 | 条件 | 阈值 | 说明 |
 |---|---|---|
 | 模型自主完成 | 无工具调用 | 正常结束 |
-| 迭代上限 | 默认 200（旧版 300） | 防止无限循环 |
-| 死循环检测 | 相同调用连续 3 次 | 旧版已验证有效 |
+| 迭代上限 | 默认 200 | 防止无限循环 |
+| 死循环检测 | 相同调用连续 3 次 | 实测有效 |
 | 用户中止 | 手动 | — |
 | 软提示 | 迭代 80% | 注入收尾提示 |
 
@@ -190,7 +190,7 @@ export class AgentRuntime {
 
 ### 3.2 上下文构建：稳定前缀 + 易变区
 
-**这是旧版已验证的关键优化，必须保留。**
+**这是上下文成本控制的关键优化。**
 
 ```
 [system 主提示词]        ← 稳定，字节级不变，命中 Prompt Cache
@@ -203,13 +203,13 @@ export class AgentRuntime {
 [本轮用户消息]
 ```
 
-**为什么这样分层**：Anthropic 的 Prompt Caching 要求前缀字节级稳定。旧版实测 29 轮任务中 85% 的输入是历史重发，分层后稳定前缀可命中缓存，成本按 0.1 折算。
+**为什么这样分层**：Anthropic 的 Prompt Caching 要求前缀字节级稳定。实测 29 轮任务中 85% 的输入是历史重发，分层后稳定前缀可命中缓存，成本按 0.1 折算。
 
 ### 3.3 上下文压缩
 
 **触发条件**：估算 token 超过 `窗口 - 输出预留 - 安全余量`。
 
-**压缩策略**（沿用旧版已验证方案）：
+**压缩策略**：
 
 | 步骤 | 动作 |
 |---|---|
@@ -232,7 +232,7 @@ function detectLoop(history: ToolCall[], current: ToolCall): boolean {
 }
 ```
 
-> 旧版已验证：纯"连续 3 次相同调用"的熔断是有效的，不要加更复杂的启发式规则。
+> 实测结论：纯"连续 3 次相同调用"的熔断是有效的，不要加更复杂的启发式规则。
 
 ---
 
@@ -262,19 +262,20 @@ export const fileTools: ToolDefinition[] = [
 
 **红线**：工具 schema 定义在 `tool-registry`，**执行实现由各端注入**。桌面走 IPC，CLI 走 `node:fs`，后端工具走 HTTP。
 
-### 4.2 工具清单（约 30 个，移除画板域）
+### 4.2 工具清单（47 个，聚焦编程域）
 
 | 域 | 工具 | 数量 |
 |---|---|---|
-| 文件 | create_file / edit_file / delete_file / read_file / list_directory / search_files / diff_files | 7 |
-| 搜索 | search_codebase / research | 2 |
-| 终端 | terminal_run / read_terminal / run_command / run_tests / get_errors | 5 |
+| 浏览器 | browser_navigate / browser_navigate_back / browser_snapshot / browser_read_page / browser_console_messages / browser_network_requests / browser_click / browser_type / browser_fill_form / browser_select_option / browser_hover / browser_scroll / browser_press_key / browser_wait_for / browser_evaluate / browser_get_attribute / browser_handle_dialog / browser_upload_file / browser_take_screenshot / browser_tabs | 20 |
+| 文件 | read_file / read_image / create_file / edit_file / delete_file / list_directory / diff_files / rename_file / create_directory | 9 |
 | Git | git_status / git_diff / git_stage / git_commit / git_branch | 5 |
-| 交互 | todo_write / ask_user | 2 |
-| Agent | call_agent / memory | 2 |
+| 交互 | todo_write / ask_user / memory / call_agent / read_skill | 5 |
+| 搜索 | search_files / search_codebase / find_symbol | 3 |
+| 终端 | run_command / run_tests / get_errors | 3 |
+| Web | web_search / web_fetch | 2 |
 | MCP | mcp__*（动态） | N |
 
-> **与旧版差异**：移除 14 个画板工具（`canvas_*`）和 9 个办公工具（`create_pptx` 等），新增 5 个真实 Git 工具（旧版 Git 是内存模拟）。
+> **工具集边界**：只保留编程域工具。画板工具（`canvas_*`）与办公文档工具（`create_pptx` 等）不进主运行时；Git 工具走真实 `git` 命令，不做内存模拟。
 
 ### 4.3 工具分发
 
@@ -325,7 +326,7 @@ export interface ToolResult {
 }
 ```
 
-> 旧版教训：MCP 桥接层曾因未读取 `result.isError` 字段，导致工具调用"成功但无结果"。新版必须在适配器层统一处理。
+> 教训：MCP 桥接层若不读取 `result.isError` 字段，会出现工具调用"成功但无结果"。必须在适配器层统一处理。
 
 ---
 
@@ -446,17 +447,14 @@ export type AgentEvent =
 
 ---
 
-## 9. 与旧版的对应关系
+## 9. 模块划分
 
-| 旧版位置 | 新版位置 | 迁移方式 |
+| 模块 | 文件 | 职责 |
 |---|---|---|
-| `useAIStore.ts` 的 `send()`（2461 行） | `agent-core/runtime.ts` | 重写为纯运行时类 |
-| `useAIStore.ts` 的 `buildStableContext` / `buildVolatileContext` | `agent-core/context/builder.ts` | 提取逻辑，去除 Zustand 依赖 |
-| `lib/context/compression.ts`（870 行） | `agent-core/context/compression.ts` | 直接迁移（已是纯函数） |
-| `lib/subAgentLoop.ts`（371 行） | `agent-core/subagent.ts` | 直接迁移（已是独立运行时） |
-| `lib/agent/loopGuard.ts` | `agent-core/react-loop.ts` | 合并 |
-| `lib/tools/commandApproval.ts`（27KB） | `agent-core/tools/approval.ts` | 提取分类逻辑 |
-| `lib/tools/definitions.ts`（99KB） | `tool-registry/definitions/` | 按域拆分，移除画板与办公工具 |
-| `lib/tools/handlers/*` | `apps/*/adapters/` | 按平台分别实现 |
-
-> **关键洞察**：旧版已有约 40% 的代码是"可移植的纯逻辑"（compression / subAgentLoop / loopGuard / approval 分类），这些可直接迁移。真正需要重写的是 `send()` 那 2461 行的单体循环。
+| 主运行时 | `agent-core/src/runtime.ts` | `AgentRuntime`：ReAct 循环、上下文构建、压缩触发、工具执行编排 |
+| 类型契约 | `agent-core/src/types.ts` | `ModelClient` / `RuntimeToolExecutor` / `AgentEvents` / `SubAgent*` 等接口 |
+| 上下文压缩 | `agent-core/src/compression.ts` | `compressMessages` 渐进丢弃 + `groupAtomic` 消息组原子性 |
+| 子代理 | `agent-core/src/subagent.ts` | `createSubAgentRunner`：复用 `AgentRuntime`，换更小工具白名单与预算 |
+| 审批分类 | `agent-core/src/approval.ts` | `classifyCommand` / `needsApproval` / `describeRisk` |
+| 工具 schema | `tool-registry/src/definitions/*.ts` | 按域拆分的工具定义（browser / file / git / interaction / search / terminal / web） |
+| 平台执行 | `apps/*/src/adapters/*` | 各端 `ToolExecutor` 实现：桌面走 IPC，CLI 走 `node:fs` |
