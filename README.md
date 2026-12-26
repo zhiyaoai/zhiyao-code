@@ -7,7 +7,7 @@ monorepo 架构重写：4 个跨端共享包 + 5 个应用。
 订阅套餐与运营后台，这是纯客户端类开源编程工具没有的部分。
 
 > 设计文档见 [docs/](./docs/README.md)。
-> 旧版实现（Electron + FastAPI 的 1.x 系列）在独立仓库 `zywork-legacy`，仅作参考，不作为本项目依赖。
+> 旧版实现（Electron + FastAPI 的 1.x 系列）在独立仓库 [`zhiyao-work`](https://github.com/18835508637/zhiyao-work)，仅作参考，不作为本项目依赖。
 
 **现状**：P1 进行中。`agent-core`（运行时 / 审批 / 压缩 / 子代理）、`tool-registry`
 （文件 / 终端 / Git / 搜索 / 浏览器 / Web 工具）、`server`（Key 池网关 / 计费 / 额度 / 技能 / 记忆）
@@ -101,7 +101,7 @@ zywork login / logout / config / models / quota / chat / run "<任务>"
 ## 目录结构
 
 ```
-zywork-next/
+zhiyao-code/
 ├── docs/                    # 设计文档（先读 docs/README.md）
 ├── packages/                # 跨端共享包
 │   ├── agent-core/          # Agent 运行时（纯 TS，零平台依赖）
