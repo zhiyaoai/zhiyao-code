@@ -113,6 +113,27 @@ class Settings(BaseSettings):
 
     # ---------- 校验 ----------
 
+    # .env.example 里的占位值（已随开源公开），部署时若未替换必须拒绝启动
+    _PLACEHOLDER_JWT_SECRETS = frozenset(
+        {
+            "dev-only-secret-key-change-me-in-production-32bytes",
+            "change-me",
+            "change-me-to-a-random-64-byte-string",
+            "change-in-production",
+            "secret",
+        }
+    )
+    _PLACEHOLDER_PASSWORDS = frozenset(
+        {
+            "change-this-strong-password",
+            "change-me-please",
+            "change-me",
+            "admin123",
+            "admin",
+            "password",
+        }
+    )
+
     @field_validator("jwt_secret_key")
     @classmethod
     def _validate_jwt_secret(cls, v: str) -> str:
@@ -128,10 +149,17 @@ class Settings(BaseSettings):
 
         if len(self.jwt_secret_key.encode()) < 32:
             problems.append("JWT_SECRET_KEY 必须至少 32 字节")
+        if self.jwt_secret_key.strip() in self._PLACEHOLDER_JWT_SECRETS:
+            problems.append(
+                "JWT_SECRET_KEY 仍为 .env 模板占位值（已公开，可被用于伪造 token），"
+                "请用 python -c \"import secrets;print(secrets.token_urlsafe(64))\" 生成"
+            )
         if not self.encryption_key:
             problems.append("ENCRYPTION_KEY 未配置（API Key 加密所需）")
         if len(self.admin_password) < 10:
             problems.append("ADMIN_PASSWORD 必须至少 10 位")
+        if self.admin_password in self._PLACEHOLDER_PASSWORDS:
+            problems.append("ADMIN_PASSWORD 仍为 .env 模板占位值或已知弱密码，请替换")
         if self.app_env == "production" and self.debug:
             problems.append("生产环境禁止开启 DEBUG")
 
